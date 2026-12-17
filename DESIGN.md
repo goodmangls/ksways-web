@@ -539,7 +539,7 @@ The readability reference for controls (quote form): a visible boundary, a legib
 ### Contact CTA
 
 - Use a dark, rounded CTA block near the end of the page.
-- Contact copy should encourage structured cargo details, partner introductions, or Zoom/Calendly consultation through `info@ksways.co`.
+- Contact copy should encourage structured cargo details, partner introductions, or Zoom/Cal.com consultation through `info@ksways.co`.
 - Buttons must stack full-width on mobile and remain at least `52px` high.
 
 ### Footer
@@ -564,7 +564,7 @@ The readability reference for controls (quote form): a visible boundary, a legib
 ### Don't
 
 - Do not describe KS WAYS primarily as a Korea-based local company.
-- Do not spell the visible brand as `KSWAYS`, `KSWays`, or `KS Ways` — `KS WAYS` is the only correct form. The one exemption is the registered legal name `KSWAYS CO.,LTD.` as an exact string. Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_CALENDLY_URL` do not false-positive.
+- Do not spell the visible brand as `KSWAYS`, `KSWays`, or `KS Ways` — `KS WAYS` is the only correct form. The one exemption is the registered legal name `KSWAYS CO.,LTD.` as an exact string. Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_BOOKING_URL` do not false-positive.
 - Do not add arbitrary colors outside the navy/bronze/gold/steel/paper palette.
 - Do not place white text on the bronze accent (`#B88A5A`); it measures 3.08:1 and fails WCAG AA.
 - Do not change a palette value in one component only — the palette is asserted site-wide by `src/brand-palette.test.ts`.

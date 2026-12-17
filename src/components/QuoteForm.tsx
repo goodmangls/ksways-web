@@ -20,7 +20,7 @@ import {
   type QuoteFormValues,
   type QuoteSectionProgress,
 } from '@/lib/quote-form';
-import { contactEmail } from '@/lib/seo';
+import { bookingUrl as defaultBookingUrl, contactEmail } from '@/lib/seo';
 import { QuoteField } from './QuoteField';
 import { BodyText, SectionHeading } from './Typography';
 
@@ -75,9 +75,14 @@ function getSummaryRows(values: QuoteFormValues): Array<[string, string]> {
 type QuoteFormProps = {
   initialValues?: QuoteFormValues;
   navigate?: (href: string) => void;
+  bookingUrl?: string;
 };
 
-export function QuoteForm({ initialValues = { transportMode: 'Not sure', shipmentType: 'Not sure' }, navigate }: QuoteFormProps) {
+export function QuoteForm({
+  initialValues = { transportMode: 'Not sure', shipmentType: 'Not sure' },
+  navigate,
+  bookingUrl = defaultBookingUrl,
+}: QuoteFormProps) {
   const [values, setValues] = useState<QuoteFormValues>(initialValues);
   const [validationMessage, setValidationMessage] = useState('');
   // Set by the first failed "Choose email app" press; from then on each empty
@@ -331,6 +336,17 @@ export function QuoteForm({ initialValues = { transportMode: 'Not sure', shipmen
           <p className="mt-4 text-xs font-semibold leading-relaxed text-white/66">
             The prepared draft is addressed to {contactEmail}. Nothing is submitted to a server from this page.
           </p>
+          {bookingUrl ? (
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-black text-accent-soft underline-offset-4 transition hover:underline"
+            >
+              Prefer to talk it through? Book a consultation
+              <ExternalLink aria-hidden="true" className="size-4 shrink-0" />
+            </a>
+          ) : null}
           <nav aria-label="Quote form progress" className="mt-6">
             <ol className="grid gap-1">
               {sectionProgress.map((step, index) => {

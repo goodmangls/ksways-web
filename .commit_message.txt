@@ -1,1 +1,1 @@
-⬆️ vitest 5 짝 맞춤 — @vitest/coverage-v8 5.1.0·@types/node 24(런타임 Node 24 와 일치)
+🩹 Return parsed booking URL, forward its query to the Cal popup, isolate QuoteForm test from env

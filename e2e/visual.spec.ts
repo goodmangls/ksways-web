@@ -5,11 +5,10 @@ import { expect, test, type Page } from '@playwright/test';
 // 테스트 부류이고, 이 저장소는 retries 0 + 병행 작업자라 안티에일리어싱 한 번 밀리면
 // 남의 머지까지 막는다. 별도 visual 잡에서 실험 → 3연속 PASS → 승격 절차를 밟는다.
 //
-// 결정론 확보 3종:
+// 결정론 확보 2종:
 //  1. reducedMotion — globals.css 가 이를 존중해 히어로 회전 애니메이션을 0.01ms 로 끝낸다
 //  2. Unsplash 라우팅 — 원격 히어로 이미지는 CDN 바이트·로딩 상태가 매번 달라지므로
 //     고정 색 PNG 로 갈아끼운다. 외형 검증이 아니라 "변했는지" 검출이 목적이라 무해하다
-//  3. Intercom 차단 — 위젯이 비동기로 떠서 하단을 가린다
 
 const BREAKPOINTS = [320, 768, 1024, 1440] as const;
 
@@ -35,9 +34,6 @@ async function stabilize(page: Page) {
   await page.route('**://images.unsplash.com/**', (route) =>
     route.fulfill({ status: 200, contentType: 'image/png', body: STUB_PNG }),
   );
-  // Intercom 위젯 — 비동기 삽입이라 스크린샷 타이밍을 흔든다
-  await page.route(/intercom(cdn|assets)?\.(io|com)/, (route) => route.abort());
-  await page.route('**://widget.intercom.io/**', (route) => route.abort());
 }
 
 test.describe('visual regression', () => {
@@ -48,7 +44,7 @@ test.describe('visual regression', () => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(path);
         await page.waitForLoadState('load');
-        // 하이드레이션·지연 이미지 안착 (networkidle 은 Intercom ws 때문에 못 씀)
+        // 하이드레이션·지연 이미지 안착
         await page.waitForTimeout(1_000);
         // fullPage 캡처는 스크롤하지 않으므로 fold 아래 loading="lazy" 이미지가 로딩 경주에 걸린다.
         // 푸터 WCA 배지가 실행마다 있다/없다를 반복해 2229px 차이로 실패했다 — 시간 대기가 아니라

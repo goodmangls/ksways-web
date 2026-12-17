@@ -80,9 +80,12 @@ describe('site quality hardening', () => {
     const prodCsp = buildContentSecurityPolicy(false);
     expect(prodCsp).toContain("default-src 'self'");
     expect(prodCsp).toContain('https://images.unsplash.com');
-    expect(prodCsp).toContain('https://widget.intercom.io');
-    expect(prodCsp).toContain('https://js.intercomcdn.com');
-    expect(prodCsp).toContain('wss://nexus-websocket-a.intercom.io');
+    // The Intercom chat widget was replaced by the Cal.com booking popup; its origins must not return.
+    expect(prodCsp).not.toMatch(/intercom/i);
+    // Cal.com is opened for exactly the embed script and its booking iframe, nothing wider.
+    expect(prodCsp).toMatch(/script-src [^;]*https:\/\/app\.cal\.com/);
+    expect(prodCsp).toContain('frame-src https://app.cal.com;');
+    expect(prodCsp).not.toMatch(/\*\.cal\.com/);
     expect(prodCsp).toContain("object-src 'none'");
     expect(prodCsp).toContain("base-uri 'self'");
     expect(prodCsp).toContain("frame-ancestors 'none'");
@@ -117,7 +120,7 @@ describe('site quality hardening', () => {
     // grepping its text proved nothing about the copy.
     //
     // Walking the exported copy data tests the actual strings, and it sidesteps
-    // identifier noise — `NEXT_PUBLIC_KSWAYS_CALENDLY_URL` and `utm_source=ksways`
+    // identifier noise — `NEXT_PUBLIC_KSWAYS_BOOKING_URL` and `utm_source=ksways`
     // are code, not copy, and would trip a raw file scan.
     const offenders = copyStrings().filter(({ value }) =>
       COLLAPSED_BRAND_SPELLINGS.some((term) => value.replaceAll(LEGAL_ENTITY_NAME, '').includes(term)),
@@ -199,14 +202,15 @@ describe('site quality hardening', () => {
     }
   });
 
-  it('keeps the Intercom messenger installed in the shared root document', () => {
+  it('keeps chat widgets out and loads the Cal.com popup only after page load', () => {
+    // Intercom averaged 2-3 conversations a month over six months, so it was replaced by a Cal.com
+    // booking popup. The popup must load lazily so it never competes with the hero for LCP.
     const rootDocument = readFileSync(join(process.cwd(), 'src/components/RootDocument.tsx'), 'utf8');
+    const calButton = readFileSync(join(process.cwd(), 'src/components/CalFloatingButton.tsx'), 'utf8');
 
-    expect(rootDocument).toContain("import Script from 'next/script';");
-    expect(rootDocument).toContain('NEXT_PUBLIC_INTERCOM_APP_ID');
-    expect(rootDocument).toContain('KS_WAYS_INTERCOM_APP_ID');
-    expect(rootDocument).toContain('window.intercomSettings');
-    expect(rootDocument).toContain('https://widget.intercom.io/widget/');
+    expect(rootDocument).not.toMatch(/intercom/i);
+    expect(rootDocument).not.toContain("from 'next/script'");
+    expect(calButton).toContain('strategy="lazyOnload"');
   });
 
   it('sets SSR document language per locale root layout without dynamic APIs', () => {

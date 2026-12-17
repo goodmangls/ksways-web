@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
-import { contactFax, contactTelephone, homeFaqs, homeSeo, organizationJsonLd, siteUrl } from './seo';
+import { contactFax, contactTelephone, homeFaqs, homeSeo, organizationJsonLd, resolveBookingUrl, siteUrl } from './seo';
 
 const languages = homeSeo.en.alternates?.languages as Record<string, string>;
 
@@ -77,5 +77,18 @@ describe('KS WAYS technical SEO plumbing', () => {
     for (const locale of ['en', 'kr'] as const) {
       expect(organizationJsonLd(locale)).toMatchObject({ legalName: 'KSWAYS CO.,LTD.', taxID: '196-81-01177', alternateName: 'KS WAYS' });
     }
+  });
+
+  it('accepts only https booking URLs and treats blanks as unset', () => {
+    expect(resolveBookingUrl('https://cal.com/ksways/30min')).toBe('https://cal.com/ksways/30min');
+    expect(resolveBookingUrl('  https://cal.com/ksways/30min  ')).toBe('https://cal.com/ksways/30min');
+    expect(resolveBookingUrl(undefined)).toBeUndefined();
+    expect(resolveBookingUrl('   ')).toBeUndefined();
+    expect(resolveBookingUrl('http://cal.com/ksways')).toBeUndefined();
+    expect(resolveBookingUrl('javascript:alert(1)')).toBeUndefined();
+    expect(resolveBookingUrl('cal.com/ksways')).toBeUndefined();
+    // A missing slash parses leniently; the normalized href must come back, never the raw text,
+    // or the browser resolves it as a relative path on ksways.co.
+    expect(resolveBookingUrl('https:/cal.com/ksways/30min')).toBe('https://cal.com/ksways/30min');
   });
 });
