@@ -1,9 +1,8 @@
 import type { NextConfig } from 'next';
 
-// The only third-party origin is Unsplash for images. Consultation booking is a plain Cal.com link
-// (new tab) with no script or iframe, so no Cal.com origin is opened here. Add it if that changes
-// to a popup or inline embed. The site frames nothing, hence frame-src 'none' (closed together
-// with the Intercom removal, which also dropped the YouTube/Vimeo/Wistia entries it required).
+// Third-party origins: Unsplash for images, and app.cal.com for the floating booking popup
+// (embed.js in script-src, the booking iframe in frame-src). frame-src stays limited to that one
+// origin. The Intercom origins and the YouTube/Vimeo/Wistia frames it required were removed.
 // script-src에 nonce 대신 'unsafe-inline'을 쓰는 이유: nonce는 전 페이지를 dynamic rendering으로
 // 강제해 SSG를 잃음. 이 사이트는 사용자 입력을 렌더링하지 않아 inline-XSS sink가 없음.
 // isDev 완화(unsafe-eval, ws:)는 react-refresh/HMR 요구사항 — 프로덕션 정책에는 절대 포함 금지.
@@ -16,12 +15,12 @@ import type { NextConfig } from 'next';
 export function buildContentSecurityPolicy(isDev: boolean): string {
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''} https://app.cal.com`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://images.unsplash.com",
     "font-src 'self'",
     `connect-src 'self'${isDev ? ' ws:' : ''}`,
-    "frame-src 'none'",
+    "frame-src https://app.cal.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",

@@ -1,5 +1,10 @@
 import { Analytics } from '@vercel/analytics/next';
 import '@/app/globals.css';
+import { calLinkFromBookingUrl } from '@/lib/cal-embed';
+import { bookingUrl } from '@/lib/seo';
+import { CalFloatingButton } from './CalFloatingButton';
+
+const calLink = calLinkFromBookingUrl(bookingUrl);
 
 type RootDocumentProps = {
   lang: 'en' | 'ko-KR';
@@ -15,6 +20,9 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
     <html lang={lang}>
       <body>
         {children}
+        {/* Cal.com floating booking button. Rendered only when the booking URL points at
+            cal.com, so local and CI builds without the env var load no third-party script. */}
+        {calLink ? <CalFloatingButton calLink={calLink} lang={lang} /> : null}
         {/* Vercel Analytics 는 Vercel 위에서만 주입한다. /_vercel/insights/* 는 Vercel
             플랫폼이 제공하는 라우트라, 평범한 `next start`(CI e2e·자체 호스팅)에서는
             404 + MIME 거부가 콘솔 에러로 남는다 — smoke 스펙의 "no console errors" 가
