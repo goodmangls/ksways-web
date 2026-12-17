@@ -5,6 +5,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { contactEmail } from '@/lib/seo';
 import { QuoteForm } from './QuoteForm';
 
+// The default booking URL comes from NEXT_PUBLIC_KSWAYS_BOOKING_URL at import time. Pin it to unset
+// so these tests do not depend on a developer's local env.
+vi.mock('@/lib/seo', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/lib/seo')>()), bookingUrl: undefined }));
+
 const REQUIRED_VALUES: Record<string, string> = {
   companyName: 'Acme Trading',
   contactName: 'Jane Lee',
@@ -355,7 +359,7 @@ describe('QuoteForm consultation booking link', () => {
   });
 
   it('shows no booking link while no booking URL is configured', () => {
-    render(<QuoteForm bookingUrl={undefined} />);
+    render(<QuoteForm />);
 
     expect(screen.queryByRole('link', { name: /Book a consultation/i })).toBeNull();
   });

@@ -1,1 +1,1 @@
-💬 Add Cal.com floating booking popup (lazyOnload, brand colors, app.cal.com CSP only)
+🩹 Return parsed booking URL, forward its query to the Cal popup, isolate QuoteForm test from env

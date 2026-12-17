@@ -14,11 +14,14 @@ export const contactFax = '+82 2 6961 5765';
 // Cal.com consultation booking page, set per environment via NEXT_PUBLIC_KSWAYS_BOOKING_URL.
 // When it is unset, the schedule CTAs fall back to a prefilled meeting-request email.
 // Only https URLs are accepted, so a mistyped value can never become a javascript: link.
+// The parsed href is returned, not the raw text: a lenient parse such as "https:/cal.com/x"
+// would otherwise reach the page as a relative path on ksways.co.
 export function resolveBookingUrl(raw: string | undefined): string | undefined {
   const value = raw?.trim();
   if (!value) return undefined;
   try {
-    return new URL(value).protocol === 'https:' ? value : undefined;
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : undefined;
   } catch {
     return undefined;
   }

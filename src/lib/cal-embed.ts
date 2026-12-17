@@ -14,15 +14,23 @@ const BUTTON_TEXT: Record<'en' | 'ko-KR', string> = {
   'ko-KR': '상담 예약',
 };
 
-// Returns "user/event" for a cal.com booking URL, or undefined for any other host,
-// so a non-Cal booking URL keeps working as a plain link without loading the embed.
-export function calLinkFromBookingUrl(bookingUrl: string | undefined): string | undefined {
+export type CalEmbedTarget = {
+  /** "user/event" path of the booking page. */
+  calLink: string;
+  /** Booking options from the URL query (e.g. duration=30), forwarded to the popup. */
+  params: Record<string, string>;
+};
+
+// Splits a cal.com booking URL into the embed's calLink and its query options, or returns
+// undefined for any other host so a non-Cal booking URL keeps working as a plain link.
+export function calEmbedTargetFromBookingUrl(bookingUrl: string | undefined): CalEmbedTarget | undefined {
   if (!bookingUrl) return undefined;
   try {
     const url = new URL(bookingUrl);
     if (!CAL_HOSTS.has(url.hostname)) return undefined;
     const path = url.pathname.replace(/^\/+|\/+$/g, '');
-    return /^[\w.-]+(\/[\w.-]+)*$/.test(path) ? path : undefined;
+    if (!/^[\w.-]+(\/[\w.-]+)*$/.test(path)) return undefined;
+    return { calLink: path, params: Object.fromEntries(url.searchParams) };
   } catch {
     return undefined;
   }
@@ -35,7 +43,7 @@ function toInlineJson(value: unknown): string {
 
 // Official Cal.com loader with every config value passed through toInlineJson, so no value can
 // break out of the inline script. The first Cal() call appends embed.js; later calls are queued.
-export function buildCalEmbedScript(calLink: string, lang: 'en' | 'ko-KR'): string {
+export function buildCalEmbedScript({ calLink, params }: CalEmbedTarget, lang: 'en' | 'ko-KR'): string {
   const ns = toInlineJson(CAL_NAMESPACE);
   const floatingButton = toInlineJson({
     calLink,
@@ -43,7 +51,9 @@ export function buildCalEmbedScript(calLink: string, lang: 'en' | 'ko-KR'): stri
     buttonColor: BRAND.accent,
     buttonTextColor: BRAND.ink,
     buttonPosition: 'bottom-right',
-    config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
+    // The embed sends config entries to the booking page as query params, so the booking URL's
+    // own options apply in the popup exactly as on the plain link. Layout settings win on conflict.
+    config: { ...params, layout: 'month_view', useSlotsViewOnSmallScreen: 'true' },
   });
   const ui = toInlineJson({
     theme: 'light',

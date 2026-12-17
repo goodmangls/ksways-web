@@ -87,5 +87,8 @@ describe('KS WAYS technical SEO plumbing', () => {
     expect(resolveBookingUrl('http://cal.com/ksways')).toBeUndefined();
     expect(resolveBookingUrl('javascript:alert(1)')).toBeUndefined();
     expect(resolveBookingUrl('cal.com/ksways')).toBeUndefined();
+    // A missing slash parses leniently; the normalized href must come back, never the raw text,
+    // or the browser resolves it as a relative path on ksways.co.
+    expect(resolveBookingUrl('https:/cal.com/ksways/30min')).toBe('https://cal.com/ksways/30min');
   });
 });
