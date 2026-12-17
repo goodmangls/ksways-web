@@ -80,9 +80,9 @@ describe('site quality hardening', () => {
     const prodCsp = buildContentSecurityPolicy(false);
     expect(prodCsp).toContain("default-src 'self'");
     expect(prodCsp).toContain('https://images.unsplash.com');
-    expect(prodCsp).toContain('https://widget.intercom.io');
-    expect(prodCsp).toContain('https://js.intercomcdn.com');
-    expect(prodCsp).toContain('wss://nexus-websocket-a.intercom.io');
+    // The Intercom chat widget was replaced by a Cal.com booking link; its origins must not return.
+    expect(prodCsp).not.toMatch(/intercom/i);
+    expect(prodCsp).toContain("frame-src 'none'");
     expect(prodCsp).toContain("object-src 'none'");
     expect(prodCsp).toContain("base-uri 'self'");
     expect(prodCsp).toContain("frame-ancestors 'none'");
@@ -117,7 +117,7 @@ describe('site quality hardening', () => {
     // grepping its text proved nothing about the copy.
     //
     // Walking the exported copy data tests the actual strings, and it sidesteps
-    // identifier noise — `NEXT_PUBLIC_KSWAYS_CALENDLY_URL` and `utm_source=ksways`
+    // identifier noise — `NEXT_PUBLIC_KSWAYS_BOOKING_URL` and `utm_source=ksways`
     // are code, not copy, and would trip a raw file scan.
     const offenders = copyStrings().filter(({ value }) =>
       COLLAPSED_BRAND_SPELLINGS.some((term) => value.replaceAll(LEGAL_ENTITY_NAME, '').includes(term)),
@@ -199,14 +199,13 @@ describe('site quality hardening', () => {
     }
   });
 
-  it('keeps the Intercom messenger installed in the shared root document', () => {
+  it('keeps third-party chat widgets out of the shared root document', () => {
+    // Intercom averaged 2-3 conversations a month over six months, so it was replaced by a Cal.com
+    // booking link. Guard against reintroducing a third-party script on every page.
     const rootDocument = readFileSync(join(process.cwd(), 'src/components/RootDocument.tsx'), 'utf8');
 
-    expect(rootDocument).toContain("import Script from 'next/script';");
-    expect(rootDocument).toContain('NEXT_PUBLIC_INTERCOM_APP_ID');
-    expect(rootDocument).toContain('KS_WAYS_INTERCOM_APP_ID');
-    expect(rootDocument).toContain('window.intercomSettings');
-    expect(rootDocument).toContain('https://widget.intercom.io/widget/');
+    expect(rootDocument).not.toMatch(/intercom/i);
+    expect(rootDocument).not.toContain("from 'next/script'");
   });
 
   it('sets SSR document language per locale root layout without dynamic APIs', () => {

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { SMOKE_PAGES } from './pages';
 
 // 프로덕션 카나리 — 로컬 hermetic 게이트가 잡을 수 없는 것만 노린다:
-// 배포 누락, CDN/호스팅 장애, 런타임 환경변수 결손, 서드파티(Intercom·Unsplash) 회귀.
+// 배포 누락, CDN/호스팅 장애, 런타임 환경변수 결손, 서드파티(Unsplash) 회귀.
 //
 // ⚠️ 상태코드만 보는 헬스체크는 이 부류를 못 잡는다. ASCA 는 전 페이지가 200 을
 // 반환하면서 본문이 "Application error" 였다(2026-08-06). 그래서 여기서도 로컬과

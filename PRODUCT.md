@@ -33,8 +33,8 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
 - Contact paths:
   - `info@ksways.co`.
   - `/quote`, a structured form that builds a `mailto:`. There is no backend submission, and the sidebar summarises what has been entered.
-  - Zoom or Calendly consultations.
-  - An Intercom chat launcher.
+  - Zoom or Cal.com consultations. The schedule CTAs link to the Cal.com booking page set in `NEXT_PUBLIC_KSWAYS_BOOKING_URL` (opens in a new tab, no embed script). Without it they open a prefilled meeting-request email.
+  - No live chat. Intercom was removed in 2026-11 (about 2–3 conversations a month over six months).
 - Routes: `/`, `/kr`, `/quote`, `/services/{air-freight,ocean-freight,special-cargo,exw-pickup,incoterms}-korea`, `/network/korea-agent-network`. Planned in COPY.md: a cross-border service page, an insights guide, a contact page.
 - Language: English is the primary and `x-default`. Korean lives at `/kr`. Korean service pages don't exist yet, but expanding `/kr` for Korean shippers is in scope.
 

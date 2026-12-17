@@ -1,1 +1,1 @@
-⬆️ vitest 5 짝 맞춤 — @vitest/coverage-v8 5.1.0·@types/node 24(런타임 Node 24 와 일치)
+🔄 Replace Intercom chat with a Cal.com booking link (NEXT_PUBLIC_KSWAYS_BOOKING_URL) and close Intercom CSP origins

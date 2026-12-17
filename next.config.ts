@@ -1,7 +1,9 @@
 import type { NextConfig } from 'next';
 
-// Intercom 도메인은 공식 CSP 문서(intercom.com/help/en/articles/3894) US 리전 기준.
-// 워크스페이스가 EU/AU 호스팅이면 .eu/.au 변형 추가 필요 — preview 콘솔 violation으로 검출됨.
+// The only third-party origin is Unsplash for images. Consultation booking is a plain Cal.com link
+// (new tab) with no script or iframe, so no Cal.com origin is opened here. Add it if that changes
+// to a popup or inline embed. The site frames nothing, hence frame-src 'none' (closed together
+// with the Intercom removal, which also dropped the YouTube/Vimeo/Wistia entries it required).
 // script-src에 nonce 대신 'unsafe-inline'을 쓰는 이유: nonce는 전 페이지를 dynamic rendering으로
 // 강제해 SSG를 잃음. 이 사이트는 사용자 입력을 렌더링하지 않아 inline-XSS sink가 없음.
 // isDev 완화(unsafe-eval, ws:)는 react-refresh/HMR 요구사항 — 프로덕션 정책에는 절대 포함 금지.
@@ -14,18 +16,16 @@ import type { NextConfig } from 'next';
 export function buildContentSecurityPolicy(isDev: boolean): string {
   return [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''} https://app.intercom.io https://widget.intercom.io https://js.intercomcdn.com`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ''}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://images.unsplash.com https://js.intercomcdn.com https://static.intercomassets.com https://downloads.intercomcdn.com https://uploads.intercomusercontent.com https://gifs.intercomcdn.com https://video-messages.intercomcdn.com https://messenger-apps.intercom.io",
-    "font-src 'self' https://js.intercomcdn.com https://fonts.intercomcdn.com",
-    `connect-src 'self'${isDev ? ' ws:' : ''} https://via.intercom.io https://api.intercom.io https://api-iam.intercom.io https://api-ping.intercom.io https://*.intercom-messenger.com wss://*.intercom-messenger.com https://nexus-websocket-a.intercom.io wss://nexus-websocket-a.intercom.io https://nexus-websocket-b.intercom.io wss://nexus-websocket-b.intercom.io https://uploads.intercomcdn.com https://uploads.intercomusercontent.com`,
-    "frame-src https://intercom-sheets.com https://www.intercom-reporting.com https://www.youtube.com https://player.vimeo.com https://fast.wistia.net",
-    "media-src https://js.intercomcdn.com https://downloads.intercomcdn.com",
+    "img-src 'self' data: blob: https://images.unsplash.com",
+    "font-src 'self'",
+    `connect-src 'self'${isDev ? ' ws:' : ''}`,
+    "frame-src 'none'",
     "worker-src 'self' blob:",
-    "child-src blob: https://intercom-sheets.com https://www.intercom-reporting.com https://www.youtube.com https://player.vimeo.com https://fast.wistia.net",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self' https://intercom.help https://api-iam.intercom.io",
+    "form-action 'self'",
     "frame-ancestors 'none'",
     'upgrade-insecure-requests',
   ].join('; ');

@@ -10,6 +10,21 @@ export const brandName = 'KS WAYS';
 export const contactEmail = 'info@ksways.co';
 export const contactTelephone = '+82 2 6961 5778';
 export const contactFax = '+82 2 6961 5765';
+
+// Cal.com consultation booking page, set per environment via NEXT_PUBLIC_KSWAYS_BOOKING_URL.
+// When it is unset, the schedule CTAs fall back to a prefilled meeting-request email.
+// Only https URLs are accepted, so a mistyped value can never become a javascript: link.
+export function resolveBookingUrl(raw: string | undefined): string | undefined {
+  const value = raw?.trim();
+  if (!value) return undefined;
+  try {
+    return new URL(value).protocol === 'https:' ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export const bookingUrl = resolveBookingUrl(process.env.NEXT_PUBLIC_KSWAYS_BOOKING_URL);
 export const shareImage = {
   url: '/assets/ksways-logo-color.png',
   width: 1200,

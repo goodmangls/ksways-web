@@ -9,7 +9,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.en.contact.email).toBe('info@ksways.co');
     expect(homeContent.en.contact.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.en.contact.fax).toBe('Fax +82 2 6961 5765');
-    expect(homeContent.en.contact.body).toContain('Zoom / Calendly');
+    expect(homeContent.en.contact.body).toContain('Zoom / Cal.com');
     expect(homeContent.en.contact.schedule).toBe('Schedule consultation');
     expect(homeContent.en.operating.services.find((service) => service.title === 'Air Freight')?.href).toBe('/services/air-freight-korea');
     expect(homeContent.en.operating.services.find((service) => service.title === 'Ocean Freight')?.href).toBe('/services/ocean-freight-korea');
@@ -126,7 +126,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.kr.contact.email).toBe('info@ksways.co');
     expect(homeContent.kr.contact.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.kr.contact.fax).toBe('Fax +82 2 6961 5765');
-    expect(homeContent.kr.contact.body).toContain('Zoom / Calendly');
+    expect(homeContent.kr.contact.body).toContain('Zoom / Cal.com');
     expect(homeContent.kr.contact.schedule).toBe('상담 일정 잡기');
     expect(homeContent.kr.operating.services.find((service) => service.title === '항공 운송')?.href).toBe('/services/air-freight-korea');
     expect(homeContent.kr.operating.services.find((service) => service.title === '해상 운송')?.href).toBe('/services/ocean-freight-korea');

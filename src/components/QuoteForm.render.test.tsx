@@ -340,3 +340,24 @@ describe('QuoteForm interactions', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('QuoteForm consultation booking link', () => {
+  afterEach(cleanup);
+
+  it('offers the Cal.com booking page in the handoff panel when a booking URL is set', () => {
+    render(<QuoteForm bookingUrl="https://cal.com/ksways/30min" />);
+
+    const aside = screen.getByRole('complementary');
+    const link = within(aside).getByRole('link', { name: /Book a consultation/i });
+    expect(link).toHaveAttribute('href', 'https://cal.com/ksways/30min');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('shows no booking link while no booking URL is configured', () => {
+    render(<QuoteForm bookingUrl={undefined} />);
+
+    expect(screen.queryByRole('link', { name: /Book a consultation/i })).toBeNull();
+  });
+});
+

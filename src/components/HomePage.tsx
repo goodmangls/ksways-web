@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Locale } from '@/lib/i18n';
 import { getLocalizedPath } from '@/lib/i18n';
 import type { homeContent } from '@/lib/content';
-import { faqJsonLd, homeFaqs, organizationJsonLd } from '@/lib/seo';
+import { bookingUrl, faqJsonLd, homeFaqs, organizationJsonLd } from '@/lib/seo';
 import { getHeroSlides } from '@/lib/hero-slides';
 import { ContactActions } from './ContactActions';
 import { SiteFooter } from './SiteFooter';
@@ -61,7 +61,6 @@ export function HomePage({ locale, copy }: Props) {
   const toggleHref = getLocalizedPath(locale === 'en' ? '/' : '/kr', alternateLocale);
   const quoteHref = '/quote';
   const networkHref = '/network/korea-agent-network';
-  const scheduleUrl = process.env.NEXT_PUBLIC_KSWAYS_CALENDLY_URL?.trim();
   const contactPhoneHref = `tel:${copy.contact.phone.replace(/[^+\d]/g, '')}`;
   const faqs = homeFaqs[locale];
 
@@ -276,7 +275,7 @@ export function HomePage({ locale, copy }: Props) {
             scheduleLabel={copy.contact.schedule}
             email={copy.contact.email}
             locale={locale}
-            scheduleUrl={scheduleUrl}
+            scheduleUrl={bookingUrl}
           />
         </div>
       </section>

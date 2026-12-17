@@ -153,7 +153,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: 'Ready to move smarter?',
-      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Zoom / Calendly consultation through info@ksways.co for a clear first review.',
+      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Zoom / Cal.com consultation through info@ksways.co for a clear first review.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -274,7 +274,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: '더 스마트하게 이동할 준비가 되셨나요?',
-      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Zoom / Calendly 미팅 요청을 명확하게 접수합니다.',
+      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Zoom / Cal.com 미팅 요청을 명확하게 접수합니다.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
