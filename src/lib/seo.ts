@@ -40,7 +40,7 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'KS WAYS — The Smart Way to Global Logistics',
   description:
-    'KS WAYS is a global ocean and air logistics company with sea freight strength and WCA member network cooperation.',
+    'KS WAYS is a global ocean and air logistics company with sea freight strength and WCA and MPL member network cooperation.',
   alternates: {
     canonical: '/',
     languages: {
@@ -51,7 +51,7 @@ export const rootMetadata: Metadata = {
   },
   openGraph: {
     title: 'KS WAYS — The Smart Way to Global Logistics',
-    description: 'Global ocean and air logistics with sea freight strength and WCA member network cooperation.',
+    description: 'Global ocean and air logistics with sea freight strength and WCA and MPL member network cooperation.',
     url: siteUrl,
     siteName: brandName,
     type: 'website',
@@ -128,7 +128,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'Is KS WAYS a WCA member logistics company?',
-      answer: 'Yes. KS WAYS is a WCA member and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
+      answer: 'Yes. KS WAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
     },
     {
       question: 'Can KS WAYS handle EXW pickup in Korea?',
@@ -154,7 +154,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'KS WAYS는 WCA 회원 물류회사인가요?',
-      answer: '네. KS WAYS는 WCA 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
+      answer: '네. KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
     },
     {
       question: 'KS WAYS는 한국 EXW 픽업을 지원하나요?',

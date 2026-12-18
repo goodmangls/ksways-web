@@ -8,7 +8,7 @@ import { ContactActions } from './ContactActions';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { BodyText, CardHeading, SectionHeading } from './Typography';
-import { WcaBadge } from './WcaBadge';
+import { NetworkBadge } from './NetworkBadge';
 import { WcaMemberTools } from './WcaMemberTools';
 import { ArrowIcon } from './ArrowIcon';
 import { HeroPhotoPanel } from './HeroPhotoPanel';
@@ -102,9 +102,11 @@ export function HomePage({ locale, copy }: Props) {
             {copy.hero.proof.map((item) => (
               <div key={item.label} className="flex flex-col-reverse gap-2.5 border-b border-border-dark py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:py-9 sm:pr-8 sm:last:border-r-0 sm:[&:not(:first-child)]:pl-8">
                 <dt className="text-sm text-white/76">{item.label}</dt>
-                {item.mark ? (
-                  <dd>
-                    <WcaBadge variant={item.mark} label={item.value} height={56} />
+                {item.marks ? (
+                  <dd className="flex flex-wrap items-center gap-3">
+                    {item.marks.map((mark) => (
+                      <NetworkBadge key={mark.variant} variant={mark.variant} label={mark.label} height={56} />
+                    ))}
                   </dd>
                 ) : (
                   <dd className="text-[clamp(28px,3vw,40px)] font-black leading-none tracking-[-.025em] text-white">{item.value}</dd>
@@ -241,7 +243,7 @@ export function HomePage({ locale, copy }: Props) {
             <BodyText measure="narrow" className="mt-5">
               {locale === 'kr'
                 ? '견적과 파트너십 문의 전에 필요한 핵심 정보를 짧고 명확하게 정리했습니다.'
-                : 'Clear answers for ocean freight, air freight, and WCA partner enquiries.'}
+                : 'Clear answers for ocean freight, air freight, and WCA and MPL partner enquiries.'}
             </BodyText>
           </div>
           <div className="border-t border-navy">

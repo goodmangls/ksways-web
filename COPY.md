@@ -7,7 +7,7 @@ It should be used as the source of truth for homepage copy, service-page expansi
 > **Positioning lock (2026-09-09)**
 >
 > 1. **Main offer**: Ocean and air logistics **from Korea to worldwide destinations** (ocean-led, air as core companion).
-> 2. **Business model**: Global forwarding through **WCA partner networking** — primary audience is overseas freight forwarders / WCA partners who appoint KS WAYS as Korea origin agent.
+> 2. **Business model**: Global forwarding through **WCA and MPL partner networking** — primary audience is overseas freight forwarders / WCA and MPL partners who appoint KS WAYS as Korea origin agent. MPL (MarcoPoloLine Group) membership started 2026-12-18; see "MPL membership" below.
 > 3. **Do not claim China/Japan or NE Asia regional coverage — anywhere.** The business is Korea-origin ocean and air; regional-coverage language misstates it. Removed from the live site on 2026-09-17, and `content.test.ts` / `seo.test.ts` / `service-pages.test.ts` now fail the build if it returns. Keep Korea geography. Exporters/importers/brands remain secondary audiences.
 
 ---
@@ -42,6 +42,7 @@ KS WAYS is a Korea-origin global logistics company providing ocean freight and a
 - Korea origin agent
 - Ocean freight strength
 - WCA member network
+- MPL member network
 - Global logistics partner
 - Freight forwarding
 - Ocean freight
@@ -355,6 +356,25 @@ Recommended:
 - `Korea origin execution for partners' worldwide lanes`
 - `Responsive communication and operational accountability`
 - `Route and lead-sharing opportunities`
+
+#### MPL membership (MarcoPoloLine Group)
+
+KS WAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18. MPL is a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. Source review and decisions: `docs/01-plan/features/mpl-membership-content.md`.
+
+- **Order and weight**: name WCA first ("WCA and MPL", "WCA·MPL"), but show both networks with equal weight. Marks render at the same height (`NetworkBadge`).
+- **Names**: write `MarcoPoloLine Group (MPL)` on first use in body text, then `MPL`. Labels may use `MPL` alone.
+- **Dates**: never state a start date earlier than December 2026.
+- **Don't**:
+  - Claim an exclusive MPL agency for Korea (MPL allows up to 5 members per country; another Korean member exists).
+  - Present the MPL Payment Protection Plan (PPP) as a guarantee or quote its amounts. KS WAYS is a full member, so PPP participation is mandatory and may be stated as a fact: `As a full member, KS WAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms.`
+  - Copy MPL's office or country counts without a date; MPL's own pages disagree.
+  - Reuse MPL's marketing lines as KS WAYS claims.
+
+| Place | EN | KR |
+|---|---|---|
+| Hero eyebrow | `Global ocean and air logistics. WCA and MPL network member.` | `글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.` |
+| Network headline | `Partner networks behind every Korea-origin shipment.` | `한국발 화물을 잇는 글로벌 파트너 네트워크.` |
+| Footer credential | `WCA · MPL Member` — `Global partner networks` | `WCA·MPL 회원사` — `글로벌 파트너 네트워크` |
 
 #### WCAworld member tools (WQS · PartnerPay)
 
