@@ -1,1 +1,1 @@
-📝 docs: refresh README and AGENTS.md for MPL membership, add CLAUDE.md
+🐛 fix: show MPL in home SEO, localize footer mark alt text, spell out MPL in hero lead

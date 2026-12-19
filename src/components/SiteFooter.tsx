@@ -56,8 +56,8 @@ export function SiteFooter({ footer }: { footer: FooterCopy }) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <BrandLogo />
               <span aria-hidden="true" className="h-10 w-px bg-white/16" />
-              <NetworkBadge variant="world" label="WCAworld member" height={52} />
-              <NetworkBadge variant="mpl" label="MarcoPoloLine Group (MPL) member" height={52} />
+              <NetworkBadge variant="world" label={footer.marks.wcaWorld} height={52} />
+              <NetworkBadge variant="mpl" label={footer.marks.mpl} height={52} />
             </div>
             <BodyText tone="onDark" measure="default" className="mt-6">{footer.tagline}</BodyText>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">

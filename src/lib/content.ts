@@ -82,6 +82,8 @@ export type HomeCopy = {
     phone: string;
     fax: string;
     credentials: Array<{ label: string; value: string }>;
+    /** Accessible names of the footer network marks, in the page language. */
+    marks: { wcaWorld: string; mpl: string };
     columns: Array<{ title: string; links: Array<{ label: string; href: string }> }>;
     legal: string;
   };
@@ -105,7 +107,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: 'Global ocean and air logistics. WCA and MPL network member.',
       headline: 'The smart way to global logistics',
-      lead: 'KS WAYS gives global freight forwarders a trusted global forwarding company in Korea — WCA and MPL partner cooperation, Korea’s gateway position on global routes, and reliable ocean, air, and special cargo coordination.',
+      lead: 'KS WAYS gives global freight forwarders a trusted global forwarding company in Korea — WCA and MarcoPoloLine Group (MPL) partner cooperation, Korea’s gateway position on global routes, and reliable ocean, air, and special cargo coordination.',
       primaryCta: 'Get a Quote',
       secondaryCta: 'Explore Partner Network',
       proof: [
@@ -187,6 +189,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         { label: 'Ocean strength', value: 'FCL · LCL execution' },
         { label: 'Industry Experience', value: 'Airline cargo · Express logistics · Shipping lines' },
       ],
+      marks: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
       columns: [
         {
           title: 'Company',
@@ -233,7 +236,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: '글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.',
       headline: '글로벌 물류를 위한 스마트한 길',
-      lead: 'KS WAYS는 해상물류와 항공물류를 책임지는 글로벌 물류회사로, 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, 긴급 항공화물 검토, WCA·MPL 글로벌 네트워크 기반의 파트너 조율을 제공합니다.',
+      lead: 'KS WAYS는 해상물류와 항공물류를 책임지는 글로벌 물류회사로, 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, 긴급 항공화물 검토, WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율을 제공합니다.',
       primaryCta: '견적 문의',
       secondaryCta: '파트너 네트워크 보기',
       proof: [
@@ -315,6 +318,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         { label: '해운 강점', value: 'FCL · LCL 실행' },
         { label: 'Industry Experience', value: '항공화물 · 특송 물류 · 해운사 운영' },
       ],
+      marks: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
       columns: [
         {
           title: '회사',

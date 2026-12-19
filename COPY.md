@@ -375,6 +375,9 @@ KS WAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18
 | Hero eyebrow | `Global ocean and air logistics. WCA and MPL network member.` | `글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.` |
 | Network headline | `Partner networks behind every Korea-origin shipment.` | `한국발 화물을 잇는 글로벌 파트너 네트워크.` |
 | Footer credential | `WCA · MPL Member` — `Global partner networks` | `WCA·MPL 회원사` — `글로벌 파트너 네트워크` |
+| Hero lead (first body use, full name) | `… WCA and MarcoPoloLine Group (MPL) partner cooperation …` | `… WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율 …` |
+| Home SEO description (`homeSeo`) | `… and a WCA and MarcoPoloLine Group (MPL) member, …`; share preview `… as a WCA and MPL member.` | `KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 …`; share preview `… WCA·MPL 회원 해상·항공 물류회사 …` |
+| Footer mark alt text | `WCAworld member` · `MarcoPoloLine Group (MPL) member` | `WCAworld 회원사` · `MarcoPoloLine Group(MPL) 회원사` |
 
 #### WCAworld member tools (WQS · PartnerPay)
 

@@ -59,8 +59,13 @@ describe('HomePage render smoke', () => {
 
       // 푸터는 모든 페이지에 붙으므로 WCA 는 인지도가 높은 WCAworld 상위 브랜드, 그다음 MPL
       const footer = screen.getByRole('contentinfo');
-      const wcaWorld = within(footer).getByRole('img', { name: 'WCAworld member' });
-      const footerMpl = within(footer).getByRole('img', { name: 'MarcoPoloLine Group (MPL) member' });
+      // 대체 텍스트는 페이지 언어로 — /kr 스크린 리더 사용자에게 영어로 읽히지 않게
+      const footerMarkNames = {
+        en: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
+        kr: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
+      }[locale];
+      const wcaWorld = within(footer).getByRole('img', { name: footerMarkNames.wcaWorld });
+      const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
       expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo.svg');
       expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo.svg');
       expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
