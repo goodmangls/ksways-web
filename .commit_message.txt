@@ -1,1 +1,1 @@
-📸 test: update visual baselines for MPL network marks and copy
+📝 docs: refresh README and AGENTS.md for MPL membership, add CLAUDE.md

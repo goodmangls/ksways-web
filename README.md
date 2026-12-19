@@ -1,43 +1,60 @@
 # KS WAYS Web
 
-KS WAYS brand landing page built with Next.js 16, TypeScript, Tailwind CSS v4, and path-based bilingual routing.
+KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and path-based bilingual routing (English default, Korean at `/kr`). Production: `ksways.co`.
 
 ## Routes
 
-- `/` — Primary global homepage
-- `/kr` — Korean content
+- `/` — Primary global homepage (English)
+- `/kr` — Korean homepage
 - /quote — structured freight quote request form
-- `/services/special-cargo-korea` — Special cargo review service page
-- Language toggle maps `/` ↔ `/kr`.
+- `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
+- `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) member section
+- `/robots.txt`, `/sitemap.xml`
+- The language toggle maps `/` ↔ `/kr`.
 
-## Brand Direction
+## Brand and content
 
 - Family look from Goodman GLS: deep navy, large editorial headline, logistics control-tower card, proof panels.
 - KS WAYS accent identity: Route Bronze (`#B88A5A`) for actions, Warm Gold (`#E7C99A`) for highlights on dark surfaces. The earlier Electric Teal/Cyan identity is retired; `src/brand-palette.test.ts` fails if it returns. Components use palette tokens (`bg-navy`, `text-accent-ink`), never hex.
-- Public terminology avoids “Network Marketing”; uses Partner Network / Agent Network / referral-based logistics cooperation.
-- `DESIGN.md` is the source of truth for visual tokens, component rules, brand spelling, mobile touch-target standards, and global logistics positioning.
+- Partner networks: KS WAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); the MPL mark sits on a light plate.
+- Public terminology avoids “Network Marketing”; it uses Partner Network / Agent Network / referral-based logistics cooperation.
+- Source-of-truth documents:
+  - `DESIGN.md` — visual tokens, component rules, network marks, mobile touch targets.
+  - `PRODUCT.md` — audience, positioning, claims we may and may not make (no exclusive-agency claims; MPL PPP is never presented as a guarantee).
+  - `COPY.md` — copy guide and approved EN/KR wording, including the MPL section.
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_KSWAYS_BOOKING_URL` | Cal.com booking link used by the "book a call" pop-up. Set in Vercel; rebuild after changing it. |
 
 ## Commands
 
 ```bash
-npm install
-npm run test:run
-npm run lint
-NODE_OPTIONS='--max-old-space-size=1536' npm run build
+npm ci
+npm run dev              # development server
+npm run lint             # ESLint
+npm run type-check       # tsc --noEmit
+npm run test:run         # Vitest unit tests
+npm run build            # production build
 npm run start -- --hostname 127.0.0.1 --port 3010
+npm run test:e2e         # Playwright quote flow + page smoke
+npm run test:visual:update:docker   # regenerate visual baselines (Docker required)
 ```
 
-## Verification Snapshot
+Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the same Playwright Docker image that CI uses. Never update them with a local, non-Docker run.
 
-- Unit tests: 5 passed
-- ESLint: passed
-- Production build: passed
-- Static routes generated: `/`, `/_not-found`, `/kr`, `/quote`, `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea`, `/network/korea-agent-network`, `/robots.txt`, `/sitemap.xml`
-- Browser QA: desktop/mobile EN/KR screenshots, no console errors, no page errors, no horizontal overflow
+## Verification snapshot (2026-12-19)
 
-## Deployment Notes
+- Unit tests: 190 passed (24 files)
+- ESLint and `tsc --noEmit`: passed
+- Production build: passed (13 static pages)
+- Visual regression: 16 screenshots (EN/KR home, quote, air freight at 320/768/1024/1440 px) plus 2 placeholder-fit checks; baselines regenerated for the MPL mark
 
-- Recommended Vercel account/project owner: `goodman-jways`
-- Recommended GitHub owner: `goodmangls`
-- Production domain target: `ksways.co`
-- Keep English as `x-default` and Korean canonical at `/kr`.
+## Deployment
+
+- Vercel team scope: `goodman-ksways`
+- GitHub: `goodmangls/ksways-web`
+- Production domain: `ksways.co`
+- Keep English as `x-default` and the Korean canonical at `/kr`.
