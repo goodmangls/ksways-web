@@ -522,7 +522,7 @@ export const servicePages: ServicePage[] = [
     },
     eyebrow: 'Korea Agent Network',
     title: 'Korea logistics support for global partners',
-    lead: 'KS WAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA and MPL network cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+    lead: 'KS WAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA and MarcoPoloLine Group (MPL) network cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     trustCards: [
       {
         label: 'Global access',
