@@ -16,7 +16,7 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 - Family look from Goodman GLS: deep navy, large editorial headline, logistics control-tower card, proof panels.
 - KS WAYS accent identity: Route Bronze (`#B88A5A`) for actions, Warm Gold (`#E7C99A`) for highlights on dark surfaces. The earlier Electric Teal/Cyan identity is retired; `src/brand-palette.test.ts` fails if it returns. Components use palette tokens (`bg-navy`, `text-accent-ink`), never hex.
-- Partner networks: KS WAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); the MPL mark sits on a light plate.
+- Partner networks: KS WAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); on navy all marks use solid-white versions (`public/assets/*-white.svg`), like the reverse KS WAYS logo.
 - Public terminology avoids “Network Marketing”; it uses Partner Network / Agent Network / referral-based logistics cooperation.
 - Source-of-truth documents:
   - `DESIGN.md` — visual tokens, component rules, network marks, mobile touch targets.

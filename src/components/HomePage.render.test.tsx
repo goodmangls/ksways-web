@@ -44,14 +44,16 @@ describe('HomePage render smoke', () => {
       const proofStrip = container.querySelector('dl[aria-label="Key proof points"]') as HTMLElement;
       const interGlobal = within(proofStrip).getByRole('img', { name: wcaMark.label });
       const mpl = within(proofStrip).getByRole('img', { name: mplMark.label });
-      expect(interGlobal.getAttribute('src')).toContain('/assets/wca-inter-global-badge.svg');
-      expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo.svg');
+      // 어두운 면에서는 KS WAYS 로고처럼 흰색 단색판을 쓴다(판 없음)
+      expect(interGlobal.getAttribute('src')).toContain('/assets/wca-inter-global-badge-white.svg');
+      expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
       expect(within(proofStrip).getByText(membership.label)).toBeInTheDocument();
 
       // WCA 가 먼저, 두 마크는 같은 높이(동등 노출)
       expect(interGlobal.compareDocumentPosition(mpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-      const plate = mpl.parentElement as HTMLElement;
-      expect(plate.style.height).toBe(`${interGlobal.getAttribute('height')}px`);
+      const mplBox = mpl.parentElement as HTMLElement;
+      expect(mplBox.style.height).toBe(`${interGlobal.getAttribute('height')}px`);
+      expect(mplBox.className).not.toMatch(/\bbg-/);
 
       // Say It Once — 네트워크 섹션에는 다시 붙이지 않는다
       expect(document.getElementById('network')!.querySelector('img[src*="wca-inter-global-badge"], img[src*="mpl-logo"]')).toBeNull();
@@ -66,8 +68,8 @@ describe('HomePage render smoke', () => {
       }[locale];
       const wcaWorld = within(footer).getByRole('img', { name: footerMarkNames.wcaWorld });
       const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
-      expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo.svg');
-      expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo.svg');
+      expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo-white.svg');
+      expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
       expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       cleanup();
     }

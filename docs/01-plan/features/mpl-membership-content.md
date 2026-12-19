@@ -84,6 +84,7 @@ The site is built around WCA today (PRODUCT.md "Model: global forwarding through
 Implemented in the working tree, not committed or deployed:
 
 - `NetworkBadge` (renamed from `WcaBadge`) renders WCA marks as before and the MPL mark on a light plate, all at the same height.
+- 2026-12-19 (after merge of #102): the user found the colour marks too prominent. All network marks on navy now use solid-white versions (`*-white.svg`, plate removed, fills set to white), like the reverse KS WAYS logo. The light plate is gone.
 - Home hero proof strip: "Global networks" cell shows WCA Inter Global, then MPL (56px).
 - Footer: WCAworld, then MPL (52px), on every page.
 - Copy (EN/KR): hero eyebrow and lead, company body/pillar (KR), network section (§3 copy), footer tagline, legal line, FAQ intro, SEO descriptions and the "WCA member" FAQ answer, partnership mailto template.
