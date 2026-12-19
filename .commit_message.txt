@@ -1,1 +1,1 @@
-✨ feat: show MarcoPoloLine Group (MPL) membership next to WCA across the site
+📸 test: update visual baselines for MPL network marks and copy
