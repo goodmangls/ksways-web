@@ -54,8 +54,8 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
 - Voice: professional, direct, calm, and practical rather than exaggerated. KS WAYS is the Korea-side partner forwarders rely on.
 - Assets in `public/assets/`:
   - KS WAYS logos: `ksways-logo-color.png` and `ksways-logo-reverse.png`.
-  - WCA marks: `wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `wca-wqs-seal.png` and `wca-partnerpay-seal.png`.
-  - MPL mark: `mpl-logo.svg`, converted from MPL's `logoMPL2024.pdf`. It has no dark-background version, so the site shows it on a light plate (`NetworkBadge`). MPL's logo usage rules are still pending (2026-12-18).
+  - WCA marks: `wcaworld-logo.svg`, `wca-inter-global-badge.svg` (colour masters), their `*-white.svg` versions used on navy, `wca-wqs-seal.png` and `wca-partnerpay-seal.png`.
+  - MPL mark: `mpl-logo.svg`, converted from MPL's `logoMPL2024.pdf`. On navy the site uses `mpl-logo-white.svg`, a solid-white version made from it (`NetworkBadge`, 2026-12-19). MPL's logo usage rules are still pending.
 - DESIGN.md is the visual authority. PRODUCT.md records no visual decisions.
 
 ## Evidence on Hand

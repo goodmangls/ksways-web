@@ -1,1 +1,1 @@
-📝 fix: spell out MPL on network page lead, scope first-screen claim to desktop
+🎨 style: show WCA and MPL network marks in solid white on dark surfaces
