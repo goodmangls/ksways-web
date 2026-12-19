@@ -60,6 +60,13 @@ describe('KS WAYS technical SEO plumbing', () => {
     expect(koreanSeo).not.toContain('중국');
     expect(koreanSeo).not.toContain('일본');
     expect(koreanSeo).toContain('30년 이상');
+    // 페이지별 metadata 가 rootMetadata 를 덮으므로, 네트워크 회원 자격은 홈 설명·공유 미리보기에 직접 있어야 한다
+    for (const locale of ['en', 'kr'] as const) {
+      for (const text of [homeSeo[locale].description, homeSeo[locale].openGraph?.description, homeSeo[locale].twitter?.description]) {
+        expect(text).toContain('WCA');
+        expect(text).toContain('MPL');
+      }
+    }
     expect(koreanSeo).toContain('Industry Experience');
     expect(koreanSeo).toContain('항공화물');
     expect(koreanSeo).toContain('특송 물류');

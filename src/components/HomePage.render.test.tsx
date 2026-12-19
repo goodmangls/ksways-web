@@ -34,24 +34,41 @@ describe('HomePage render smoke', () => {
     });
   });
 
-  it('shows WCA Inter Global once, in the hero proof strip, and WCAworld in the site-wide footer', () => {
+  it('shows WCA Inter Global and MPL once each, WCA first, in the hero proof strip, and both networks in the site-wide footer', () => {
     for (const locale of ['en', 'kr'] as const) {
       const { container } = render(<HomePage locale={locale} copy={homeContent[locale]} />);
-      const membership = homeContent[locale].hero.proof.find((item) => item.mark === 'inter-global')!;
+      const membership = homeContent[locale].hero.proof.find((item) => item.marks)!;
+      const [wcaMark, mplMark] = membership.marks!;
 
       // 첫 화면에서 회원 자격이 보이도록 히어로 실적 띠의 텍스트 대신 공식 마크를 쓴다
       const proofStrip = container.querySelector('dl[aria-label="Key proof points"]') as HTMLElement;
-      const interGlobal = within(proofStrip).getByRole('img', { name: membership.value });
+      const interGlobal = within(proofStrip).getByRole('img', { name: wcaMark.label });
+      const mpl = within(proofStrip).getByRole('img', { name: mplMark.label });
       expect(interGlobal.getAttribute('src')).toContain('/assets/wca-inter-global-badge.svg');
+      expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo.svg');
       expect(within(proofStrip).getByText(membership.label)).toBeInTheDocument();
 
+      // WCA 가 먼저, 두 마크는 같은 높이(동등 노출)
+      expect(interGlobal.compareDocumentPosition(mpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const plate = mpl.parentElement as HTMLElement;
+      expect(plate.style.height).toBe(`${interGlobal.getAttribute('height')}px`);
+
       // Say It Once — 네트워크 섹션에는 다시 붙이지 않는다
-      expect(document.getElementById('network')!.querySelector('img[src*="wca-inter-global-badge"]')).toBeNull();
+      expect(document.getElementById('network')!.querySelector('img[src*="wca-inter-global-badge"], img[src*="mpl-logo"]')).toBeNull();
       expect(container.querySelectorAll('img[src*="wca-inter-global-badge"]')).toHaveLength(1);
 
-      // 푸터는 모든 페이지에 붙으므로 사이트 전역 마크는 인지도가 높은 WCAworld 상위 브랜드다
+      // 푸터는 모든 페이지에 붙으므로 WCA 는 인지도가 높은 WCAworld 상위 브랜드, 그다음 MPL
       const footer = screen.getByRole('contentinfo');
-      expect(within(footer).getByRole('img', { name: 'WCAworld member' }).getAttribute('src')).toContain('/assets/wcaworld-logo.svg');
+      // 대체 텍스트는 페이지 언어로 — /kr 스크린 리더 사용자에게 영어로 읽히지 않게
+      const footerMarkNames = {
+        en: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
+        kr: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
+      }[locale];
+      const wcaWorld = within(footer).getByRole('img', { name: footerMarkNames.wcaWorld });
+      const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
+      expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo.svg');
+      expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo.svg');
+      expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       cleanup();
     }
   });

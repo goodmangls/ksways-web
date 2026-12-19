@@ -8,21 +8,21 @@ web
 
 ## Users
 
-- **Primary: overseas freight forwarders and WCA partners** who need a Korea origin agent. They usually arrive having already seen KS WAYS on WCAworld, or from search, and are checking whether this is a partner they can hand Korea-origin cargo to. Their job is to appoint a dependable Korea-side agent and then quote their own customers with confidence.
+- **Primary: overseas freight forwarders and WCA and MPL partners** who need a Korea origin agent. They usually arrive having already seen KS WAYS on WCAworld or in the MarcoPoloLine Group (MPL) member list, or from search, and are checking whether this is a partner they can hand Korea-origin cargo to. Their job is to appoint a dependable Korea-side agent and then quote their own customers with confidence.
 - **Secondary: Korean exporters, importers, manufacturers and brands** shipping from Korea to worldwide destinations. `/kr` is for them (confirmed 2026-10-31).
 
 ## Product Purpose
 
 ksways.co is the public site of KSWAYS CO.,LTD. (brand: KS WAYS), a Korea-origin ocean and air logistics company. It exists to win **partner appointments**: an overseas forwarder decides to make KS WAYS its Korea origin agent and makes contact by email (`info@ksways.co`), WCAworld WQS or a consultation call. Quote requests through `/quote` matter, but they come after that relationship (confirmed 2026-10-31).
 
-Success means a forwarder leaves understanding three things: what KS WAYS executes on the Korea side, that it is a real WCA member with industry depth, and how to start working together.
+Success means a forwarder leaves understanding three things: what KS WAYS executes on the Korea side, that it is a real WCA and MPL member with industry depth, and how to start working together.
 
 ## Positioning
 
 Locked in COPY.md, 2026-09-09:
 
 1. **Offer:** ocean and air freight **from Korea to worldwide destinations**. Ocean-led, with air as the core companion mode. Pickup under any Incoterms® 2020 rule (EXW, FCA, FOB, CIF, DAP, DDP and the rest), special cargo and cross-border support round it out.
-2. **Model:** global forwarding through **WCA partner networking**. KS WAYS is the Korea origin agent, not a marketplace or a rate shop.
+2. **Model:** global forwarding through **WCA and MPL partner networking**. KS WAYS joined the MarcoPoloLine Group (MPL) as a full member on 2026-12-18. WCA is always named first; both networks get equal visual weight. KS WAYS is the Korea origin agent, not a marketplace or a rate shop.
 3. **Never claim China, Japan or Northeast Asia regional coverage.** This is enforced by `content.test.ts`, `seo.test.ts` and `service-pages.test.ts`.
 
 What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier coordination, documentation, handoff) by a team with 30+ years across airline cargo, express, shipping-line operations and forwarding, reachable through WCAworld's member tools.
@@ -55,12 +55,15 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
 - Assets in `public/assets/`:
   - KS WAYS logos: `ksways-logo-color.png` and `ksways-logo-reverse.png`.
   - WCA marks: `wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `wca-wqs-seal.png` and `wca-partnerpay-seal.png`.
+  - MPL mark: `mpl-logo.svg`, converted from MPL's `logoMPL2024.pdf`. It has no dark-background version, so the site shows it on a light plate (`NetworkBadge`). MPL's logo usage rules are still pending (2026-12-18).
 - DESIGN.md is the visual authority. PRODUCT.md records no visual decisions.
 
 ## Evidence on Hand
 
 - **On the site now:**
   - WCA Inter Global membership.
+  - MarcoPoloLine Group (MPL) full membership, since 2026-12-18.
+  - MPL Payment Protection Plan (PPP) participation (mandatory for full members), stated as a fact on `/network/korea-agent-network`.
   - WCAworld WQS and PartnerPay participation.
   - "30+ years" of combined industry experience across airline cargo, express, shipping lines and forwarding.
   - The hero photo is an Unsplash image whose attribution is still being fixed.
@@ -73,7 +76,9 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - Testimonials.
   - Volumes, TEU counts and on-time percentages.
   - Pricing.
-  - Certifications beyond the WCA marks above.
+  - Certifications beyond the WCA and MPL marks above.
+  - An exclusive MPL agency for Korea. MPL allows up to 5 members per country and has another Korean member.
+  - MPL Payment Protection Plan (PPP) as a guarantee, payment protection promise or with claim amounts. State participation only.
 
 ## Product Principles
 

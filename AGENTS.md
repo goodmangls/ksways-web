@@ -1,6 +1,6 @@
 # AGENTS.md — ksways-web
 
-KS WAYS 이중언어 Next.js 랜딩 페이지. 영어 기본 + `/kr` 라우트. prod = `ksways.co`.
+KS WAYS 이중언어 Next.js 16 사이트. 영어 기본 + `/kr` 라우트. prod = `ksways.co`. 라우트·환경변수·명령 요약은 `README.md`.
 
 이 파일은 에이전트 중립 규약이다. Claude Code · Codex · Cursor · Gemini CLI · opencode 가 모두 읽는다.
 
@@ -21,13 +21,13 @@ KS WAYS 이중언어 Next.js 랜딩 페이지. 영어 기본 + `/kr` 라우트. 
 
 이슈는 GitHub Issues(`goodmangls/ksways-web`)에 두고 `gh` CLI 로 다룬다. See `docs/agents/issue-tracker.md`.
 
-> 참고: 지금까지 실제 작업은 이슈 없이 PR 로만 진행돼 왔다(#1~#27). 이슈 트래커 사용은 이 설정 이후 시작한다.
+> 참고: 지금까지 실제 작업은 이슈 없이 PR 로만 진행돼 왔다(#1~#102, 2026-12-19 기준).
 
 ### Triage labels
 
 다섯 개 표준 역할을 기본 이름 그대로 쓴다 — `needs-triage` · `needs-info` · `ready-for-agent` · `ready-for-human` · `wontfix`. See `docs/agents/triage-labels.md`.
 
-> 이 라벨들은 아직 저장소에 생성돼 있지 않다. `triage` 를 처음 쓸 때 `gh label create` 로 만들면 된다.
+> `wontfix` 만 있고 나머지 네 라벨은 아직 없다. `triage` 를 처음 쓸 때 `gh label create` 로 만들면 된다.
 
 ### Domain docs
 
@@ -42,7 +42,9 @@ Single-context — 루트 `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md
 | 문서 | 역할 |
 |---|---|
 | `DESIGN.md` | 디자인 시스템 단일 출처 — 팔레트·타이포·포커스·브라우저 타깃. 색/대비 변경 전 반드시 확인 |
-| `COPY.md` | 카피 가이드 |
+| `PRODUCT.md` | 대상 고객·포지셔닝·주장 가능 범위(독점 대리점 주장 금지, MPL PPP 를 보증처럼 쓰지 않기 등) |
+| `COPY.md` | 카피 가이드 — 승인된 EN/KR 문구(MPL 섹션 포함) |
+| `docs/01-plan/features/` | 진행 중 기능의 기획 메모(예: `mpl-membership-content.md`) |
 | `docs/archive/2026-07`, `2026-08` | bkit PDCA 6사이클 이력(plan/design/analysis/report). **이력 보존용이며 신규 작업은 여기 쓰지 않는다** |
 
 ## 빌드·검증
@@ -51,15 +53,24 @@ Single-context — 루트 `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md
 npm run dev          # 개발 서버
 npm run lint         # ESLint
 npm run type-check   # tsc --noEmit
-npm run test:run     # vitest (현재 183)
-npm run build        # ⚠️ 로컬 macOS 에서는 실패한다
+npm run test:run     # vitest (2026-12-19 기준 24파일·190건)
+npm run build        # 프로덕션 빌드 (정적 13페이지)
+npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 ```
 
-### 로컬 빌드 실패는 알려진 부채다
+### 로컬 빌드
 
-`npm run build` 는 macOS 에서 `/_global-error` prerender 오류(`TypeError: Cannot read properties of null (reading 'useContext')`, digest `2216620448`)로 실패한다. **Node 22·24 양쪽에서 반증 완료**된 framework debt이며 CI(ubuntu)에서는 통과한다. 로컬 빌드 실패를 보고 원인을 다시 찾지 말 것 — Next 16.3 stable 대기 중이다.
+예전에는 macOS 에서 `/_global-error` prerender 오류(`useContext` of null, digest `2216620448`)로 로컬 빌드가 실패했다. **Next 16.4.6 에서 2026-12-19 macOS 로컬 빌드 통과를 확인했다.** 다시 같은 오류가 나면 Next 버전부터 확인할 것.
 
-로컬 게이트는 lint · tsc · test 세 가지, 빌드 게이트는 CI 가 담당한다.
+- 셸에 `NODE_ENV` 가 설정돼 있으면 빌드가 깨진다. `env -u NODE_ENV npm run build` 로 돌린다.
+
+### 시각 회귀 기준선
+
+`e2e/visual.spec.ts-snapshots/` 의 기준선은 CI `visual` 잡과 **같은 Docker 이미지**에서만 만든다 — `npm run test:visual:update:docker`. 로컬(Docker 없이)에서 `--update-snapshots` 를 돌리지 말 것.
+
+- 꼬리말·헤더처럼 모든 페이지에 나오는 부분을 바꾸면 16장 전부 바뀌는 게 정상이다. 커밋 전에 새 이미지를 열어 의도한 변경인지 확인한다.
+- `docker info` 가 응답 없이 멈추면 Docker Desktop 엔진이 멈춘 것이다. 재시작하면 풀린다(다른 프로젝트 컨테이너도 멈추니 사용자 확인 후).
+- 비교 실행에서 `Timeout 5000ms exceeded` 로 한 건만 실패하고 diff 이미지가 없으면 렌더 지연이다. 그 항목만 `-g '<이름>' --repeat-each 3` 으로 재확인한다.
 
 ### 의존성 업데이트는 Dependabot 이 연다
 
@@ -83,7 +94,17 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/components/Typography.test.tsx` | 텍스트 컴포넌트(`SectionHeading`·`CardHeading`·`BodyText`)의 크기·행간·폭·불투명도, globals.css `:lang(ko)` 한국어 값, 카드 제목 토큰 행간, 전 컴포넌트 12px 미만·행간 1.7 금지, `src/components`+`src/app` 의 본문 크기 문단 행간 1.6–1.65·전체 행간 1.0 미만 금지 |
 | `src/components/HomePage.mobile.test.ts` | 디스플레이 행간 하한 1.0 · 자간 상한 `-0.035em`(홈·서비스 템플릿) · `/kr` 한글 `break-keep` · 모바일 터치 타깃 |
 
+| `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·MPL 판 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
+| `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) |
+
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
+
+## 파트너 네트워크 표기
+
+- KS WAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원이다.
+- WCA 를 먼저 쓰고, 두 네트워크는 시각적으로 동등하게 보인다.
+- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). MPL 로고(`public/assets/mpl-logo.svg`, 받은 PDF 에서 변환)는 연회색 판(`#e9e9e9`) 위에 놓는다. MPL 로고 사용 규정이 오면 판·크기를 다시 본다.
+- 주장 범위는 `PRODUCT.md`, 문구는 `COPY.md` 를 따른다.
 
 ## 크로스 엔진 검증
 
@@ -96,14 +117,14 @@ CI 에는 넣지 않는다 — 엔진 동작은 우리 커밋이 아니라 브�
 
 ## 작업 규칙
 
-- 코드 변경 시 `.commit_message.txt` 에 한 줄 설명(한국어)을 기록한다. **PR 을 연달아 낼 때 이 파일이 충돌**하니 리베이스로 해소할 것.
-- `main` 직접 커밋 대신 브랜치 → PR. CI 게이트는 `quality`(lint·tsc·test)와 `build` 두 개가 필수다.
+- 코드 변경 시 `.commit_message.txt` 에 한 줄 설명(영어, 이모지 포함)을 기록한다(2026-11-19 부터 영어). **PR 을 연달아 낼 때 이 파일이 충돌**하니 리베이스로 해소할 것.
+- `main` 직접 커밋 대신 브랜치 → PR. CI 필수 게이트는 `quality`(lint·tsc·test:coverage) · `build` · `e2e` 세 개다. `visual` 은 실험 잡이라 실패해도 머지를 막지 않는다.
 - 병행 작업자 이력이 있으므로 push 전 `git fetch`.
 - `npm run dev` 는 `next-env.d.ts` 를 `.next/dev/types` 로 바꿔놓는다. 스테이징에 섞이면 CI 빌드와 어긋나니 검증 후 `git status` 를 확인할 것.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 

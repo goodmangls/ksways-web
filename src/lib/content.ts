@@ -1,5 +1,8 @@
 import type { Locale } from './i18n';
 
+/** Network marks the hero proof strip can show. Rendered by `NetworkBadge`. */
+export type NetworkMarkVariant = 'inter-global' | 'mpl';
+
 type Service = {
   title: string;
   body: string;
@@ -31,8 +34,11 @@ export type HomeCopy = {
     lead: string;
     primaryCta: string;
     secondaryCta: string;
-    /** `mark` 가 있으면 값 텍스트 대신 공식 WCA 마크를 그린다. 이때 `value` 는 마크의 대체 텍스트다. */
-    proof: Array<{ label: string; value: string; mark?: 'inter-global' }>;
+    /**
+     * `marks` 가 있으면 값 텍스트 대신 공식 네트워크 마크를 순서대로 같은 높이로 그린다.
+     * 각 마크의 대체 텍스트는 `marks[].label`, `value` 는 셀 전체의 요약이다.
+     */
+    proof: Array<{ label: string; value: string; marks?: Array<{ variant: NetworkMarkVariant; label: string }> }>;
     controlTitle: string;
     controlCenter: string;
   };
@@ -76,6 +82,8 @@ export type HomeCopy = {
     phone: string;
     fax: string;
     credentials: Array<{ label: string; value: string }>;
+    /** Accessible names of the footer network marks, in the page language. */
+    marks: { wcaWorld: string; mpl: string };
     columns: Array<{ title: string; links: Array<{ label: string; href: string }> }>;
     legal: string;
   };
@@ -97,13 +105,20 @@ export const homeContent: Record<Locale, HomeCopy> = {
       skipToContent: 'Skip to content',
     },
     hero: {
-      eyebrow: 'Global ocean and air logistics. WCA network member.',
+      eyebrow: 'Global ocean and air logistics. WCA and MPL network member.',
       headline: 'The smart way to global logistics',
-      lead: 'KS WAYS gives global freight forwarders a trusted global forwarding company in Korea — WCA-backed cooperation, Korea’s gateway position on global routes, and reliable ocean, air, and special cargo coordination.',
+      lead: 'KS WAYS gives global freight forwarders a trusted global forwarding company in Korea — WCA and MarcoPoloLine Group (MPL) partner cooperation, Korea’s gateway position on global routes, and reliable ocean, air, and special cargo coordination.',
       primaryCta: 'Get a Quote',
       secondaryCta: 'Explore Partner Network',
       proof: [
-        { label: 'Global network', value: 'WCA Inter Global member', mark: 'inter-global' },
+        {
+          label: 'Global networks',
+          value: 'WCA Inter Global and MPL member',
+          marks: [
+            { variant: 'inter-global', label: 'WCA Inter Global member' },
+            { variant: 'mpl', label: 'MarcoPoloLine Group (MPL) member' },
+          ],
+        },
         { label: 'Core services', value: 'Ocean · Air' },
         { label: 'Industry Experience', value: '30+ years' },
       ],
@@ -112,7 +127,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     company: {
       headline: 'A global logistics company built for ocean and air freight execution.',
-      body: 'KSWAYS CO.,LTD. combines 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding with WCA partner access across global trade lanes.',
+      body: 'KSWAYS CO.,LTD. combines 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding with WCA and MPL partner access across global trade lanes.',
       pillars: [
         { title: 'Ocean freight strength', body: 'FCL/LCL planning, carrier coordination, loading review, and partner handoff for sea freight movements.' },
         { title: 'Global partner communication', body: 'Structured shipment questions, clear milestone updates, and accountable handoff help partners review Korea-connected cargo with confidence.' },
@@ -131,9 +146,9 @@ export const homeContent: Record<Locale, HomeCopy> = {
       ],
     },
     network: {
-      headline: 'WCA-backed cooperation for global cargo movement.',
-      body: 'As a WCA member, KS WAYS works from its Korea base on global routes, giving global freight forwarders practical routing, responsive updates, and partner-safe handoff control.',
-      points: ['WCA member network', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination', 'Partner-safe handoff control'],
+      headline: 'Partner networks behind every Korea-origin shipment.',
+      body: 'KS WAYS is a member of WCA and the MarcoPoloLine Group (MPL). From its Korea base on global routes, it works with partner forwarders in both networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
+      points: ['WCA Inter Global member', 'MPL member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
       tools: {
         heading: 'Work with us through WCAworld',
         items: [
@@ -162,7 +177,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       schedule: 'Schedule consultation',
     },
     footer: {
-      tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA-backed partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
+      tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA and MPL partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: 'Business Registration No. 196-81-01177',
       address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
@@ -170,10 +185,11 @@ export const homeContent: Record<Locale, HomeCopy> = {
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
       credentials: [
-        { label: 'WCA Member', value: 'Global agent cooperation' },
+        { label: 'WCA · MPL Member', value: 'Global partner networks' },
         { label: 'Ocean strength', value: 'FCL · LCL execution' },
         { label: 'Industry Experience', value: 'Airline cargo · Express logistics · Shipping lines' },
       ],
+      marks: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
       columns: [
         {
           title: 'Company',
@@ -202,7 +218,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           ],
         },
       ],
-      legal: 'Global ocean freight, air freight, and WCA partner cooperation.',
+      legal: 'Global ocean freight, air freight, and WCA and MPL partner cooperation.',
     },
   },
   kr: {
@@ -218,13 +234,20 @@ export const homeContent: Record<Locale, HomeCopy> = {
       skipToContent: '본문으로 건너뛰기',
     },
     hero: {
-      eyebrow: '글로벌 해상·항공 물류. WCA 네트워크 회원사.',
+      eyebrow: '글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.',
       headline: '글로벌 물류를 위한 스마트한 길',
-      lead: 'KS WAYS는 해상물류와 항공물류를 책임지는 글로벌 물류회사로, 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, 긴급 항공화물 검토, WCA 글로벌 네트워크 기반의 파트너 조율을 제공합니다.',
+      lead: 'KS WAYS는 해상물류와 항공물류를 책임지는 글로벌 물류회사로, 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, 긴급 항공화물 검토, WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율을 제공합니다.',
       primaryCta: '견적 문의',
       secondaryCta: '파트너 네트워크 보기',
       proof: [
-        { label: '글로벌 네트워크', value: 'WCA Inter Global 회원사', mark: 'inter-global' },
+        {
+          label: '글로벌 네트워크',
+          value: 'WCA Inter Global·MPL 회원사',
+          marks: [
+            { variant: 'inter-global', label: 'WCA Inter Global 회원사' },
+            { variant: 'mpl', label: 'MarcoPoloLine Group(MPL) 회원사' },
+          ],
+        },
         { label: '핵심 서비스', value: '해상 · 항공' },
         { label: '경력 기반', value: '30년 이상' },
       ],
@@ -233,10 +256,10 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     company: {
       headline: '해상과 항공 운송 실행력을 갖춘 글로벌 물류회사.',
-      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상 Industry Experience와 WCA 기반의 글로벌 파트너 접근성을 결합합니다.',
+      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상 Industry Experience와 WCA·MPL 기반의 글로벌 파트너 접근성을 결합합니다.',
       pillars: [
         { title: '해상물류 강점', body: 'FCL/LCL 라우팅, 운송사 조율, 적입 검토, 파트너 핸드오프까지 해운 중심 실행을 지원합니다.' },
-        { title: 'WCA 네트워크 회원사', body: '세계 최대 글로벌 물류 네트워크 기반의 에이전트 협력으로 국제 커버리지를 확장합니다.' },
+        { title: 'WCA·MPL 네트워크 회원사', body: 'WCA와 MarcoPoloLine Group(MPL), 두 글로벌 물류 네트워크의 에이전트 협력으로 국제 커버리지를 확장합니다.' },
         { title: 'Industry Experience', body: '항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 경험을 바탕으로 현실적인 라우팅과 실행 리스크를 검토합니다.' },
       ],
     },
@@ -252,9 +275,9 @@ export const homeContent: Record<Locale, HomeCopy> = {
       ],
     },
     network: {
-      headline: '글로벌 화물 이동을 위한 WCA 기반 에이전트 협력.',
-      body: 'KS WAYS는 WCA 회원사로서 한국을 거점으로 글로벌 노선을 연결하고, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 핸드오프를 중심으로 글로벌 에이전트 협력을 운영합니다.',
-      points: ['WCA 회원 네트워크', '한국 거점 · 글로벌 노선', '30년 이상 항공·해운·포워딩 경험', '글로벌 파트너 커버리지'],
+      headline: '한국발 화물을 잇는 글로벌 파트너 네트워크.',
+      body: 'KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 핸드오프를 제공합니다.',
+      points: ['WCA Inter Global 회원사', 'MPL 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
       tools: {
         heading: 'WCAworld 회원 도구로 협업하기',
         items: [
@@ -283,7 +306,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       schedule: '상담 일정 잡기',
     },
     footer: {
-      tagline: 'KS WAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
+      tagline: 'KS WAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: '사업자등록번호 196-81-01177',
       address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
@@ -291,10 +314,11 @@ export const homeContent: Record<Locale, HomeCopy> = {
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
       credentials: [
-        { label: 'WCA 회원사', value: '글로벌 에이전트 협력' },
+        { label: 'WCA·MPL 회원사', value: '글로벌 파트너 네트워크' },
         { label: '해운 강점', value: 'FCL · LCL 실행' },
         { label: 'Industry Experience', value: '항공화물 · 특송 물류 · 해운사 운영' },
       ],
+      marks: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
       columns: [
         {
           title: '회사',
@@ -323,7 +347,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           ],
         },
       ],
-      legal: '글로벌 해상 운송, 항공 운송, WCA 파트너 협력을 지원합니다.',
+      legal: '글로벌 해상 운송, 항공 운송, WCA·MPL 파트너 협력을 지원합니다.',
     },
   },
 };

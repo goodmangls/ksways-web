@@ -361,7 +361,7 @@ These rules were adopted on 2026-10-06 from the KS WAYS design system (Claude De
 
 | Rule | Site today |
 |---|---|
-| Supporting text (helpers, captions, notices at 12–14px) | The rules above set body copy only. 17 small-text spots use `leading-relaxed` (1.625) or `leading-snug` (1.375) — 12 in `QuoteForm.tsx`, one each in `QuoteField.tsx`, `SiteFooter.tsx`, `WcaBadge.tsx`, `ServiceLandingPage.tsx` (related-page links) and `WcaMemberTools.tsx` (tool names; 18px on light surfaces, so body-size text at 1.375 that the paragraph scan misses because it is a `<span>`). They pass contrast and the 12px floor, but no leading rule for small text exists yet |
+| Supporting text (helpers, captions, notices at 12–14px) | The rules above set body copy only. 17 small-text spots use `leading-relaxed` (1.625) or `leading-snug` (1.375) — 12 in `QuoteForm.tsx`, one each in `QuoteField.tsx`, `SiteFooter.tsx`, `NetworkBadge.tsx`, `ServiceLandingPage.tsx` (related-page links) and `WcaMemberTools.tsx` (tool names; 18px on light surfaces, so body-size text at 1.375 that the paragraph scan misses because it is a `<span>`). They pass contrast and the 12px floor, but no leading rule for small text exists yet |
 | Helper line opacity — DESIGN.md allows only the four text opacity tokens | The quote-field helper uses ink 66% (`text-navy/66` in `QuoteField.tsx`), which is not one of them. Move it to `text-faint` (64%) or `text-subtle` (76%) |
 
 New page text should go through the Typography components rather than hand-written class strings.
@@ -490,7 +490,7 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 - Hero headline should center the global logistics promise and highlight “global” / “글로벌” in warm gold (`accent-soft`).
 - Primary CTA: quote/contact action with a flat bronze fill (`tertiary`), navy `ink` text, bold weight. Do not reintroduce a gradient fill, and do not use white text.
 - Secondary CTA: partner/network exploration, outlined on dark surfaces.
-- Proof strip: WCA Inter Global mark · Ocean · Air · 30+ years. Keep proof labels compact and values bold. The membership cell shows the official WCA Inter Global mark (`56px`) in place of a text value, so the credential is visible on the first screen; its `alt` is "WCA Inter Global member". This is the page's one full credential set (see **The Say It Once Rule**).
+- Proof strip: WCA Inter Global and MPL marks · Ocean · Air · 30+ years. Keep proof labels compact and values bold. The membership cell ("Global networks") shows the official WCA Inter Global mark and the MPL mark, WCA first, both `56px` high, in place of a text value, so both credentials are visible on the first desktop screen (on phones and tablets the strip sits below the photo panel, as it always has; moving it is a separate decision); their `alt` texts are "WCA Inter Global member" and "MarcoPoloLine Group (MPL) member". The two marks wrap onto two lines when the cell is narrow. This is the page's one full credential set (see **The Say It Once Rule**).
 - Route-control visual should suggest global network, technology, ocean/air/data coordination.
 - The photo panel crossfades four slides every 7s, and the credit line changes with them. Because it moves on its own for more than 5 seconds, it carries a 44px pause/play button in its top-right corner (WCAG 2.2.2 Pause, Stop, Hide), labelled in the page language. Pausing freezes the slide and its credit together. Under `prefers-reduced-motion` the first slide stays put and the button is hidden.
 
@@ -505,14 +505,17 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
 - Use a dark section to create authority and contrast with the service area.
 - WCA/member/partner coverage proof should be explicit and visible.
-- **WCA marks** — vectors converted from WCA's distributed PDFs, rendered by `WcaBadge`:
+- **Network marks** — vectors converted from the networks' distributed PDFs, rendered by `NetworkBadge`. WCA is always first; WCA and MPL marks share the same height (equal weight):
 
   | Mark | File | Where | Height |
   |---|---|---|---|
   | **WCAworld** (umbrella brand, most recognized) | `public/assets/wcaworld-logo.svg` | Footer, next to the KS WAYS logo — every page | `52px` |
-  | **WCA Inter Global** (the network KS WAYS belongs to) | `public/assets/wca-inter-global-badge.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first screen; it is not repeated there | `56px` |
+  | **WCA Inter Global** (the network KS WAYS belongs to) | `public/assets/wca-inter-global-badge.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first desktop screen; it is not repeated there | `56px` |
+  | **MPL** (MarcoPoloLine Group, member since 2026-12-18) | `public/assets/mpl-logo.svg` | Footer after WCAworld (`52px`), and Home › hero proof strip after WCA Inter Global (`56px`) | `52px` / `56px` |
 
   Both are the "for black & color background" variants: the light plate is part of the mark and is what makes it legible on navy. On a paper/white surface use the matching "for white background" variant from the same package instead. Never recolor, crop, or re-letter a mark. Below `52px` the WCAworld "world" lettering stops being legible.
+
+  The MPL artwork is navy and orange on a transparent background, and MPL has supplied no version for dark backgrounds. `NetworkBadge` therefore places it on a light plate in the WCA plate colour (`#e9e9e9`, small radius), with the artwork at 70% of the plate height. The logo itself is never recoloured. Revisit when MPL's logo usage rules or a reverse version arrive.
 - **Email-signature asset stays off the site.** The WCA JPEG with the member ID and expiry date baked in is for email signatures only. Neither the image nor its ID/expiry text appears on the site (asserted in `HomePage.render.test.tsx`) — an expiry date in public copy silently goes stale.
 - **WCAworld benefit seals (WQS · PartnerPay)** — rendered by `WcaMemberTools`, copy in COPY.md "WCAworld member tools":
 

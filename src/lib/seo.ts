@@ -40,7 +40,7 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'KS WAYS — The Smart Way to Global Logistics',
   description:
-    'KS WAYS is a global ocean and air logistics company with sea freight strength and WCA member network cooperation.',
+    'KS WAYS is a global ocean and air logistics company with sea freight strength and WCA and MPL member network cooperation.',
   alternates: {
     canonical: '/',
     languages: {
@@ -51,7 +51,7 @@ export const rootMetadata: Metadata = {
   },
   openGraph: {
     title: 'KS WAYS — The Smart Way to Global Logistics',
-    description: 'Global ocean and air logistics with sea freight strength and WCA member network cooperation.',
+    description: 'Global ocean and air logistics with sea freight strength and WCA and MPL member network cooperation.',
     url: siteUrl,
     siteName: brandName,
     type: 'website',
@@ -61,7 +61,7 @@ export const rootMetadata: Metadata = {
 export const homeSeo: Record<Locale, Metadata> = {
   en: {
     title: 'KS WAYS — Global Ocean & Air Logistics Company',
-    description: 'KS WAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+    description: 'KS WAYS is a trusted global forwarding company for global freight forwarders and a WCA and MarcoPoloLine Group (MPL) member, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     alternates: {
       canonical: '/',
       languages: {
@@ -72,7 +72,7 @@ export const homeSeo: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: 'KS WAYS — Global Ocean & Air Logistics Company',
-      description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes.',
+      description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes as a WCA and MPL member.',
       url: siteUrl,
       siteName: brandName,
       type: 'website',
@@ -82,13 +82,13 @@ export const homeSeo: Record<Locale, Metadata> = {
     twitter: {
       card: 'summary_large_image',
       title: 'KS WAYS — Global Ocean & Air Logistics Company',
-      description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes.',
+      description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes as a WCA and MPL member.',
       images: [shareImage],
     },
   },
   kr: {
     title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-    description: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.',
+    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.',
     alternates: {
       canonical: '/kr',
       languages: {
@@ -99,7 +99,7 @@ export const homeSeo: Record<Locale, Metadata> = {
     },
     openGraph: {
       title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-      description: '한국 거점에서 글로벌 화물을 연결하는 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
+      description: '한국 거점에서 글로벌 화물을 연결하는 WCA·MPL 회원 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
       url: `${siteUrl}/kr`,
       siteName: brandName,
       type: 'website',
@@ -109,7 +109,7 @@ export const homeSeo: Record<Locale, Metadata> = {
     twitter: {
       card: 'summary_large_image',
       title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-      description: '한국 거점에서 글로벌 화물을 연결하는 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
+      description: '한국 거점에서 글로벌 화물을 연결하는 WCA·MPL 회원 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
       images: [shareImage],
     },
   },
@@ -128,7 +128,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'Is KS WAYS a WCA member logistics company?',
-      answer: 'Yes. KS WAYS is a WCA member and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
+      answer: 'Yes. KS WAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
     },
     {
       question: 'Can KS WAYS handle EXW pickup in Korea?',
@@ -154,7 +154,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'KS WAYS는 WCA 회원 물류회사인가요?',
-      answer: '네. KS WAYS는 WCA 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
+      answer: '네. KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
     },
     {
       question: 'KS WAYS는 한국 EXW 픽업을 지원하나요?',
