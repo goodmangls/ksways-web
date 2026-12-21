@@ -1,1 +1,1 @@
-🎨 style: show WCA and MPL network marks in solid white on dark surfaces
+✨ feat: link WCA and MPL network marks to their official sites

@@ -94,7 +94,7 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/components/Typography.test.tsx` | 텍스트 컴포넌트(`SectionHeading`·`CardHeading`·`BodyText`)의 크기·행간·폭·불투명도, globals.css `:lang(ko)` 한국어 값, 카드 제목 토큰 행간, 전 컴포넌트 12px 미만·행간 1.7 금지, `src/components`+`src/app` 의 본문 크기 문단 행간 1.6–1.65·전체 행간 1.0 미만 금지 |
 | `src/components/HomePage.mobile.test.ts` | 디스플레이 행간 하한 1.0 · 자간 상한 `-0.035em`(홈·서비스 템플릿) · `/kr` 한글 `break-keep` · 모바일 터치 타깃 |
 
-| `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·흰색 단색판(`*-white.svg`) 사용·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
+| `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·흰색 단색판(`*-white.svg`) 사용·공식 사이트 새 탭 링크·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
 | `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) |
 
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
@@ -103,7 +103,7 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 
 - KS WAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원이다.
 - WCA 를 먼저 쓰고, 두 네트워크는 시각적으로 동등하게 보인다.
-- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 어두운(navy) 면에서는 WCA·MPL 마크 모두 KS WAYS 로고처럼 흰색 단색판(`public/assets/*-white.svg`)을 쓴다(2026-12-19). 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다.
+- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 어두운(navy) 면에서는 WCA·MPL 마크 모두 KS WAYS 로고처럼 흰색 단색판(`public/assets/*-white.svg`)을 쓴다(2026-12-19). 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, 2026-12-21).
 - 주장 범위는 `PRODUCT.md`, 문구는 `COPY.md` 를 따른다.
 
 ## 크로스 엔진 검증
