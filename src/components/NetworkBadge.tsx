@@ -15,10 +15,15 @@ import Image from 'next/image';
 //
 // 이름은 항상 WCA 가 먼저지만, 두 네트워크 마크는 같은 높이의 칸에 그린다(동등 노출).
 // WCA 흰색판은 원래 판 자리만큼 투명 여백이 남아 있으므로, MPL 글자는 칸 높이의 ART_SCALE 로 맞춘다.
+//
+// 마크는 각 네트워크 공식 사이트로 새 탭에서 연결한다(2026-12-21 사용자 요청).
+const WCA_URL = 'https://www.wcaworld.com';
+const MPL_URL = 'https://www.marcopololine.com';
+
 const MARKS = {
-  world: { src: '/assets/wcaworld-logo-white.svg', ratio: 359 / 206, wordmark: false },
-  'inter-global': { src: '/assets/wca-inter-global-badge-white.svg', ratio: 199 / 125, wordmark: false },
-  mpl: { src: '/assets/mpl-logo-white.svg', ratio: 344.6 / 91.7, wordmark: true },
+  world: { src: '/assets/wcaworld-logo-white.svg', ratio: 359 / 206, wordmark: false, href: WCA_URL },
+  'inter-global': { src: '/assets/wca-inter-global-badge-white.svg', ratio: 199 / 125, wordmark: false, href: WCA_URL },
+  mpl: { src: '/assets/mpl-logo-white.svg', ratio: 344.6 / 91.7, wordmark: true, href: MPL_URL },
 } as const;
 
 export type NetworkBadgeVariant = keyof typeof MARKS;
@@ -56,7 +61,14 @@ function Mark({ variant, label, height }: { variant: NetworkBadgeVariant; label:
 export function NetworkBadge({ variant, label, caption, height = 56 }: Props) {
   return (
     <div className="flex items-center gap-4">
-      <Mark variant={variant} label={label} height={height} />
+      <a
+        href={MARKS[variant].href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 rounded-sm transition-opacity hover:opacity-80"
+      >
+        <Mark variant={variant} label={label} height={height} />
+      </a>
       {caption ? <p className="text-sm font-bold leading-snug text-white">{caption}</p> : null}
     </div>
   );

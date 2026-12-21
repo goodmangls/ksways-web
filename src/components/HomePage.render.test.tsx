@@ -49,6 +49,17 @@ describe('HomePage render smoke', () => {
       expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
       expect(within(proofStrip).getByText(membership.label)).toBeInTheDocument();
 
+      // 마크는 각 네트워크 공식 사이트로 새 탭에서 연결한다
+      const expectExternalLink = (img: HTMLElement, href: string) => {
+        const link = img.closest('a')!;
+        expect(link).not.toBeNull();
+        expect(link.getAttribute('href')).toBe(href);
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      };
+      expectExternalLink(interGlobal, 'https://www.wcaworld.com');
+      expectExternalLink(mpl, 'https://www.marcopololine.com');
+
       // WCA 가 먼저, 두 마크는 같은 높이(동등 노출)
       expect(interGlobal.compareDocumentPosition(mpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       const mplBox = mpl.parentElement as HTMLElement;
@@ -70,6 +81,8 @@ describe('HomePage render smoke', () => {
       const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
       expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo-white.svg');
       expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
+      expectExternalLink(wcaWorld, 'https://www.wcaworld.com');
+      expectExternalLink(footerMpl, 'https://www.marcopololine.com');
       expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       cleanup();
     }

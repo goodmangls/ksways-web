@@ -515,6 +515,8 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
   On navy, every network mark is shown in solid white, like the reverse KS WAYS logo (user decision, 2026-12-19: the colour marks on light plates drew more attention than the KS WAYS logo). The `*-white.svg` files are the official artwork with the light plate removed and every fill and stroke set to `#ffffff`; shapes are never cropped, redrawn or re-lettered. The original colour files (`wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `mpl-logo.svg`) stay as masters for light surfaces; on paper/white use WCA's "for white background" variant. Below `52px` the WCAworld "world" lettering stops being legible.
 
+  Every network mark links to its network's official site in a new tab (`target="_blank" rel="noopener noreferrer"`): WCA marks → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com` (user request, 2026-12-21). The link's accessible name is the mark's alt text; hover dims the mark to 80% opacity.
+
   The white WCA files keep the transparent space where the plate was, so `NetworkBadge` draws the MPL wordmark at 70% of the cell height inside a cell of the same height as the WCA mark, with no background. Replace the white files with official reverse versions if WCA or MPL supply them, and check MPL's logo usage rules when they arrive.
 - **Email-signature asset stays off the site.** The WCA JPEG with the member ID and expiry date baked in is for email signatures only. Neither the image nor its ID/expiry text appears on the site (asserted in `HomePage.render.test.tsx`) — an expiry date in public copy silently goes stale.
 - **WCAworld benefit seals (WQS · PartnerPay)** — rendered by `WcaMemberTools`, copy in COPY.md "WCAworld member tools":
