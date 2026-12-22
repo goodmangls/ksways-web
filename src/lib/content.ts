@@ -194,9 +194,9 @@ export const homeContent: Record<Locale, HomeCopy> = {
         {
           title: 'Company',
           links: [
-            { label: 'About KS WAYS', href: '#company' },
-            { label: 'Partner network', href: '#network' },
-            { label: 'How we work', href: '#solutions' },
+            { label: 'About KS WAYS', href: '/#company' },
+            { label: 'Partner network', href: '/#network' },
+            { label: 'How we work', href: '/#solutions' },
           ],
         },
         {
@@ -249,25 +249,25 @@ export const homeContent: Record<Locale, HomeCopy> = {
           ],
         },
         { label: '핵심 서비스', value: '해상 · 항공' },
-        { label: '경력 기반', value: '30년 이상' },
+        { label: '업계 경력', value: '30년 이상' },
       ],
       controlTitle: '라우트 컨트롤 타워',
       controlCenter: 'KS WAYS',
     },
     company: {
       headline: '해상과 항공 운송 실행력을 갖춘 글로벌 물류회사.',
-      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상 Industry Experience와 WCA·MPL 기반의 글로벌 파트너 접근성을 결합합니다.',
+      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력과 WCA·MPL 기반의 글로벌 파트너 접근성을 결합합니다.',
       pillars: [
-        { title: '해상물류 강점', body: 'FCL/LCL 라우팅, 운송사 조율, 적입 검토, 파트너 핸드오프까지 해운 중심 실행을 지원합니다.' },
+        { title: '해상물류 강점', body: 'FCL/LCL 라우팅, 운송사 조율, 적입 검토, 파트너 인계까지 해운 중심 실행을 지원합니다.' },
         { title: 'WCA·MPL 네트워크 회원사', body: 'WCA와 MarcoPoloLine Group(MPL), 두 글로벌 물류 네트워크의 에이전트 협력으로 국제 커버리지를 확장합니다.' },
-        { title: 'Industry Experience', body: '항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 경험을 바탕으로 현실적인 라우팅과 실행 리스크를 검토합니다.' },
+        { title: '업계 경력', body: '항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 경험을 바탕으로 현실적인 라우팅과 실행 리스크를 검토합니다.' },
       ],
     },
     operating: {
       headline: '해상을 중심으로 긴급 항공까지 연결하는 운송 솔루션.',
-      body: 'KS WAYS는 해상 운송, 항공 운송, 특수화물 검토, 크로스보더 화물 흐름을 지원하며, 화물 이해·라우트 선정·핸드오프 조율·파트너 커뮤니케이션을 일관된 리듬으로 관리합니다.',
+      body: 'KS WAYS는 해상 운송, 항공 운송, 특수화물 검토, 크로스보더 화물 흐름을 지원하며, 화물 이해·라우트 선정·인계 조율·파트너 커뮤니케이션을 일관된 리듬으로 관리합니다.',
       services: [
-        { title: '해상 운송', body: 'KS WAYS의 핵심 강점인 FCL/LCL 기반 운송사 조율, 적입 검토, 파트너 핸드오프.', href: '/services/ocean-freight-korea' },
+        { title: '해상 운송', body: 'KS WAYS의 핵심 강점인 FCL/LCL 기반 운송사 조율, 적입 검토, 파트너 인계.', href: '/services/ocean-freight-korea' },
         { title: '항공 운송', body: '긴급·고가·시간 민감 화물을 위한 라우팅, 견적 필수정보 확인, 마일스톤 후속관리.', href: '/services/air-freight-korea' },
         { title: '특수 화물', body: 'DG, 신선화물, 오버사이즈, 고가화물, 프로젝트 제약조건을 케이스별로 검토합니다.', href: '/services/special-cargo-korea' },
         { title: '인코텀즈·픽업', body: 'EXW·FCA·FOB·CIF·DAP·DDP 등 어떤 조건이든 비용과 위험이 넘어가는 지점을 먼저 확인하고, 픽업·적입·인계를 계획합니다.', href: '/services/incoterms-korea' },
@@ -276,7 +276,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     network: {
       headline: '한국발 화물을 잇는 글로벌 파트너 네트워크.',
-      body: 'KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 핸드오프를 제공합니다.',
+      body: 'KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
       points: ['WCA Inter Global 회원사', 'MPL 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
       tools: {
         heading: 'WCAworld 회원 도구로 협업하기',
@@ -288,11 +288,11 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     solutions: {
       headline: '모든 문의에 더 명확한 다음 경로를 제시합니다.',
-      body: '첫 문의부터 최종 배송까지, KS WAYS는 화물 준비 상태, 라우트 가능성, 비용, 리스크, 일정, 핸드오프 책임이라는 핵심 사실에 집중합니다.',
+      body: '첫 문의부터 최종 배송까지, KS WAYS는 화물 준비 상태, 라우트 가능성, 비용, 리스크, 일정, 인계 책임이라는 핵심 사실에 집중합니다.',
       steps: [
         { title: '01 · 검토', body: '화물 정보, Incoterms, 픽업 조건, 치수, 중량, 품목 민감도, 마감 일정을 확인합니다.' },
         { title: '02 · 라우팅', body: '운송 모드, 운송사 옵션, 파트너 조율, 통관 필요사항, 현실적인 대안을 검토합니다.' },
-        { title: '03 · 실행', body: '부킹, 서류, 진행 상황 업데이트, 예외 상황 대응, 배송 핸드오프까지 관리합니다.' },
+        { title: '03 · 실행', body: '부킹, 서류, 진행 상황 업데이트, 예외 상황 대응, 배송 인계까지 관리합니다.' },
       ],
     },
     contact: {
@@ -316,16 +316,16 @@ export const homeContent: Record<Locale, HomeCopy> = {
       credentials: [
         { label: 'WCA·MPL 회원사', value: '글로벌 파트너 네트워크' },
         { label: '해운 강점', value: 'FCL · LCL 실행' },
-        { label: 'Industry Experience', value: '항공화물 · 특송 물류 · 해운사 운영' },
+        { label: '업계 경력', value: '항공화물 · 특송 물류 · 해운사 운영' },
       ],
       marks: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
       columns: [
         {
           title: '회사',
           links: [
-            { label: 'KS WAYS 소개', href: '#company' },
-            { label: '파트너 네트워크', href: '#network' },
-            { label: '업무 방식', href: '#solutions' },
+            { label: 'KS WAYS 소개', href: '/kr#company' },
+            { label: '파트너 네트워크', href: '/kr#network' },
+            { label: '업무 방식', href: '/kr#solutions' },
           ],
         },
         {
@@ -342,7 +342,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         {
           title: '문의',
           links: [
-            { label: '견적 문의', href: '/quote' },
+            { label: '견적 문의', href: '/kr/quote' },
             { label: 'info@ksways.co', href: 'mailto:info@ksways.co' },
           ],
         },

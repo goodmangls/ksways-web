@@ -974,3 +974,14 @@ KS WAYS should not compete by sounding like every freight forwarder.
 The site should consistently communicate this message:
 
 **KS WAYS is the Korea origin partner for worldwide ocean and air cargo, combining freight execution from Korea, WCA partner networking, clear communication, and trusted cooperation for overseas forwarders.**
+
+## Korean wording cleanup (2026-12-22)
+
+| Before | After | Where |
+|---|---|---|
+| `30년 이상 Industry Experience` | `30년 이상의 업계 경력` | Korean home company section, FAQ, SEO description |
+| `Industry Experience` (Korean footer credential, company point title) | `업계 경력` | Korean footer, company section |
+| `경력 기반 · 30년 이상` (hero proof) | `업계 경력 · 30년 이상` | Korean hero proof strip: makes clear it is industry experience, not company age |
+| `핸드오프` | `인계` (`파트너 인계`, `인계 조율`, `책임 있는 화물 인계`, `배송 인계`) | Korean home copy |
+
+The Korean quote form text lives in `src/lib/quote-form.kr.ts` (fields, options, email) and `src/lib/quote-form-ui.ts` (screen text). Option values stay English internally; only labels are translated.

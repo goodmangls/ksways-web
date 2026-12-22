@@ -1,4 +1,8 @@
 import { contactEmail } from './seo';
+import { krEmail, krFieldText, krOptionLabels, krTransportModes } from './quote-form.kr';
+
+/** 견적 폼의 화면·이메일 언어. 값은 언어와 무관하게 영어 정식값을 쓴다(quote-form.kr.ts). */
+export type QuoteLocale = 'en' | 'kr';
 
 export type QuoteFormValues = {
   enquiryContext?: string;
@@ -126,13 +130,28 @@ export const quoteFormFields: QuoteFormField[] = [
   { name: 'temperatureRange', label: 'Temperature range', placeholder: 'e.g. +2~+8°C / -18°C / ambient', section: 'handling' },
   { name: 'unNumber', label: 'UN No. for DG cargo', placeholder: 'e.g. UN3481', section: 'handling', helper: 'Leave blank for general cargo. Use this when Cargo type is DG cargo. Attach MSDS/DG declaration in the prepared email.' },
   { name: 'dgClass', label: 'DG class', placeholder: 'e.g. Class 3 / Packing Group II', section: 'handling', helper: 'Carrier booking screens normally require UN No. and Class at minimum for DG review.' },
-  { name: 'targetSchedule', label: 'Target schedule / deadline', placeholder: 'e.g. ETD after 2026-07-05', section: 'handling', helper: 'Or give an arrival deadline, e.g. arrive before 2026-08-10.' },
+  { name: 'targetSchedule', label: 'Target schedule / deadline', placeholder: 'e.g. ETD after YYYY-MM-DD', section: 'handling', helper: 'Or give an arrival deadline, e.g. arrive before YYYY-MM-DD.' },
   { name: 'targetRate', label: 'Target rate / budget', placeholder: 'Optional target rate or budget', section: 'handling' },
   { name: 'specialHandling', label: 'Special cargo notes', placeholder: 'DG, reefer, fragile, oversized, high-value, inspection, fumigation, OOG drawings...', section: 'handling', type: 'textarea' },
   { name: 'additionalNotes', label: 'Additional notes', placeholder: 'Carrier preference, free time, customs, insurance, warehouse needs, attachments...', section: 'handling', type: 'textarea' },
 ];
 
 type QuoteSection = 'company' | 'route' | 'cargo' | 'ocean' | 'handling';
+
+/** 언어별 필드 정의. 구조(이름·섹션·필수·옵션 값)는 같고 라벨·예시·도움말만 바뀐다. */
+export function getQuoteFormFields(locale: QuoteLocale = 'en'): QuoteFormField[] {
+  if (locale === 'en') return quoteFormFields;
+  return quoteFormFields.map((field) => ({ ...field, ...krFieldText[field.name] }));
+}
+
+/** 옵션의 화면 표시. 영어는 값 그대로, 한국어는 번역이 없으면 값(컨테이너 코드 등)을 그대로 쓴다. */
+export function getQuoteOptionLabel(optionValue: string, locale: QuoteLocale = 'en'): string {
+  return locale === 'kr' ? krOptionLabels[optionValue] ?? optionValue : optionValue;
+}
+
+export function getTransportModeOptions(locale: QuoteLocale = 'en') {
+  return transportModeOptions.map((option) => (locale === 'kr' ? { ...option, ...krTransportModes[option.value] } : option));
+}
 
 // Single source: quoteFormFields' required flag.
 // Previously duplicated as parallel literals — if they drifted, the UI would mark required
@@ -168,10 +187,11 @@ export function isDgCargo(values: QuoteFormValues = {}) {
   return values.cargoNature === 'DG cargo';
 }
 
-export function getMissingRequiredQuoteFields(values: QuoteFormValues = {}) {
+export function getMissingRequiredQuoteFields(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  const fields = getQuoteFormFields(locale);
   return requiredQuoteFieldNames
     .filter((name) => !value(values, name))
-    .map((name) => quoteFormFields.find((field) => field.name === name)?.label ?? name);
+    .map((name) => fields.find((field) => field.name === name)?.label ?? name);
 }
 
 const value = (values: QuoteFormValues, key: keyof QuoteFormValues) => values[key]?.trim() ?? '';
@@ -272,25 +292,40 @@ const quoteEmailSections: Array<{ title: string; fields: Array<[keyof QuoteFormV
   },
 ];
 
-export function buildQuoteEmailText(values: QuoteFormValues = {}) {
-  const body = quoteEmailSections.flatMap(({ title, fields }) => {
+// 선택형 값(운송 방식·형태·화물 구분·컨테이너)은 한국어 초안에서 한국어 라벨로 적는다.
+const optionFieldNames = new Set<keyof QuoteFormValues>(['transportMode', 'shipmentType', 'cargoNature', 'containerType']);
+
+function formatEmailValue(values: QuoteFormValues, key: keyof QuoteFormValues, locale: QuoteLocale) {
+  const formatted = formatQuoteFieldValue(values, key);
+  return optionFieldNames.has(key) ? getQuoteOptionLabel(formatted, locale) : formatted;
+}
+
+export function buildQuoteEmailText(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  // 섹션 골격과 항목 순서는 두 언어가 같다 — 라벨만 바뀐다.
+  const body = quoteEmailSections.flatMap(({ title, fields }, sectionIndex) => {
     const lines = fields
       .filter(([key]) => value(values, key))
-      .map(([key, label]) => `- ${label}: ${formatQuoteFieldValue(values, key)}`);
-    return [title, ...lines, ''];
+      .map(([key, label]) => `- ${locale === 'kr' ? krEmail.fieldLabels[key] : label}: ${formatEmailValue(values, key, locale)}`);
+    return [locale === 'kr' ? krEmail.sectionTitles[sectionIndex] : title, ...lines, ''];
   });
+  const [greeting, intro] = locale === 'kr' ? [krEmail.greeting, krEmail.intro] : ['Dear KS WAYS team,', 'Please review the website quote request below.'];
 
-  return ['Dear KS WAYS team,', '', 'Please review the website quote request below.', '', ...body].join('\n');
+  return [greeting, '', intro, '', ...body].join('\n');
 }
 
 // 레거시 Outlook/IE 계열의 문서화된 URL 한도 2083자에서 안전 여유를 둔 값.
 export const QUOTE_MAILTO_LENGTH_LIMIT = 1800;
 
-export function isQuoteMailtoOverLimit(values: QuoteFormValues = {}) {
-  return buildQuoteMailto(values).length > QUOTE_MAILTO_LENGTH_LIMIT;
+export function isQuoteMailtoOverLimit(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  return buildQuoteMailto(values, locale).length > QUOTE_MAILTO_LENGTH_LIMIT;
 }
 
-function buildQuoteEmailDraft(values: QuoteFormValues) {
+function buildQuoteEmailDraft(values: QuoteFormValues, locale: QuoteLocale) {
+  if (locale === 'kr') {
+    const company = value(values, 'companyName') || krEmail.fallbackCompany;
+    return { subject: `${krEmail.subjectPrefix} — ${company}`, body: buildQuoteEmailText(values, locale) };
+  }
+
   const company = value(values, 'companyName') || 'Website enquiry';
 
   return {
@@ -299,20 +334,39 @@ function buildQuoteEmailDraft(values: QuoteFormValues) {
   };
 }
 
-export function buildQuoteMailto(values: QuoteFormValues = {}) {
-  const { subject, body } = buildQuoteEmailDraft(values);
+export function buildQuoteMailto(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  const { subject, body } = buildQuoteEmailDraft(values, locale);
 
   return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function buildQuoteGmailComposeUrl(values: QuoteFormValues = {}) {
-  const { subject, body } = buildQuoteEmailDraft(values);
+export function buildQuoteGmailComposeUrl(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  const { subject, body } = buildQuoteEmailDraft(values, locale);
 
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function buildQuoteOutlookComposeUrl(values: QuoteFormValues = {}) {
-  const { subject, body } = buildQuoteEmailDraft(values);
+export function buildQuoteOutlookComposeUrl(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
+  const { subject, body } = buildQuoteEmailDraft(values, locale);
 
   return `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(contactEmail)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// 언어 전환(/quote ↔ /kr/quote)·새로고침 사이에 입력을 이어 주는 탭 단위 임시 저장.
+// sessionStorage 라 탭을 닫으면 사라지고, 서버나 외부로 보내지 않는다.
+export const QUOTE_DRAFT_STORAGE_KEY = 'ksways:quote-draft';
+
+const draftKeys = new Set<string>(['transportMode', 'enquiryContext', ...quoteFormFields.map((field) => field.name)]);
+
+/** 저장된 초안에서 알려진 필드의 문자열 값만 꺼낸다. 깨진 값은 버린다. */
+export function parseQuoteDraft(raw: string | null): QuoteFormValues | null {
+  if (!raw) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const entries = Object.entries(parsed).filter(([key, entry]) => draftKeys.has(key) && typeof entry === 'string' && entry.length <= 4000);
+    return entries.length > 0 ? (Object.fromEntries(entries) as QuoteFormValues) : null;
+  } catch {
+    return null;
+  }
 }

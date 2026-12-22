@@ -67,7 +67,9 @@ describe('KS WAYS technical SEO plumbing', () => {
         expect(text).toContain('MPL');
       }
     }
-    expect(koreanSeo).toContain('Industry Experience');
+    // 국문은 영어 혼용 없이 '업계 경력'으로 쓴다(2026-12-22). 30년은 회사 연혁이 아니라 업계 경력이다.
+    expect(koreanSeo).toContain('업계 경력');
+    expect(koreanSeo).not.toContain('Industry Experience');
     expect(koreanSeo).toContain('항공화물');
     expect(koreanSeo).toContain('특송 물류');
     expect(koreanSeo).not.toContain('대한항공');

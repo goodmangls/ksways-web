@@ -241,7 +241,8 @@ describe('site quality hardening', () => {
     expect(urls).toContain('https://ksways.co/quote');
     expect(urls).toContain('https://ksways.co/network/korea-agent-network');
     expect(urls.some((url) => url.includes('/services/'))).toBe(true);
-    expect(entries.length).toBe(3 + servicePages.length);
+    expect(urls).toContain('https://ksways.co/kr/quote');
+    expect(entries.length).toBe(4 + servicePages.length);
 
     const home = entries.find((entry) => entry.url === 'https://ksways.co');
     expect(home?.priority).toBe(1);
