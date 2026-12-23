@@ -29,6 +29,8 @@ export type ServicePage = {
    * lastmod, so bump it only when the text a reader sees changes, never for styling or refactors.
    */
   contentUpdated: string;
+  /** Guides only: first publication date (YYYY-MM-DD) for the Article schema's datePublished. */
+  published?: string;
   meta: Metadata;
   eyebrow: string;
   title: string;

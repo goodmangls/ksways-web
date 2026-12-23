@@ -869,7 +869,24 @@ Outline:
 
 ## 9. Structured Data Recommendations
 
-### Organization schema
+### As implemented (SEO-3, 2026-12-23)
+
+Source: `src/lib/seo.ts`, rendered by `HomePage.tsx` and `ServiceLandingPage.tsx`, guarded by `src/lib/seo.test.ts`, `ServiceLandingPage.render.test.tsx` and `e2e/seo.spec.ts`.
+
+| Page | Nodes |
+|---|---|
+| `/`, `/kr` | `Organization` (`@id` `https://ksways.co/#organization`), `FAQPage` |
+| `/services/*`, `/network/*` | `Service` (provider → Organization `@id` + name + url), `BreadcrumbList` (Home › Services or Network › page), `FAQPage` |
+| `/guides/*` | `Article` (author and publisher → Organization `@id`; `datePublished` = `published`, `dateModified` = `contentUpdated`), `BreadcrumbList` (Home › guide, since "Guides" has no page), `FAQPage` |
+
+Organization rules:
+- `name` is the brand `KS WAYS`; the registered `KSWAYS CO.,LTD.` is `legalName` (changed from `name` on 2026-12-23 so answer engines cite the brand).
+- `logo`: absolute `ksways-logo-color.png` (1127×407). `address`: the Seoul office exactly as in the footer (a test compares the two).
+- `memberOf`: WCA Inter Global and MarcoPoloLine Group, as stated on the site.
+- **Left out until the owner confirms them:** Busan address, `foundingDate`, `sameAs` profiles. A test fails if any of them appears.
+- Schema changes are not visible copy: they never bump `contentUpdated`.
+
+### Original recommendation (2026-07, superseded where it differs from the table above)
 
 Use `Organization` or `LocalBusiness` with logistics-specific description.
 

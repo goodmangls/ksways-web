@@ -175,18 +175,54 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
   ],
 };
 
+/** One node id for the company, shared by the en and kr home pages and referenced from every other page. */
+export const organizationId = `${siteUrl}/#organization`;
+
+/** Registered office as shown in the site footer. Only verified addresses go here (Busan is an owner TODO). */
+export const registeredOffice = {
+  '@type': 'PostalAddress',
+  streetAddress: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu',
+  addressLocality: 'Seoul',
+  postalCode: '07566',
+  addressCountry: 'KR',
+} as const;
+
+const organizationLogo = {
+  '@type': 'ImageObject',
+  url: `${siteUrl}/assets/ksways-logo-color.png`,
+  width: 1127,
+  height: 407,
+} as const;
+
+/**
+ * A reference to the Organization node. The full node is only emitted on the home pages, so other
+ * pages repeat name and url next to the @id rather than relying on a bare cross-page reference.
+ */
+export function organizationRef() {
+  return { '@type': 'Organization', '@id': organizationId, name: brandName, url: siteUrl } as const;
+}
+
 export function organizationJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: companyName,
+    '@id': organizationId,
+    name: brandName,
     legalName: companyName,
     taxID: businessRegistrationNumber,
-    alternateName: brandName,
     url: siteUrl,
+    logo: organizationLogo,
+    image: organizationLogo.url,
+    address: registeredOffice,
     email: contactEmail,
     telephone: contactTelephone,
     faxNumber: contactFax,
+    // Network memberships stated on the site. sameAs (social or directory profiles) stays out until
+    // the owner confirms the URLs.
+    memberOf: [
+      { '@type': 'Organization', name: 'WCA Inter Global', url: 'https://www.wcaworld.com' },
+      { '@type': 'Organization', name: 'MarcoPoloLine Group (MPL)', url: 'https://www.marcopololine.com' },
+    ],
     description:
       locale === 'kr'
         ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.'
@@ -226,17 +262,35 @@ export function serviceJsonLd({ name, description, url }: { name: string; descri
     '@type': 'Service',
     name,
     description,
-    provider: {
-      '@type': 'Organization',
-      name: companyName,
-      alternateName: brandName,
-      url: siteUrl,
-      email: contactEmail,
-      telephone: contactTelephone,
-      faxNumber: contactFax,
-    },
+    provider: organizationRef(),
     areaServed: 'Worldwide',
     url,
     serviceType: name,
+  };
+}
+
+/** BreadcrumbList for a detail page. Every item but the last needs a URL, so pages without an index stop at Home. */
+export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })),
+  };
+}
+
+export function articleJsonLd({ headline, description, url, datePublished, dateModified }: { headline: string; description: string; url: string; datePublished: string; dateModified: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    // No per-guide image yet. The company logo is not a representative article image, so it stays in
+    // publisher.logo only and image is left out until each guide has its own picture.
+    datePublished,
+    dateModified,
+    author: organizationRef(),
+    publisher: { ...organizationRef(), logo: organizationLogo },
   };
 }

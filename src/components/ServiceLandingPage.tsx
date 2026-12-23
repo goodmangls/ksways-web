@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { incotermTerms, type IncotermTerm, type ServicePage } from '@/lib/service-pages';
 import { homeContent } from '@/lib/content';
-import { faqJsonLd, serviceJsonLd, siteUrl } from '@/lib/seo';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd, siteUrl } from '@/lib/seo';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 import { BodyText, CardHeading, SectionHeading } from './Typography';
@@ -132,18 +132,38 @@ export function ServiceLandingPage({ page, basePath }: { page: ServicePage; base
   const crumb = CRUMBS[basePath];
   // A guide is an article, not an offer: it keeps the FAQ schema but must not claim to be a Service.
   const isGuide = basePath === 'guides';
+  // Schema breadcrumb mirrors the visible one, but a crumb without its own page (Guides) is left out,
+  // because every item before the last must have a URL.
+  const breadcrumbTrail = [
+    { name: 'Home', url: siteUrl },
+    ...(crumb.href ? [{ name: crumb.label, url: `${siteUrl}${crumb.href}` }] : []),
+    { name: page.eyebrow, url: pageUrl },
+  ];
 
   return (
     <main className="min-h-screen bg-surface text-ink">
-      {isGuide ? null : (
-        <script
-          id={`service-jsonld-${page.slug}`}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(serviceJsonLd({ name: page.eyebrow, description: page.lead, url: pageUrl })),
-          }}
-        />
-      )}
+      <script
+        id={`${isGuide ? 'article' : 'service'}-jsonld-${page.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            isGuide
+              ? articleJsonLd({
+                  headline: page.title,
+                  description: String(page.meta.description ?? page.lead),
+                  url: pageUrl,
+                  datePublished: page.published ?? page.contentUpdated,
+                  dateModified: page.contentUpdated,
+                })
+              : serviceJsonLd({ name: page.eyebrow, description: page.lead, url: pageUrl }),
+          ),
+        }}
+      />
+      <script
+        id={`breadcrumb-jsonld-${page.slug}`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(breadcrumbTrail)) }}
+      />
       <script
         id={`service-faq-jsonld-${page.slug}`}
         type="application/ld+json"

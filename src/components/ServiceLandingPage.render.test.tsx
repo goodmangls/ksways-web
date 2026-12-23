@@ -154,7 +154,14 @@ describe('ServiceLandingPage render', () => {
     expect(screen.getByText('Partner confidence')).toBeInTheDocument();
     expect(screen.getByText(airFreight.checklistTitle)).toBeInTheDocument();
     expect(screen.getByText(airFreight.faqs[0].question)).toBeInTheDocument();
-    expect(container.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(2);
+    const types = [...container.querySelectorAll('script[type="application/ld+json"]')].map((node) => JSON.parse(node.textContent ?? '{}'));
+    expect(types.map((schema) => schema['@type'])).toEqual(['Service', 'BreadcrumbList', 'FAQPage']);
+    // Visible crumb Services → schema Home › Services › page, every item with a URL.
+    expect(types[1].itemListElement.map((item: { name: string; item: string }) => [item.name, item.item])).toEqual([
+      ['Home', 'https://ksways.co'],
+      ['Services', 'https://ksways.co/#services'],
+      [airFreight.eyebrow, 'https://ksways.co/services/air-freight-korea'],
+    ]);
   });
 
   it('links the quote CTA to the plain quote route by default', () => {
@@ -171,13 +178,17 @@ describe('ServiceLandingPage render', () => {
     expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Get a Quote' })).toHaveAttribute('href', '/quote?service=special-cargo');
   });
 
-  it('renders a guide as an article: FAQ schema only, a plain Guides crumb, and no Service claim', () => {
+  it('renders a guide as an article: Article, breadcrumb and FAQ schema, a plain Guides crumb, and no Service claim', () => {
     for (const guide of guidePages) {
       const { container } = render(<ServiceLandingPage page={guide} basePath="guides" />);
       const schemas = [...container.querySelectorAll('script[type="application/ld+json"]')].map((node) => JSON.parse(node.textContent ?? '{}'));
 
-      expect(schemas.map((schema) => schema['@type'])).toEqual(['FAQPage']);
-      expect(schemas[0].mainEntity).toHaveLength(guide.faqs.length);
+      expect(schemas.map((schema) => schema['@type'])).toEqual(['Article', 'BreadcrumbList', 'FAQPage']);
+      expect(schemas[0]).toMatchObject({ headline: guide.title, datePublished: guide.published, dateModified: guide.contentUpdated });
+      expect(schemas[0].publisher['@id']).toBe('https://ksways.co/#organization');
+      // "Guides" has no page, so the schema trail is Home › guide.
+      expect(schemas[1].itemListElement.map((item: { item: string }) => item.item)).toEqual(['https://ksways.co', `https://ksways.co/guides/${guide.slug}`]);
+      expect(schemas[2].mainEntity).toHaveLength(guide.faqs.length);
       const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
       expect(within(breadcrumb).getByText('Guides')).toBeInTheDocument();
       expect(within(breadcrumb).queryByRole('link')).toBeNull();
