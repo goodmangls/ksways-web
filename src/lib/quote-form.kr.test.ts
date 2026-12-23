@@ -12,6 +12,7 @@ import {
   QUOTE_MAILTO_LENGTH_LIMIT,
   quoteFormFields,
   transportModeOptions,
+  getQuoteInitialValues,
 } from './quote-form';
 
 const TYPICAL_KR_REQUEST = {
@@ -71,6 +72,15 @@ describe('Korean quote form (/kr/quote)', () => {
 
     const subject = new URL(buildQuoteMailto(TYPICAL_KR_REQUEST, 'kr')).searchParams.get('subject');
     expect(subject).toBe('KS WAYS 웹사이트 견적 요청 — 에이스무역');
+  });
+
+  it('keeps a typical request started from the EXW page under the mailto length limit in both languages', () => {
+    // The EXW preset adds a fixed note; a Korean visitor reaches it through the language switch.
+    // The visitor fills a typical request on top of the preset and keeps its note.
+    const preset = getQuoteInitialValues('exw-pickup');
+    const fromExw = { ...preset, ...TYPICAL_KR_REQUEST, additionalNotes: preset.additionalNotes };
+    expect(buildQuoteMailto(fromExw, 'kr').length).toBeLessThan(QUOTE_MAILTO_LENGTH_LIMIT);
+    expect(buildQuoteMailto(fromExw).length).toBeLessThan(QUOTE_MAILTO_LENGTH_LIMIT);
   });
 
   it('keeps a typical Korean request under the mailto length limit', () => {

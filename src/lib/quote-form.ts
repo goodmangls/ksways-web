@@ -37,7 +37,7 @@ export type QuoteFormValues = {
   additionalNotes?: string;
 };
 
-export type QuoteServiceKey = 'special-cargo';
+export type QuoteServiceKey = 'special-cargo' | 'exw-pickup';
 
 export const transportModeOptions = [
   { value: 'Ocean', label: 'Ocean', helper: 'FCL / LCL / Reefer / OOG' },
@@ -80,12 +80,22 @@ const quoteServiceDefaults: Record<QuoteServiceKey, QuoteFormValues> = {
     specialHandling: 'Special cargo review — DG / perishables / temperature-sensitive / oversized / high-value / fragile / urgent cargo.',
     additionalNotes: 'Source page: /services/special-cargo-korea. Please review feasibility, required documents, and practical ocean/air routing options.',
   },
+  // EXW context only: the mode stays 'Not sure' so the buyer, not the page, picks ocean or air.
+  'exw-pickup': {
+    enquiryContext: 'EXW Pickup Korea',
+    transportMode: 'Not sure',
+    shipmentType: 'Not sure',
+    cargoNature: 'General cargo',
+    incoterms: 'EXW',
+    // Kept short: a typical Korean request plus this note has to stay under QUOTE_MAILTO_LENGTH_LIMIT.
+    additionalNotes: 'Source: /services/exw-pickup-korea. Nominated consolidator, booking no. and CFS, if booked:',
+  },
 };
 
 export function getQuoteInitialValues(service?: string | string[] | null): QuoteFormValues {
   const key = Array.isArray(service) ? service[0] : service;
 
-  if (key === 'special-cargo') {
+  if (key === 'special-cargo' || key === 'exw-pickup') {
     return quoteServiceDefaults[key];
   }
 

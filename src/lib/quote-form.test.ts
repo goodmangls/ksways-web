@@ -375,4 +375,23 @@ describe('quote form placeholders (design review F-003, 2026-10-27)', () => {
     expect(byName('targetSchedule')?.helper).toContain('arrival deadline');
     expect(byName('dimensions')?.helper).toContain('L x W x H');
   });
+
+  it('prefills EXW context from the EXW page without choosing ocean or air for the buyer', () => {
+    const values = getQuoteInitialValues('exw-pickup');
+    const mailto = decodeMailto(buildQuoteMailto(values));
+
+    expect(values.incoterms).toBe('EXW');
+    expect(values.transportMode).toBe('Not sure');
+    expect(values.shipmentType).toBe('Not sure');
+    expect(values.additionalNotes).toContain('/services/exw-pickup-korea');
+    expect(values.additionalNotes).toContain('Nominated consolidator');
+    expect(mailto.body).toContain('- Enquiry context: EXW Pickup Korea');
+    expect(mailto.body).toContain('- Incoterms: EXW');
+    expect(mailto.body).toContain('- Transport mode: Not sure');
+  });
+
+  it('ignores unknown service keys', () => {
+    expect(getQuoteInitialValues('exw')).toEqual(getQuoteInitialValues(undefined));
+    expect(getQuoteInitialValues(['exw-pickup', 'special-cargo']).incoterms).toBe('EXW');
+  });
 });

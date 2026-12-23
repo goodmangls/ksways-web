@@ -53,7 +53,7 @@ Single-context — 루트 `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md
 npm run dev          # 개발 서버
 npm run lint         # ESLint
 npm run type-check   # tsc --noEmit
-npm run test:run     # vitest (2026-12-23 기준 28파일·235건)
+npm run test:run     # vitest (2026-12-23 기준 28파일·245건)
 npm run build        # 프로덕션 빌드 (정적 13페이지)
 npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 ```
@@ -101,6 +101,8 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/lib/quote-form.kr.test.ts` · `src/components/QuoteForm.kr.render.test.tsx` | 국문 견적서: 필드 구조·옵션 값은 영문과 동일(라벨만 번역) · 조건 로직은 영어 정식값으로 동작 · 국문 이메일 골격·줄 수 동일 · 일반적인 국문 요청이 mailto 한도(1800자) 아래 · `sessionStorage` 초안 복원 |
 | `e2e/locale-links.spec.ts` | 국문 홈 견적 CTA → `/kr/quote` · 상세 페이지 꼬리말 → 홈 앵커 · 견적서 언어 전환 시 입력 유지 · `?service=` 로 오면 초안 복원 안 함 |
 | `e2e/cal-floating.spec.ts` | Cal.com 떠 있는 버튼: 홈 히어로·문의 섹션·견적서에서 숨김, 실제로 눌림, 키보드 포커스를 가리지 않음. 예약 URL 이 없는 빌드(CI)는 위젯을 싣지 않음만 확인 — 설정 경로는 스펙 머리말대로 로컬/Docker 에서 돌린다 |
+| `src/lib/seo.test.ts`(색인 회귀 가드) · `e2e/seo.spec.ts` | 사이트맵 URL 목록 고정(삭제·변경은 301/308 설계 필요) · lastmod 는 빌드 시각이 아니라 손으로 관리하는 콘텐츠 수정일(`ServicePage.contentUpdated`·`sitemap.ts` 정적 경로) — 문구가 실제로 바뀔 때만 올린다 · 모든 페이지 self-canonical·200 · hreflang 은 국문 짝이 있는 홈·견적서만, 상세 페이지엔 없음 · EXW 페이지 핵심 문구·FAQ·CTA·JSON-LD 가 JS 없이 첫 HTML 에 있음 |
+| `src/lib/service-pages.test.ts`(EXW·Incoterms) | EXW FAQ 원문 고정 · "KS WAYS 가 통관한다/신고한다/보장" 금지(조율만) · 가격·`at cost` 금지 · Incoterms EXW vs FCA 는 비교만, 권유 금지 |
 
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
 

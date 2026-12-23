@@ -49,10 +49,10 @@ Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the sam
 
 ## Verification snapshot (2026-12-23)
 
-- Unit tests: 235 passed (28 files)
+- Unit tests: 245 passed (28 files)
 - ESLint and `tsc --noEmit`: passed
 - Production build: passed (14 static pages)
-- E2E (Docker, CI-equivalent, no booking URL): 121 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
+- E2E (Docker, CI-equivalent, no booking URL): 135 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
 - Visual regression: 35 screenshots plus 2 placeholder-fit checks. Light theme: EN/KR home, EN/KR quote and air freight at 320, 390×700, 768, 1024 and 1440 px. Dark theme: the same five pages at 390×700 and 1440 px
 
 ## Light and dark theme
