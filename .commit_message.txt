@@ -1,1 +1,1 @@
-🌐 fix: keep Korean visitors on a Korean quote form, fix footer anchors, and stop the Cal.com button covering content
+🌗 feat: add a light/dark theme (light by default), theme-matched logos and 390×700 + dark visual baselines

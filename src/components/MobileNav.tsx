@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import type { HomeCopy } from '@/lib/content';
+import { ThemeToggle } from './ThemeToggle';
 
 type MobileNavProps = {
   nav: HomeCopy['nav'];
@@ -51,7 +52,7 @@ export function MobileNav({ nav, sectionBase = '', toggleHref }: MobileNavProps)
         aria-controls="mobile-nav-menu"
         aria-label={nav.menuLabel}
         onClick={() => setOpen((current) => !current)}
-        className="grid h-11 min-w-11 place-items-center rounded-full border border-white/30 text-white transition hover:border-white/70"
+        className="grid h-11 min-w-11 place-items-center rounded-full border border-ink/30 text-ink transition hover:border-ink/70"
       >
         <span aria-hidden="true" className="grid gap-[5px]">
           {open ? (
@@ -70,7 +71,7 @@ export function MobileNav({ nav, sectionBase = '', toggleHref }: MobileNavProps)
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile navigation"
-          className="absolute right-0 top-[calc(100%+10px)] z-30 w-56 rounded-3xl border border-white/12 bg-navy-2/97 p-3 shadow-overlay backdrop-blur-xl"
+          className="absolute right-0 top-[calc(100%+10px)] z-30 w-56 rounded-3xl border border-ink/12 bg-raised/97 p-3 shadow-overlay backdrop-blur-xl"
         >
           <ul className="grid gap-1">
             {links.map((link) => (
@@ -79,12 +80,16 @@ export function MobileNav({ nav, sectionBase = '', toggleHref }: MobileNavProps)
                   href={link.href}
                   aria-label={link.ariaLabel}
                   onClick={close}
-                  className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-extrabold text-white/86 transition hover:bg-white/10 hover:text-white"
+                  className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-extrabold text-ink/86 transition hover:bg-ink/10 hover:text-ink"
                 >
                   {link.label}
                 </a>
               </li>
             ))}
+            {/* The header shows its sun/moon button from 425px; below that it lives here. */}
+            <li className="min-[425px]:hidden">
+              <ThemeToggle label={nav.themeToggle} variant="row" />
+            </li>
           </ul>
         </nav>
       ) : null}

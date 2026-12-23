@@ -53,4 +53,10 @@ describe('quote page route integration', () => {
       expect(source).toContain("en: '/quote'");
     }
   });
+
+  it('keeps Korean words whole on /kr/quote, like the Korean home page', () => {
+    // Without break-keep, Hangul wraps between any two syllables ("특/수 화물", "견적/을").
+    const shared = readFileSync(join(process.cwd(), 'src/components/QuotePage.tsx'), 'utf8');
+    expect(shared).toContain("${isKr ? 'break-keep' : ''}");
+  });
 });

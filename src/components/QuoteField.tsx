@@ -8,16 +8,16 @@ import { getQuoteOptionLabel, type QuoteFormField, type QuoteFormValues, type Qu
 // affordance, not the indicator.
 // Border width, color and fill are chosen once per field by the surface constants below — two
 // border colors (or widths) in one class list resolve by stylesheet order, not by intent.
-const fieldClass = 'min-h-12 w-full rounded-2xl px-4 py-3 text-base font-semibold text-navy transition placeholder:font-normal placeholder:text-muted focus:border-accent focus:bg-white';
+const fieldClass = 'min-h-12 w-full rounded-2xl px-4 py-3 text-base font-semibold text-ink transition placeholder:font-normal placeholder:text-subtle focus:border-accent focus:bg-raised';
 // `border-control` (3.25:1 on paper) — ink 12% measured about 1.3:1, an invisible boundary.
-const defaultSurface = 'border border-border-control bg-paper';
+const defaultSurface = 'border border-control bg-surface';
 // Full-strength accent-ink (5.92:1 on white); at 60% it fell to 2.57:1, under the
 // 3:1 a control boundary needs (DESIGN.md "Readability").
-const highlightedSurface = 'border border-accent-ink bg-white';
+const highlightedSurface = 'border border-accent-text bg-raised';
 // A required field left empty after a submit attempt (DESIGN.md "Form Field"): a 2px
 // `warning` border. `warning` is 5.6:1 on paper, past the 3:1 a control boundary
 // needs; it is semantic, never an accent. Width is the second cue besides colour.
-const invalidSurface = 'border-2 border-warning bg-paper';
+const invalidSurface = 'border-2 border-alert bg-surface';
 
 export const quoteFieldErrorId = (name: string) => `${name}-error`;
 
@@ -47,7 +47,7 @@ function fieldErrorText(label: string, locale: QuoteLocale) {
 
 function getLabelClass(field: QuoteFormField, highlighted: boolean) {
   if (highlighted) {
-    return 'md:col-span-1 rounded-3xl border border-accent-ink/30 bg-accent-tint p-3';
+    return 'md:col-span-1 rounded-3xl border border-accent-text/30 bg-tint p-3';
   }
 
   return field.type === 'textarea' ? 'md:col-span-2' : undefined;
@@ -64,19 +64,19 @@ export function QuoteField({ field, value, highlighted, invalid = false, onChang
 
   return (
     <label className={getLabelClass(field, highlighted)}>
-      <span className="text-sm font-black text-navy/76">
+      <span className="text-sm font-black text-ink/76">
         {field.label}
         {field.unit ? <span className="sr-only"> ({field.unit})</span> : null}
-        {field.required ? <span className="text-accent-ink"> *</span> : null}
+        {field.required ? <span className="text-accent-text"> *</span> : null}
       </span>
       <QuoteFieldControl field={field} value={value} inputClass={inputClass} unitSurface={surface} a11y={a11y} onChange={handleChange} locale={locale} />
       {invalid ? (
-        <span id={errorId} className="mt-2 flex items-start gap-1.5 text-sm font-semibold leading-snug text-warning">
+        <span id={errorId} className="mt-2 flex items-start gap-1.5 text-sm font-semibold leading-snug text-alert">
           <CircleAlert aria-hidden="true" className="mt-px size-4 shrink-0" />
           {fieldErrorText(field.label, locale)}
         </span>
       ) : null}
-      {field.helper ? <span className="mt-2 block text-xs font-semibold leading-relaxed text-navy/66">{field.helper}</span> : null}
+      {field.helper ? <span className="mt-2 block text-xs font-semibold leading-relaxed text-ink/66">{field.helper}</span> : null}
     </label>
   );
 }
@@ -125,7 +125,7 @@ function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChan
           className={`${fieldClass} ${unitSurface} pr-16`}
           {...a11y}
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-black text-navy/66">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-black text-ink/66">
           {field.unit}
         </span>
       </span>

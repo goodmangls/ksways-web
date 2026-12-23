@@ -23,7 +23,7 @@ type Props = {
 const heroBackgroundSlides = getHeroSlides();
 
 // 섹션 제목·본문의 가독성 기준(DESIGN.md "Readability")은 Typography 컴포넌트가 갖고 있다.
-const monoLabelClass = 'font-mono text-[13px] font-semibold text-accent-ink';
+const monoLabelClass = 'font-mono text-[13px] font-semibold text-accent-text';
 
 function CheckIcon() {
   return (
@@ -39,7 +39,7 @@ function HighlightedHeadline({ headline }: { headline: string }) {
   if (english.length === 2) {
     return (
       <>
-        {english[0]} <span className="text-accent-soft">global</span> {english[1]}
+        {english[0]} <span className="text-accent-text">global</span> {english[1]}
       </>
     );
   }
@@ -48,7 +48,7 @@ function HighlightedHeadline({ headline }: { headline: string }) {
   if (korean.length === 2) {
     return (
       <>
-        {korean[0]}<span className="text-accent-soft">글로벌</span>{korean[1]}
+        {korean[0]}<span className="text-accent-text">글로벌</span>{korean[1]}
       </>
     );
   }
@@ -66,7 +66,7 @@ export function HomePage({ locale, copy }: Props) {
   const faqs = homeFaqs[locale];
 
   return (
-    <main className={`min-h-screen bg-paper text-navy ${locale === 'kr' ? 'break-keep' : ''}`}>
+    <main className={`min-h-screen bg-surface text-ink ${locale === 'kr' ? 'break-keep' : ''}`}>
       <script
         id={`organization-jsonld-${locale}`}
         type="application/ld+json"
@@ -78,32 +78,32 @@ export function HomePage({ locale, copy }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
       />
       {/* data-cal-hide-zone: the floating Cal.com button hides while the hero and its proof strip are on screen. */}
-      <section data-cal-hide-zone aria-labelledby="hero-heading" className="relative isolate bg-navy text-white">
+      <section data-cal-hide-zone aria-labelledby="hero-heading" className="relative isolate bg-band text-ink">
         <SiteHeader nav={copy.nav} homeHref={locale === 'en' ? '/' : '/kr'} toggleHref={toggleHref} quoteHref={quoteHref} isHome />
 
         <div id="content" className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-12 px-6 pb-16 pt-10 sm:px-10 lg:min-h-[640px] lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:px-14 lg:pb-20 lg:pt-14">
           <div>
-            <p className="font-mono text-[13px] font-semibold uppercase tracking-[.12em] text-accent-soft">{copy.hero.eyebrow}</p>
+            <p className="font-mono text-[13px] font-semibold uppercase tracking-[.12em] text-accent-text">{copy.hero.eyebrow}</p>
             <h1 id="hero-heading" className="ks-type-hero mt-6 text-[clamp(40px,11vw,52px)] font-black leading-[1.04] tracking-[-.028em] text-balance sm:text-[clamp(52px,6.2vw,88px)] sm:leading-[1] sm:tracking-[-.03em]">
               <HighlightedHeadline headline={copy.hero.headline} />
             </h1>
-            <p className="ks-type-body-lg ks-measure mt-7 max-w-[34em] text-lg leading-[1.65] text-white/76 text-pretty">{copy.hero.lead}</p>
+            <p className="ks-type-body-lg ks-measure mt-7 max-w-[34em] text-lg leading-[1.65] text-ink/76 text-pretty">{copy.hero.lead}</p>
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a href={quoteHref} className="inline-flex min-h-[52px] w-full justify-center items-center gap-2.5 rounded-full bg-accent px-7 font-extrabold text-navy transition hover:bg-accent-strong sm:w-auto">
                 {copy.hero.primaryCta}
                 <ArrowIcon />
               </a>
-              <a href="#network" className="inline-flex min-h-[52px] w-full justify-center items-center rounded-full border border-white/45 px-7 font-bold text-white transition hover:border-white hover:bg-white/[.06] sm:w-auto">{copy.hero.secondaryCta}</a>
+              <a href="#network" className="inline-flex min-h-[52px] w-full justify-center items-center rounded-full border border-ink/45 px-7 font-bold text-ink transition hover:border-ink hover:bg-ink/[.06] sm:w-auto">{copy.hero.secondaryCta}</a>
             </div>
           </div>
           <HeroPhotoPanel caption={copy.hero.controlTitle} slides={heroBackgroundSlides} locale={locale} />
         </div>
 
-        <div className="border-t border-border-dark">
+        <div className="border-t border-hairline">
           <dl className="mx-auto grid max-w-[1280px] px-6 sm:grid-cols-3 sm:px-10 lg:px-14" aria-label="Key proof points">
             {copy.hero.proof.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse gap-2.5 border-b border-border-dark py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:py-9 sm:pr-8 sm:last:border-r-0 sm:[&:not(:first-child)]:pl-8">
-                <dt className="text-sm text-white/76">{item.label}</dt>
+              <div key={item.label} className="flex flex-col-reverse gap-2.5 border-b border-hairline py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:py-9 sm:pr-8 sm:last:border-r-0 sm:[&:not(:first-child)]:pl-8">
+                <dt className="text-sm text-ink/76">{item.label}</dt>
                 {item.marks ? (
                   <dd className="flex flex-wrap items-center gap-3">
                     {item.marks.map((mark) => (
@@ -111,7 +111,7 @@ export function HomePage({ locale, copy }: Props) {
                     ))}
                   </dd>
                 ) : (
-                  <dd className="text-[clamp(28px,3vw,40px)] font-black leading-none tracking-[-.025em] text-white">{item.value}</dd>
+                  <dd className="text-[clamp(28px,3vw,40px)] font-black leading-none tracking-[-.025em] text-ink">{item.value}</dd>
                 )}
               </div>
             ))}
@@ -127,7 +127,7 @@ export function HomePage({ locale, copy }: Props) {
         </div>
         <div className="mt-14 grid gap-10 md:grid-cols-3 lg:mt-18">
           {copy.company.pillars.map((pillar, index) => (
-            <article key={pillar.title} className="border-t-2 border-navy pt-6">
+            <article key={pillar.title} className="border-t-2 border-ink pt-6">
               <p className={monoLabelClass}>{String(index + 1).padStart(2, '0')}</p>
               <CardHeading className="mt-3">{pillar.title}</CardHeading>
               <BodyText size="md" className="mt-3">{pillar.body}</BodyText>
@@ -136,23 +136,23 @@ export function HomePage({ locale, copy }: Props) {
         </div>
       </section>
 
-      <section id="services" aria-labelledby="services-heading" className="border-y border-border-light bg-white">
+      <section id="services" aria-labelledby="services-heading" className="border-y border-hairline bg-raised">
         <div className="mx-auto max-w-[1280px] px-6 py-20 sm:px-10 lg:px-14 lg:py-26">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
             <SectionHeading id="services-heading" className="max-w-[15em]">{copy.operating.headline}</SectionHeading>
             <BodyText measure="default">{copy.operating.body}</BodyText>
           </div>
-          <ul className="mt-12 border-b border-border-light bg-paper lg:mt-16">
+          <ul className="mt-12 border-b border-hairline bg-surface lg:mt-16">
             {copy.operating.services.map((service, index) => {
               const isExternal = Boolean(service.href?.startsWith('http'));
-              const rowClassName = 'group flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border-light px-5 py-6 transition-colors hover:bg-white sm:px-6 sm:py-7';
+              const rowClassName = 'group flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-hairline px-5 py-6 transition-colors hover:bg-raised sm:px-6 sm:py-7';
               const rowContent = (
                 <>
                   <span className={`w-10 shrink-0 ${monoLabelClass}`}>{String(index + 1).padStart(2, '0')}</span>
                   <span className="flex-[1_1_200px] text-[22px] font-extrabold tracking-[-.02em] sm:text-[26px]">{service.title}</span>
                   <BodyText as="span" size="md" className="flex-[999_1_320px]">{service.body}</BodyText>
                   {service.href ? (
-                    <span aria-hidden="true" className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-navy/20 sm:grid transition group-hover:border-accent group-hover:bg-accent">
+                    <span aria-hidden="true" className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/20 sm:grid transition group-hover:border-accent group-hover:bg-accent group-hover:text-navy">
                       <ArrowIcon external={isExternal} />
                     </span>
                   ) : null}
@@ -185,7 +185,7 @@ export function HomePage({ locale, copy }: Props) {
         <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-14 lg:py-28">
           <div>
             <SectionHeading id="network-heading" className="max-w-[13em]">{copy.network.headline}</SectionHeading>
-            <BodyText tone="onDark" measure="default" className="mt-6">{copy.network.body}</BodyText>
+            <BodyText tone="inverse" measure="default" className="mt-6">{copy.network.body}</BodyText>
             <Link href={networkHref} className="mt-8 inline-flex min-h-[52px] items-center gap-2.5 rounded-full border border-accent-soft/60 px-7 font-bold text-accent-soft transition hover:border-accent-soft hover:bg-accent-soft/[.08]">
               {locale === 'kr' ? '파트너 네트워크 자세히 보기' : 'Explore Korea agent network'}
               <ArrowIcon />
@@ -237,7 +237,7 @@ export function HomePage({ locale, copy }: Props) {
       </section>
 
       <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-[1280px] px-6 pb-20 sm:px-10 lg:px-14 lg:pb-28">
-        <div className="grid gap-10 border-t border-border-light pt-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:pt-24">
+        <div className="grid gap-10 border-t border-hairline pt-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:pt-24">
           <div>
             <SectionHeading id="faq-heading" size="md">
               {locale === 'kr' ? '자주 묻는 물류 문의' : 'Freight questions, answered clearly.'}
@@ -248,12 +248,12 @@ export function HomePage({ locale, copy }: Props) {
                 : 'Clear answers for ocean freight, air freight, and WCA and MPL partner enquiries.'}
             </BodyText>
           </div>
-          <div className="border-t border-navy">
+          <div className="border-t border-ink">
             {faqs.map((faq) => (
-              <details key={faq.question} className="group border-b border-border-light py-1">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-bold tracking-[-.01em] text-navy marker:hidden">
+              <details key={faq.question} className="group border-b border-hairline py-1">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-bold tracking-[-.01em] text-ink marker:hidden">
                   <span>{faq.question}</span>
-                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-navy/25 text-lg transition-transform duration-200 group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/25 text-lg transition-transform duration-200 group-open:rotate-45">+</span>
                 </summary>
                 <BodyText size="md" measure="default" className="mb-6">{faq.answer}</BodyText>
               </details>
@@ -266,7 +266,7 @@ export function HomePage({ locale, copy }: Props) {
         <div className="rounded-[28px] bg-navy p-8 text-white sm:p-12 lg:flex lg:items-end lg:justify-between lg:gap-16 lg:p-16">
           <div>
             <h2 id="contact-heading" className="ks-type-hero max-w-3xl text-[clamp(34px,9vw,42px)] font-black leading-[1.04] tracking-[-.028em] sm:text-[clamp(40px,4vw,60px)] sm:leading-[1.02] sm:tracking-[-.03em]">{copy.contact.headline}</h2>
-            <BodyText tone="onDark" measure="default" className="mt-5">{copy.contact.body}</BodyText>
+            <BodyText tone="inverse" measure="default" className="mt-5">{copy.contact.body}</BodyText>
             <div className="mt-5 flex flex-col gap-1 text-sm font-semibold text-white/86 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7">
               <a href={`mailto:${copy.contact.email}`} className="inline-flex min-h-11 items-center transition hover:text-accent-soft">{copy.contact.email}</a>
               <a href={contactPhoneHref} className="inline-flex min-h-11 items-center transition hover:text-accent-soft">{copy.contact.phone}</a>

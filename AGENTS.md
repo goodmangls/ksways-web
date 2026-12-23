@@ -53,7 +53,7 @@ Single-context — 루트 `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md
 npm run dev          # 개발 서버
 npm run lint         # ESLint
 npm run type-check   # tsc --noEmit
-npm run test:run     # vitest (2026-12-22 기준 26파일·201건)
+npm run test:run     # vitest (2026-12-23 기준 28파일·235건)
 npm run build        # 프로덕션 빌드 (정적 13페이지)
 npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 ```
@@ -90,11 +90,13 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/focus-visible.test.ts` | 포커스 링 이중 구조 · 표면별 대비 · `outline-none`/`ring` 유틸 차단 · `opacity`/`visibility` 짝 |
 | `src/browser-target.test.ts` | 지원 브라우저 타깃 고정(Next `MODERN_BROWSERSLIST_TARGET`) · `browserslist` 설정파일 부재 |
 | `src/site-quality.test.ts` | 보안 헤더 · CSP · 브랜드 표기 붕괴 · 금지 포지셔닝 |
-| `src/text-contrast.test.ts` | 반투명 본문 잉크 하한 — 밝은 면 `text-[#001112]/64` 이상 · 어두운 면 `text-white/56` 이상 (DESIGN.md「Readability」, 2026-10-06). 하한이 AA 4.5:1 경계(/60 · /48) 위에 있음을 계산으로 증명 |
+| `src/text-contrast.test.ts` | 반투명 본문 잉크 하한 — 밝은 면 `text-[#001112]/64` 이상 · 어두운 면 `text-white/56` 이상 · 테마 잉크 `text-ink/64` 이상 (DESIGN.md「Readability」, 2026-10-06). 하한이 AA 4.5:1 경계(/60 · /48) 위에 있음을 계산으로 증명 |
+| `src/theme-tokens.test.ts` | 라이트/다크 역할 토큰(`surface`·`raised`·`band`·`ink`·`subtle`·`accent-text`·`control`·`tint`)이 두 테마 모두 AA · 첫 방문 라이트 기본값 · OS 설정(`prefers-color-scheme`) 미사용 · 로고 판 전환은 display 규칙(invert·hue-rotate 금지) |
+| `src/components/ThemeToggle.render.test.tsx` · `e2e/theme.spec.ts` | 해/달 토글: 저장·새로고침·페이지 이동·언어 전환 유지, 첫 프레임 전 적용(깜빡임 없음), 키보드, 425px 미만은 메뉴 안, 테마별로 보이는 로고 |
 | `src/components/Typography.test.tsx` | 텍스트 컴포넌트(`SectionHeading`·`CardHeading`·`BodyText`)의 크기·행간·폭·불투명도, globals.css `:lang(ko)` 한국어 값, 카드 제목 토큰 행간, 전 컴포넌트 12px 미만·행간 1.7 금지, `src/components`+`src/app` 의 본문 크기 문단 행간 1.6–1.65·전체 행간 1.0 미만 금지 |
 | `src/components/HomePage.mobile.test.ts` | 디스플레이 행간 하한 1.0 · 자간 상한 `-0.035em`(홈·서비스 템플릿) · `/kr` 한글 `break-keep` · 모바일 터치 타깃 |
 
-| `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·흰색 단색판(`*-white.svg`) 사용·공식 사이트 새 탭 링크·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
+| `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·테마별 단색판(라이트 `*-dark.svg`, 다크 `*-white.svg`) 두 판·공식 사이트 새 탭 링크·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
 | `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) · 꼬리말 섹션 링크는 맨 앵커(`#company`) 금지, 언어별 홈 앵커(`/#company`, `/kr#company`) · 국문 견적 링크 `/kr/quote` · 국문에 `Industry Experience`·`핸드오프` 혼용 금지 |
 | `src/lib/quote-form.kr.test.ts` · `src/components/QuoteForm.kr.render.test.tsx` | 국문 견적서: 필드 구조·옵션 값은 영문과 동일(라벨만 번역) · 조건 로직은 영어 정식값으로 동작 · 국문 이메일 골격·줄 수 동일 · 일반적인 국문 요청이 mailto 한도(1800자) 아래 · `sessionStorage` 초안 복원 |
 | `e2e/locale-links.spec.ts` | 국문 홈 견적 CTA → `/kr/quote` · 상세 페이지 꼬리말 → 홈 앵커 · 견적서 언어 전환 시 입력 유지 · `?service=` 로 오면 초안 복원 안 함 |
@@ -106,7 +108,7 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 
 - KS WAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원이다.
 - WCA 를 먼저 쓰고, 두 네트워크는 시각적으로 동등하게 보인다.
-- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 어두운(navy) 면에서는 WCA·MPL 마크 모두 KS WAYS 로고처럼 흰색 단색판(`public/assets/*-white.svg`)을 쓴다(2026-12-19). 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, 2026-12-21).
+- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 마크는 늘 단색판이다: 다크 테마는 흰색판(`public/assets/*-white.svg`, 2026-12-19), 라이트 테마는 같은 파일의 흰색만 ink(#001112)로 바꾼 진한 판(`*-dark.svg`, 2026-12-23 사용자 결정 — 공식 컬러판은 쓰지 않는다). 두 판을 함께 그리고 CSS(`.ks-light-only`/`.ks-dark-only`)가 하나만 보인다. 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, 2026-12-21).
 - 주장 범위는 `PRODUCT.md`, 문구는 `COPY.md` 를 따른다.
 
 ## 크로스 엔진 검증

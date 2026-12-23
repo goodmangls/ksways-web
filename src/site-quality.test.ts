@@ -224,7 +224,7 @@ describe('site quality hardening', () => {
 
     expect(enLayout).toContain('lang="en"');
     expect(krLayout).toContain('lang="ko-KR"');
-    expect(rootDocument).toContain('<html lang={lang}>');
+    expect(rootDocument).toContain('<html lang={lang} suppressHydrationWarning>');
     for (const source of [enLayout, krLayout, rootDocument]) {
       expect(source).not.toContain('next/headers');
     }

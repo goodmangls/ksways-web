@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next';
 import '@/app/globals.css';
 import { calEmbedTargetFromBookingUrl } from '@/lib/cal-embed';
 import { bookingUrl } from '@/lib/seo';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { CalFloatingButton } from './CalFloatingButton';
 import { CalFloatingVisibility } from './CalFloatingVisibility';
 
@@ -18,7 +19,17 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
   const isVercel = process.env.VERCEL === '1';
 
   return (
-    <html lang={lang}>
+    // suppressHydrationWarning: the head script may add data-theme="dark" before React
+    // hydrates; React must keep that attribute rather than report a mismatch.
+    <html lang={lang} suppressHydrationWarning>
+      {/* The rule targets the Pages Router's next/head. This is the App Router root layout
+          (rendered from the route-group layouts), where <head> is the documented place for a
+          pre-paint script: node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        {/* Blocking on purpose: it has to set the theme before the first paint (no flash). */}
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         {children}
         {/* Cal.com floating booking button. Rendered only when the booking URL points at

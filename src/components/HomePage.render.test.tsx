@@ -5,6 +5,22 @@ import { homeContent } from '@/lib/content';
 import { getHeroSlides } from '@/lib/hero-slides';
 import { HomePage } from './HomePage';
 
+// 마크마다 두 판이 HTML 에 함께 있고 CSS 가 하나만 보인다(jsdom 은 CSS 를 적용하지 않는다):
+// 라이트 테마는 진한 단색판(-dark.svg), 다크 테마는 흰색 단색판(-white.svg). 둘 다 같은 대체 텍스트·크기.
+// 공식 컬러판은 쓰지 않는다(2026-12-19·12-23 사용자 결정). 라이트 판을 돌려준다.
+function themedMark(scope: HTMLElement, name: string, file: string): HTMLElement {
+  const variants = within(scope).getAllByRole('img', { name });
+  expect(variants).toHaveLength(2);
+  const [light, dark] = variants;
+  expect(light.getAttribute('src')).toContain(`/assets/${file}-dark.svg`);
+  expect(light.className).toContain('ks-light-only');
+  expect(dark.getAttribute('src')).toContain(`/assets/${file}-white.svg`);
+  expect(dark.className).toContain('ks-dark-only');
+  expect(dark.getAttribute('width')).toBe(light.getAttribute('width'));
+  expect(dark.getAttribute('height')).toBe(light.getAttribute('height'));
+  return light;
+}
+
 describe('HomePage render smoke', () => {
   afterEach(cleanup);
 
@@ -42,11 +58,8 @@ describe('HomePage render smoke', () => {
 
       // 첫 화면에서 회원 자격이 보이도록 히어로 실적 띠의 텍스트 대신 공식 마크를 쓴다
       const proofStrip = container.querySelector('dl[aria-label="Key proof points"]') as HTMLElement;
-      const interGlobal = within(proofStrip).getByRole('img', { name: wcaMark.label });
-      const mpl = within(proofStrip).getByRole('img', { name: mplMark.label });
-      // 어두운 면에서는 KS WAYS 로고처럼 흰색 단색판을 쓴다(판 없음)
-      expect(interGlobal.getAttribute('src')).toContain('/assets/wca-inter-global-badge-white.svg');
-      expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
+      const interGlobal = themedMark(proofStrip, wcaMark.label, 'wca-inter-global-badge');
+      const mpl = themedMark(proofStrip, mplMark.label, 'mpl-logo');
       expect(within(proofStrip).getByText(membership.label)).toBeInTheDocument();
 
       // 마크는 각 네트워크 공식 사이트로 새 탭에서 연결한다
@@ -68,7 +81,7 @@ describe('HomePage render smoke', () => {
 
       // Say It Once — 네트워크 섹션에는 다시 붙이지 않는다
       expect(document.getElementById('network')!.querySelector('img[src*="wca-inter-global-badge"], img[src*="mpl-logo"]')).toBeNull();
-      expect(container.querySelectorAll('img[src*="wca-inter-global-badge"]')).toHaveLength(1);
+      expect(container.querySelectorAll('img.ks-light-only[src*="wca-inter-global-badge"]')).toHaveLength(1);
 
       // 푸터는 모든 페이지에 붙으므로 WCA 는 인지도가 높은 WCAworld 상위 브랜드, 그다음 MPL
       const footer = screen.getByRole('contentinfo');
@@ -77,10 +90,8 @@ describe('HomePage render smoke', () => {
         en: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
         kr: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
       }[locale];
-      const wcaWorld = within(footer).getByRole('img', { name: footerMarkNames.wcaWorld });
-      const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
-      expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo-white.svg');
-      expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
+      const wcaWorld = themedMark(footer, footerMarkNames.wcaWorld, 'wcaworld-logo');
+      const footerMpl = themedMark(footer, footerMarkNames.mpl, 'mpl-logo');
       expectExternalLink(wcaWorld, 'https://www.wcaworld.com');
       expectExternalLink(footerMpl, 'https://www.marcopololine.com');
       expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

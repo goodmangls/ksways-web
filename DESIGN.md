@@ -296,6 +296,32 @@ Every role above is a Tailwind utility, defined once in `src/app/globals.css`: t
 | `border-control` · `border-dark` · `border-light` | the three border roles |
 | `warning` · `warning-bright` · `warning-text` | warning family |
 
+### Themes
+
+The site has a light theme and a dark theme (UX renewal step 2, 2026-12-23). **Light is the default for every first visit**, even when the operating system is in dark mode; only a visitor's own choice switches to dark. The navy-and-gold design is the dark theme. Light uses `paper` for the page, white for cards and a warm off-white `#FBF8F3` for the header, hero and footer band, with ink text and the same bronze accents.
+
+Components that follow the theme use the **role** utilities below, never the palette names. The values live in `src/app/globals.css` (`:root` for light, `:root[data-theme='dark']` for dark):
+
+| Utility | Light | Dark | Use |
+|---|---|---|---|
+| `bg-surface` | `paper` `#F4F7F6` | `secondary` `#031D20` | page background |
+| `bg-raised` | white | `#0A2B2F` | cards, dialog, service band, mobile menu |
+| `bg-band` | `#FBF8F3` | `primary` `#001112` | header + hero, footer |
+| `text-ink` (`/NN`) | `ink` `#001112` | white | text; opacity floor `/64` in both themes |
+| `border-hairline` | `border-light` | `border-dark` | rules and dividers |
+| `text-accent-text` | `accent-ink` `#805D3B` | `accent-soft` `#E7C99A` | bronze labels, highlighted "global" |
+| `text-subtle` | `muted` | `#8A9597` | placeholders, secondary labels |
+| `border-control` | `border-control` | `#6A7A7C` | field and choice-card boundary (≥3:1) |
+| `bg-tint` | `accent-tint` | `#192A27` | DG group, notes callout |
+
+**Fixed dark islands** keep the palette names (`bg-navy text-white`) and look the same in both themes: the home Network band, the solution step numbers, the contact card, the service checklist band, the quote summary panel, the selected transport-mode card and the photo-credit bars over hero photos. They give the light theme its deep-green rhythm.
+
+How it works: the visitor's choice is stored in `localStorage` (`ks-theme`). A blocking inline script in `<head>` (`src/lib/theme.ts`) sets `data-theme="dark"` before the first paint, so a saved dark theme never flashes light and every route stays statically prerendered. It never reads `prefers-color-scheme`. `color-scheme` follows the theme, so native form controls match.
+
+Logos and marks that change with the theme are rendered twice and one is hidden by CSS (`.ks-light-only` / `.ks-dark-only`), at the same size, so a switch never moves the layout. Both KS WAYS logos load up front; the network marks of the other theme are small lazy SVGs and load on the first switch. Never recolour a logo with `filter: invert()` or `hue-rotate()`.
+
+Guarded by `src/theme-tokens.test.ts` (every role pair at AA in both themes, light default, no OS query), `src/components/ThemeToggle.render.test.tsx` and `e2e/theme.spec.ts`.
+
 ### Semantic colors must not share the brand's hue
 
 The warning family used to be amber (`#A15C00` / `#FFB84D` / `#FFE8BD`). Measured against the bronze accents, every one of those sat within **1–3° of hue** — the palette's only separator was saturation, which is a weak signal and close to useless for anyone with reduced color discrimination. On the quote form's dark aside it was worse: the brand gold label (`#E7C99A`, H37) and the warning box (`#FFE8BD`, H39) sat in the same panel, 2° apart.
@@ -478,7 +504,8 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
 ### Header
 
-- Use the official reverse KS WAYS logo on dark surfaces.
+- Use the official colour KS WAYS logo (`ksways-logo-color.png`) in the light theme and the reverse logo (`ksways-logo-reverse.png`) in the dark theme. `BrandLogo` renders both; CSS shows one.
+- The sun/moon theme toggle is a 44×44 icon button beside the language toggle (`ThemeToggle`, `aria-pressed`, labelled "Dark mode" / "다크 모드"). Below `425px` the row cannot fit a fifth 44px control, so it becomes the last row of the mobile menu there; the language toggle and quote CTA keep their places.
 - Navigation should be concise: Company, Services, Network, Solutions, Contact/Quote.
 - Maintain `44px` minimum height for every header control: logo link, the four desktop navigation links, language toggle, contact link, quote CTA and menu button. Measured on the rendered page at 375 and 1440px by `e2e/target-size.spec.ts` (the desktop links were 23px until 2026-11-01).
 - Desktop navigation may be hidden on smaller screens; preserve the quote CTA and language toggle.
@@ -487,9 +514,9 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
 ### Hero
 
-- Hero headline should center the global logistics promise and highlight “global” / “글로벌” in warm gold (`accent-soft`).
+- Hero headline should center the global logistics promise and highlight “global” / “글로벌” in `accent-text` (bronze `accent-ink` on the light band, warm gold `accent-soft` on the dark one).
 - Primary CTA: quote/contact action with a flat bronze fill (`tertiary`), navy `ink` text, bold weight. Do not reintroduce a gradient fill, and do not use white text.
-- Secondary CTA: partner/network exploration, outlined on dark surfaces.
+- Secondary CTA: partner/network exploration, outlined in ink at 45% (`border-ink/45`).
 - Proof strip: WCA Inter Global and MPL marks · Ocean · Air · 30+ years. Keep proof labels compact and values bold. The membership cell ("Global networks") shows the official WCA Inter Global mark and the MPL mark, WCA first, both `56px` high, in place of a text value, so both credentials are visible on the first desktop screen (on phones and tablets the strip sits below the photo panel, as it always has; moving it is a separate decision); their `alt` texts are "WCA Inter Global member" and "MarcoPoloLine Group (MPL) member". The two marks wrap onto two lines when the cell is narrow. This is the page's one full credential set (see **The Say It Once Rule**).
 - Route-control visual should suggest global network, technology, ocean/air/data coordination.
 - The photo panel crossfades four slides every 7s, and the credit line changes with them. Because it moves on its own for more than 5 seconds, it carries a 44px pause/play button in its top-right corner (WCAG 2.2.2 Pause, Stop, Hide), labelled in the page language. Pausing freezes the slide and its credit together. Under `prefers-reduced-motion` the first slide stays put and the button is hidden.
@@ -509,15 +536,15 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
   | Mark | File | Where | Height |
   |---|---|---|---|
-  | **WCAworld** (umbrella brand, most recognized) | `public/assets/wcaworld-logo-white.svg` | Footer, next to the KS WAYS logo — every page | `52px` |
-  | **WCA Inter Global** (the network KS WAYS belongs to) | `public/assets/wca-inter-global-badge-white.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first desktop screen; it is not repeated there | `56px` |
-  | **MPL** (MarcoPoloLine Group, member since 2026-12-18) | `public/assets/mpl-logo-white.svg` | Footer after WCAworld (`52px`), and Home › hero proof strip after WCA Inter Global (`56px`) | `52px` / `56px` |
+  | **WCAworld** (umbrella brand, most recognized) | `public/assets/wcaworld-logo-{dark,white}.svg` | Footer, next to the KS WAYS logo — every page | `52px` |
+  | **WCA Inter Global** (the network KS WAYS belongs to) | `public/assets/wca-inter-global-badge-{dark,white}.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first desktop screen; it is not repeated there | `56px` |
+  | **MPL** (MarcoPoloLine Group, member since 2026-12-18) | `public/assets/mpl-logo-{dark,white}.svg` | Footer after WCAworld (`52px`), and Home › hero proof strip after WCA Inter Global (`56px`) | `52px` / `56px` |
 
-  On navy, every network mark is shown in solid white, like the reverse KS WAYS logo (user decision, 2026-12-19: the colour marks on light plates drew more attention than the KS WAYS logo). The `*-white.svg` files are the official artwork with the light plate removed and every fill and stroke set to `#ffffff`; shapes are never cropped, redrawn or re-lettered. The original colour files (`wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `mpl-logo.svg`) stay as masters for light surfaces; on paper/white use WCA's "for white background" variant. Below `52px` the WCAworld "world" lettering stops being legible.
+  Network marks are always single-colour (user decisions, 2026-12-19 and 2026-12-23: the colour marks on light plates drew more attention than the KS WAYS logo). Dark theme: solid white `*-white.svg`, the official artwork with the light plate removed and every fill and stroke set to `#ffffff`. Light theme: solid ink `*-dark.svg`, the same files with `#ffffff` replaced by `#001112` and nothing else changed. Shapes are never cropped, redrawn or re-lettered. The original colour files (`wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `mpl-logo.svg`) stay as masters only. Below `52px` the WCAworld "world" lettering stops being legible.
 
   Every network mark links to its network's official site in a new tab (`target="_blank" rel="noopener noreferrer"`): WCA marks → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com` (user request, 2026-12-21). The link's accessible name is the mark's alt text; hover dims the mark to 80% opacity.
 
-  The white WCA files keep the transparent space where the plate was, so `NetworkBadge` draws the MPL wordmark at 70% of the cell height inside a cell of the same height as the WCA mark, with no background. Replace the white files with official reverse versions if WCA or MPL supply them, and check MPL's logo usage rules when they arrive.
+  The white WCA files keep the transparent space where the plate was, so `NetworkBadge` draws the MPL wordmark at 70% of the cell height inside a cell of the same height as the WCA mark, with no background. Replace the white and ink files with official one-colour and reverse versions if WCA or MPL supply them, and check both networks' logo usage rules when they arrive (still pending).
 - **Email-signature asset stays off the site.** The WCA JPEG with the member ID and expiry date baked in is for email signatures only. Neither the image nor its ID/expiry text appears on the site (asserted in `HomePage.render.test.tsx`) — an expiry date in public copy silently goes stale.
 - **WCAworld benefit seals (WQS · PartnerPay)** — rendered by `WcaMemberTools`, copy in COPY.md "WCAworld member tools":
 
@@ -543,14 +570,14 @@ The readability reference for controls (quote form): a visible boundary, a legib
 
 ### Contact CTA
 
-- Use a dark, rounded CTA block near the end of the page.
+- Use a dark, rounded CTA block near the end of the page. It is a fixed dark island: navy in both themes.
 - Contact copy should encourage structured cargo details, partner introductions, or Zoom/Cal.com consultation through `info@ksways.co`.
 - The floating Cal.com "Book a consultation" button must never cover a primary action or proof content. It is hidden on `/quote` and `/kr/quote` (`<main data-cal-hidden>`, which already carry a booking link) and while any `[data-cal-hide-zone]` is on screen (home hero with its proof strip, and the contact section). `scroll-padding-bottom: 96px` keeps keyboard focus clear of it (WCAG 2.4.11). Guarded by `e2e/cal-floating.spec.ts`.
 - Buttons must stack full-width on mobile and remain at least `52px` high.
 
 ### Footer
 
-- Footer is a trust-closing surface, not a decorative afterthought.
+- Footer is a trust-closing surface, not a decorative afterthought. It sits on `bg-band`: warm off-white in the light theme, navy in the dark theme, with the theme's KS WAYS logo and network marks.
 - Include the official logo, global logistics tagline, WCA/ocean/air credential cards, company/service/contact navigation, legal company name, email, and copyright.
 - Footer links must be at least `44px` high on mobile.
 - Footer text must preserve the legal entity line `KSWAYS CO.,LTD.`, its business registration number (`196-81-01177`), and `info@ksways.co`.

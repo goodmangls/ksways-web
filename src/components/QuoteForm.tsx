@@ -240,18 +240,18 @@ export function QuoteForm({
     <section className="mx-auto max-w-[1280px] px-6 pb-20 sm:px-10 lg:px-14">
       {/* Below sm the form sits straight on the page: the white card, its padding and the
           grey transport panel cost ~50px of a 375px screen (design review F-004). */}
-      <div className="grid gap-8 sm:rounded-[36px] sm:border sm:border-navy/10 sm:bg-white sm:p-8 sm:shadow-surface lg:grid-cols-[1.2fr_.8fr] lg:p-10">
+      <div className="grid gap-8 sm:rounded-[36px] sm:border sm:border-ink/10 sm:bg-raised sm:p-8 sm:shadow-surface lg:grid-cols-[1.2fr_.8fr] lg:p-10">
         <form ref={formRef} className="grid gap-8" aria-label={ui.formLabel} noValidate>
           <div>
-            <p className="text-sm font-black uppercase tracking-[.14em] text-accent-ink">{ui.eyebrow}</p>
+            <p className="text-sm font-black uppercase tracking-[.14em] text-accent-text">{ui.eyebrow}</p>
             <SectionHeading size="md" className="mt-3">{ui.heading}</SectionHeading>
             <BodyText size="md" measure="default" className="mt-4">
               {ui.intro}
             </BodyText>
           </div>
 
-          <fieldset className="sm:rounded-[28px] sm:border sm:border-navy/10 sm:bg-paper sm:p-5">
-            <legend className="text-sm font-black uppercase tracking-[.14em] text-accent-ink sm:px-2">{ui.transportLegend}</legend>
+          <fieldset className="sm:rounded-[28px] sm:border sm:border-ink/10 sm:bg-surface sm:p-5">
+            <legend className="text-sm font-black uppercase tracking-[.14em] text-accent-text sm:px-2">{ui.transportLegend}</legend>
             {/* Cards are at least 9rem wide, as many per row as fit. Five fixed columns at xl left
                 74px for "Multimodal" (101px), which ran past the card edge. */}
             <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
@@ -264,10 +264,10 @@ export function QuoteForm({
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => updateTransportMode(option.value)}
-                    className={`rounded-2xl border p-4 text-left transition ${isActive ? 'border-accent-ink bg-navy text-white shadow-raised' : 'border-border-control bg-white text-navy hover:border-accent'}`}
+                    className={`rounded-2xl border p-4 text-left transition ${isActive ? 'border-accent-text bg-navy text-white shadow-raised' : 'border-control bg-raised text-ink hover:border-accent'}`}
                   >
                     <span className="block text-lg font-black">{option.label}</span>
-                    <span className={`mt-1 block text-xs font-bold leading-snug ${isActive ? 'text-white/64' : 'text-navy/66'}`}>{option.helper}</span>
+                    <span className={`mt-1 block text-xs font-bold leading-snug ${isActive ? 'text-white/64' : 'text-ink/66'}`}>{option.helper}</span>
                   </button>
                 );
               })}
@@ -276,8 +276,8 @@ export function QuoteForm({
 
           {visibleSections.map((section) => (
             <fieldset key={section} id={sectionAnchor(section)} className="grid scroll-mt-8 gap-4">
-              <legend className="text-lg font-black tracking-[-.03em] text-navy">{ui.sectionLabels[section]}</legend>
-              <p className="text-sm leading-relaxed text-navy/70">{ui.sectionDescriptions[section]}</p>
+              <legend className="text-lg font-black tracking-[-.03em] text-ink">{ui.sectionLabels[section]}</legend>
+              <p className="text-sm leading-relaxed text-ink/70">{ui.sectionDescriptions[section]}</p>
               <div className="grid gap-4 md:grid-cols-2">
                 {fields
                   .filter((field) => field.section === section)
@@ -296,26 +296,26 @@ export function QuoteForm({
             </fieldset>
           ))}
           {dgSelected ? (
-            <div className="rounded-[26px] border border-accent-ink/20 bg-accent-tint p-5 text-sm font-bold leading-relaxed text-navy/70">
+            <div className="rounded-[26px] border border-accent-text/20 bg-tint p-5 text-sm font-bold leading-relaxed text-ink/70">
               {ui.dgNotice}
             </div>
           ) : null}
 
-          <div className="rounded-[28px] border border-navy/10 bg-white p-5 sm:bg-paper lg:hidden">
-            <p className="text-sm font-black uppercase tracking-[.14em] text-accent-ink">{ui.review}</p>
-            <p className="mt-2 text-sm leading-relaxed text-navy/64">
+          <div className="rounded-[28px] border border-ink/10 bg-raised p-5 sm:bg-surface lg:hidden">
+            <p className="text-sm font-black uppercase tracking-[.14em] text-accent-text">{ui.review}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink/64">
               {canOpenEmail ? ui.allReady : ui.fieldsLeft(missingRequiredFields.length)}
             </p>
-            {validationMessage ? <p className="mt-3 text-sm font-black text-warning">{validationMessage}</p> : null}
+            {validationMessage ? <p className="mt-3 text-sm font-black text-alert">{validationMessage}</p> : null}
             {mailtoOverLimit ? (
-              <p role="status" className="mt-3 rounded-2xl border border-warning/25 bg-warning/8 p-4 text-sm font-bold leading-relaxed text-warning">
+              <p role="status" className="mt-3 rounded-2xl border border-alert/25 bg-alert/8 p-4 text-sm font-bold leading-relaxed text-alert">
                 {lengthWarning}
               </p>
             ) : null}
             <button
               type="button"
               onClick={handleChooseEmailApp}
-              className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-navy px-6 text-center font-black text-white transition hover:bg-accent-ink"
+              className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-ink px-6 text-center font-black text-raised transition hover:bg-accent-text"
             >
               {ui.chooseEmailApp}
             </button>
@@ -328,7 +328,7 @@ export function QuoteForm({
         <aside className="self-start rounded-[30px] bg-navy p-6 text-white shadow-panel sm:p-7 lg:sticky lg:top-8 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto">
           <p className="font-mono text-xs font-black uppercase tracking-[.18em] text-accent-soft/78">{ui.asideEyebrow}</p>
           <h3 className="mt-4 text-2xl font-black leading-[1.12] tracking-[-.02em]">{ui.asideHeading}</h3>
-          <BodyText size="md" tone="onDark" className="mt-4">
+          <BodyText size="md" tone="inverse" className="mt-4">
             {ui.asideBody(contactEmail)}
           </BodyText>
           {validationMessage ? (
@@ -436,26 +436,26 @@ export function QuoteForm({
             aria-labelledby="email-options-title"
             tabIndex={-1}
             onKeyDown={handleEmailOptionsKeyDown}
-            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-[30px] bg-white p-6 text-navy shadow-dialog sm:p-8"
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-[30px] bg-raised p-6 text-ink shadow-dialog sm:p-8"
           >
             <button
               type="button"
               aria-label={ui.closeEmailOptions}
               title={ui.close}
               onClick={closeEmailOptions}
-              className="absolute right-5 top-5 inline-flex size-11 items-center justify-center rounded-full border border-navy/12 bg-paper transition hover:border-accent hover:bg-white"
+              className="absolute right-5 top-5 inline-flex size-11 items-center justify-center rounded-full border border-ink/12 bg-surface transition hover:border-accent hover:bg-raised"
             >
               <X aria-hidden="true" className="size-5" />
             </button>
 
-            <p className="font-mono text-xs font-black uppercase tracking-[.18em] text-accent-ink">{ui.asideEyebrow}</p>
+            <p className="font-mono text-xs font-black uppercase tracking-[.18em] text-accent-text">{ui.asideEyebrow}</p>
             <h2 id="email-options-title" className="mt-3 pr-12 text-2xl font-black leading-[1.12] tracking-[-.02em]">
               {ui.dialogHeading}
             </h2>
-            <p className="mt-3 text-sm font-bold text-navy/64">{ui.to}: {contactEmail}</p>
+            <p className="mt-3 text-sm font-bold text-ink/64">{ui.to}: {contactEmail}</p>
 
             {mailtoOverLimit ? (
-              <p role="status" className="mt-5 rounded-2xl border border-warning/25 bg-warning/8 p-4 text-sm font-bold leading-relaxed text-warning">
+              <p role="status" className="mt-5 rounded-2xl border border-alert/25 bg-alert/8 p-4 text-sm font-bold leading-relaxed text-alert">
                 {lengthWarning}
               </p>
             ) : null}
@@ -464,19 +464,19 @@ export function QuoteForm({
               <a
                 href={href}
                 onClick={handleDefaultEmailClick}
-                className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-navy/12 bg-navy px-5 py-4 text-white transition hover:bg-accent-ink"
+                className="flex min-h-[76px] items-center gap-4 rounded-2xl border border-ink/12 bg-ink px-5 py-4 text-raised transition hover:bg-accent-text"
               >
-                <Mail aria-hidden="true" className="size-6 shrink-0 text-white" />
+                <Mail aria-hidden="true" className="size-6 shrink-0 text-raised" />
                 <span>
-                  <span className="block font-black text-white">{ui.defaultApp}</span>
-                  <span className="mt-1 block text-xs font-semibold text-white/64">{ui.defaultAppHelper}</span>
+                  <span className="block font-black text-raised">{ui.defaultApp}</span>
+                  <span className="mt-1 block text-xs font-semibold text-raised/72">{ui.defaultAppHelper}</span>
                 </span>
               </a>
               <a
                 href={gmailHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-navy/12 bg-paper px-5 py-4 transition hover:border-accent hover:bg-white"
+                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-surface px-5 py-4 transition hover:border-accent hover:bg-raised"
               >
                 <span className="font-black">Gmail</span>
                 <ExternalLink aria-hidden="true" className="size-5 shrink-0" />
@@ -485,7 +485,7 @@ export function QuoteForm({
                 href={outlookHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-navy/12 bg-paper px-5 py-4 transition hover:border-accent hover:bg-white"
+                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-surface px-5 py-4 transition hover:border-accent hover:bg-raised"
               >
                 <span className="font-black">Outlook Web</span>
                 <ExternalLink aria-hidden="true" className="size-5 shrink-0" />
@@ -493,15 +493,15 @@ export function QuoteForm({
               <button
                 type="button"
                 onClick={handleCopySummary}
-                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-navy/12 bg-paper px-5 py-4 text-left transition hover:border-accent hover:bg-white"
+                className="flex min-h-[76px] items-center justify-between gap-4 rounded-2xl border border-ink/12 bg-surface px-5 py-4 text-left transition hover:border-accent hover:bg-raised"
               >
                 <span className="font-black">{ui.copySummary}</span>
                 <Copy aria-hidden="true" className="size-5 shrink-0" />
               </button>
             </div>
 
-            {copyStatus ? <p role="status" className="mt-4 text-sm font-black text-accent-ink">{copyStatus}</p> : null}
-            <p className="mt-5 text-xs font-semibold leading-relaxed text-navy/66">
+            {copyStatus ? <p role="status" className="mt-4 text-sm font-black text-accent-text">{copyStatus}</p> : null}
+            <p className="mt-5 text-xs font-semibold leading-relaxed text-ink/66">
               {ui.dialogFootnote}
             </p>
           </div>

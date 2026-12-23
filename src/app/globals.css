@@ -43,6 +43,49 @@
   --ks-shadow-overlay: 0 28px 80px color-mix(in srgb, var(--ks-navy) 45%, transparent);
   --ks-shadow-dialog: 0 32px 120px color-mix(in srgb, var(--ks-navy) 38%, transparent);
   --ks-shadow-cta: 0 18px 46px color-mix(in srgb, var(--ks-accent) 24%, transparent);
+
+  /* Theme roles (DESIGN.md "Themes"). Components that follow the light/dark theme use
+     these, never the palette values above directly: `bg-surface`, `text-ink/76`,
+     `border-hairline`. Light is the default and needs no attribute; RootDocument's
+     inline script sets `data-theme="dark"` only when the visitor chose dark. The OS
+     setting is never read (brief: first visit is always light).
+     Fixed dark islands (the network band, the contact card, the quote summary) keep
+     the palette names (`bg-navy text-white`) and look the same in both themes.
+     Contrast of every role pair is asserted in src/theme-tokens.test.ts. */
+  --ks-surface: var(--ks-paper);
+  --ks-raised: #ffffff;
+  --ks-band: #fbf8f3;
+  --ks-ink: var(--ks-navy);
+  --ks-hairline: var(--ks-border-light);
+  --ks-accent-text: var(--ks-accent-ink);
+  --ks-subtle: var(--ks-muted);
+  --ks-control: var(--ks-border-control);
+  --ks-tint: var(--ks-accent-tint);
+  /* Form errors on themed surfaces. The dark aside keeps its own warning-bright/-text pair. */
+  --ks-alert: var(--ks-warning);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ks-surface: #031d20;
+  --ks-raised: #0a2b2f;
+  --ks-band: var(--ks-navy);
+  --ks-ink: #ffffff;
+  --ks-hairline: var(--ks-border-dark);
+  --ks-accent-text: var(--ks-accent-soft);
+  --ks-subtle: #8a9597;
+  --ks-control: #6a7a7c;
+  --ks-tint: #192a27;
+  /* `warning` #b3261e is 2.3–2.7:1 on the dark surfaces; warning-bright clears AA there. */
+  --ks-alert: var(--ks-warning-bright);
+  color-scheme: dark;
+}
+
+/* Theme-specific assets (logos). Both variants are in the HTML and CSS shows one, so
+   switching theme never waits on JavaScript or moves the layout. */
+:root[data-theme='dark'] .ks-light-only,
+:root:not([data-theme='dark']) .ks-dark-only {
+  display: none;
 }
 
 /* Tailwind colour utilities (`bg-navy`, `text-accent-ink/80`, `border-border-light`)
@@ -73,6 +116,16 @@
   --shadow-overlay: var(--ks-shadow-overlay);
   --shadow-dialog: var(--ks-shadow-dialog);
   --shadow-cta: var(--ks-shadow-cta);
+  --color-surface: var(--ks-surface);
+  --color-raised: var(--ks-raised);
+  --color-band: var(--ks-band);
+  --color-ink: var(--ks-ink);
+  --color-hairline: var(--ks-hairline);
+  --color-accent-text: var(--ks-accent-text);
+  --color-subtle: var(--ks-subtle);
+  --color-control: var(--ks-control);
+  --color-tint: var(--ks-tint);
+  --color-alert: var(--ks-alert);
 }
 
 /* Dark-band glows: a bronze radial plus a faint highlight sweep. */
@@ -82,10 +135,11 @@
     linear-gradient(145deg, color-mix(in srgb, white 5%, transparent), transparent 38%);
 }
 
+/* Follows the theme: it sits on the quote hero, whose band is light in light mode. */
 @utility bg-glow-hero {
   background-image:
     radial-gradient(circle at 78% 10%, color-mix(in srgb, var(--ks-accent) 26%, transparent), transparent 30%),
-    linear-gradient(120deg, color-mix(in srgb, var(--ks-navy) 98%, transparent), color-mix(in srgb, var(--ks-navy-2) 88%, transparent));
+    linear-gradient(120deg, var(--ks-band), color-mix(in srgb, var(--ks-band) 88%, var(--ks-surface)));
 }
 
 * { box-sizing: border-box; }
@@ -107,8 +161,8 @@ body {
      also contradicted DESIGN.md, where `ink` is #001112. Nothing else referenced
      it, so every page happened to mask it by setting its own text color on
      <main>. Asserted in src/brand-palette.test.ts. */
-  color: var(--ks-navy);
-  background: var(--ks-paper);
+  color: var(--ks-ink);
+  background: var(--ks-surface);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 

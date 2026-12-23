@@ -33,7 +33,9 @@ describe('KS WAYS global logistics footer', () => {
     expect(footerSource).not.toContain('tracking-[.18em] text-accent-soft">KS WAYS</p>');
 
     const brandLogoSource = readFileSync(join(process.cwd(), 'src/components/BrandLogo.tsx'), 'utf8');
-    expect(brandLogoSource).toContain('src="/assets/ksways-logo-reverse.png"');
+    // 라이트 테마는 공식 컬러 로고, 다크 테마는 반전 로고. CSS(.ks-light-only/.ks-dark-only)가 하나만 보인다.
+    expect(brandLogoSource).toMatch(/src="\/assets\/ksways-logo-color\.png"[^>]*ks-light-only/);
+    expect(brandLogoSource).toMatch(/src="\/assets\/ksways-logo-reverse\.png"[^>]*ks-dark-only/);
     expect(brandLogoSource).toContain('aria-label="KS WAYS home"');
   });
 
@@ -41,7 +43,7 @@ describe('KS WAYS global logistics footer', () => {
     expect(footerSource).toContain('pb-32');
     expect(footerSource).toContain('lg:pb-28');
     expect(footerSource).toContain('lg:grid-cols-[minmax(0,1fr)_auto]');
-    expect(footerSource).toContain('basis-full text-white/66');
+    expect(footerSource).toContain('basis-full text-ink/66');
   });
 
   it('breaks the Korea country line out from the street address', () => {
