@@ -172,7 +172,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'ocean-freight-korea',
-    contentUpdated: '2026-11-14',
+    contentUpdated: '2026-12-23',
     meta: {
       title: 'Ocean Freight Korea — FCL and LCL Logistics by KS WAYS',
       description: 'KS WAYS supports Korea-connected ocean freight, including FCL, LCL, container loading review, carrier coordination, and overseas partner handoff.',
@@ -207,6 +207,13 @@ export const servicePages: ServicePage[] = [
       },
     ],
     incotermsStrip: 'all',
+    related: [
+      {
+        label: 'LCL with a nominated consolidator',
+        body: 'Already booked with an LCL consolidator? See what the CFS expects and how the origin pickup is planned around the cut-off.',
+        href: '/guides/lcl-nominated-consolidator-korea',
+      },
+    ],
     checklistTitle: 'Information needed for an ocean freight quote',
     checklist: ['Origin and destination port or address', 'FCL or LCL preference', 'Cargo dimensions', 'Gross weight', 'Package count', 'Incoterms', 'Cargo ready date', 'Loading and stuffing conditions'],
     faqs: [
@@ -222,7 +229,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'special-cargo-korea',
-    contentUpdated: '2026-11-14',
+    contentUpdated: '2026-12-23',
     quoteServiceKey: 'special-cargo',
     meta: {
       title: 'Special Cargo Korea — DG, Perishables, Oversized Cargo Review',
@@ -267,6 +274,13 @@ export const servicePages: ServicePage[] = [
       },
     ],
     incotermsStrip: 'all',
+    related: [
+      {
+        label: 'Shipping Korean cosmetics overseas',
+        body: 'Documents, dangerous goods screening from each product’s SDS, and packing for cosmetics by air or ocean.',
+        href: '/guides/ship-korean-cosmetics-overseas',
+      },
+    ],
     checklistTitle: 'Information needed for special cargo review',
     checklist: ['Origin and destination address or port/airport', 'Commodity description and HS code if available', 'Cargo photos, packing details, and handling marks', 'Dimensions, gross weight, and package count', 'MSDS, DG declaration, temperature range, or certificates if applicable', 'Cargo ready date and required delivery window', 'Incoterms and pickup conditions', 'Customs, insurance, or security requirements'],
     faqs: [
@@ -375,6 +389,16 @@ export const servicePages: ServicePage[] = [
         label: 'Ocean freight from Korea',
         body: 'FCL and LCL from Korea to worldwide destinations, with container loading review and partner handoff.',
         href: '/services/ocean-freight-korea',
+      },
+      {
+        label: 'LCL with a nominated consolidator',
+        body: 'CFS cut-off, matching the booking, and packing for consolidation when your LCL consolidator is already booked.',
+        href: '/guides/lcl-nominated-consolidator-korea',
+      },
+      {
+        label: 'How to appoint a Korea origin forwarder',
+        body: 'Which Incoterms let a buyer appoint the Korea-side forwarder, and what to send in the routing instruction.',
+        href: '/guides/appoint-korea-origin-forwarder',
       },
     ],
     checklistTitle: 'Information needed for EXW pickup review',

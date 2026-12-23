@@ -1,1 +1,1 @@
-🔎 feat: turn the EXW page into an overseas-buyer landing page, compare EXW and FCA on the Incoterms hub, and stop stamping sitemap lastmod with the build time
+📚 feat: add three /guides pages (appointing a Korea origin forwarder, LCL with a nominated consolidator, shipping Korean cosmetics) with FAQ schema, sitemap entries and internal links

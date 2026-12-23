@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { guidePagePath, guidePages } from '@/lib/guide-pages';
 import { servicePagePath, servicePages } from '@/lib/service-pages';
 import { siteUrl } from '@/lib/seo';
 
@@ -15,8 +16,9 @@ const staticRoutes: Array<{ route: string; contentUpdated?: string }> = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const serviceRoutes = servicePages.map((page) => ({ route: servicePagePath(page.slug), contentUpdated: page.contentUpdated }));
+  const guideRoutes = guidePages.map((page) => ({ route: guidePagePath(page.slug), contentUpdated: page.contentUpdated }));
 
-  return [...staticRoutes, ...serviceRoutes].map(({ route, contentUpdated }) => ({
+  return [...staticRoutes, ...serviceRoutes, ...guideRoutes].map(({ route, contentUpdated }) => ({
     url: `${siteUrl}${route === '/' ? '' : route}`,
     ...(contentUpdated ? { lastModified: contentUpdated } : {}),
     changeFrequency: route === '/' || route === '/kr' ? 'weekly' : 'monthly',

@@ -56,6 +56,29 @@ test('the EXW page answers, links and asks for a quote without JavaScript', asyn
   expect(jsonLd.some((item) => item['@type'] === 'Service')).toBe(true);
 });
 
+test('each guide renders its answer, FAQ schema without a Service claim, and links in the initial HTML', async ({ request }) => {
+  const guides = [
+    { path: '/guides/appoint-korea-origin-forwarder', answer: 'To appoint a Korea origin forwarder, the party that contracts the main carriage', link: '/services/exw-pickup-korea' },
+    { path: '/guides/lcl-nominated-consolidator-korea', answer: 'the origin task is to get the supplier’s cargo to that consolidator’s CFS', link: '/services/ocean-freight-korea' },
+    { path: '/guides/ship-korean-cosmetics-overseas', answer: 'Before cosmetics leave Korea, three things need to be settled', link: '/services/special-cargo-korea' },
+  ];
+  for (const guide of guides) {
+    const html = await (await request.get(guide.path)).text();
+    expect(html, guide.path).toContain(guide.answer);
+    expect(html, guide.path).toContain(`href="${guide.link}"`);
+    // The in-page CTA itself, not just the header link, must be the plain quote route.
+    const cta = /<a[^>]*href="([^"]*)"[^>]*>Send shipment details/.exec(html);
+    expect(cta?.[1], guide.path).toBe('/quote');
+
+    const jsonLd = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+    expect(jsonLd.map((item) => item['@type']), guide.path).toContain('FAQPage');
+    expect(jsonLd.some((item) => item['@type'] === 'Service'), guide.path).toBe(false);
+  }
+  // The service pages point back, so no guide is an orphan.
+  expect(await (await request.get('/services/exw-pickup-korea')).text()).toContain('href="/guides/lcl-nominated-consolidator-korea"');
+  expect(await (await request.get('/services/special-cargo-korea')).text()).toContain('href="/guides/ship-korean-cosmetics-overseas"');
+});
+
 test('every sitemap URL resolves, and robots points to the sitemap', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);

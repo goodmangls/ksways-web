@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
+import { guidePagePath, guidePages } from './guide-pages';
 import { servicePagePath, servicePages } from './service-pages';
 import { contactFax, contactTelephone, homeFaqs, homeSeo, organizationJsonLd, resolveBookingUrl, siteUrl } from './seo';
 
@@ -120,6 +121,9 @@ describe('KS WAYS technical SEO plumbing', () => {
       '/services/exw-pickup-korea',
       '/services/incoterms-korea',
       '/network/korea-agent-network',
+      '/guides/appoint-korea-origin-forwarder',
+      '/guides/lcl-nominated-consolidator-korea',
+      '/guides/ship-korean-cosmetics-overseas',
     ];
 
     it('lists exactly the indexed URLs, once each', () => {
@@ -145,6 +149,9 @@ describe('KS WAYS technical SEO plumbing', () => {
       for (const page of servicePages) {
         expect(sitemap().find((entry) => entry.url === `${siteUrl}${servicePagePath(page.slug)}`)?.lastModified).toBe(page.contentUpdated);
       }
+      for (const page of guidePages) {
+        expect(sitemap().find((entry) => entry.url === `${siteUrl}${guidePagePath(page.slug)}`)?.lastModified).toBe(page.contentUpdated);
+      }
     });
 
     it('lets every crawler in and points to the sitemap', () => {
@@ -156,6 +163,14 @@ describe('KS WAYS technical SEO plumbing', () => {
         expect(page.meta.alternates?.canonical).toBe(servicePagePath(page.slug));
         expect(page.meta.alternates?.languages).toBeUndefined();
         expect(page.meta.openGraph?.url).toBe(`${siteUrl}${servicePagePath(page.slug)}`);
+      }
+    });
+
+    it('gives every guide a self-canonical under /guides and no hreflang', () => {
+      for (const page of guidePages) {
+        expect(page.meta.alternates?.canonical).toBe(guidePagePath(page.slug));
+        expect(page.meta.alternates?.languages).toBeUndefined();
+        expect(page.meta.openGraph?.url).toBe(`${siteUrl}${guidePagePath(page.slug)}`);
       }
     });
 

@@ -9,6 +9,7 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - /quote — structured freight quote request form
 - `/kr/quote` — the same quote form in Korean; the email draft is written in Korean. Both share `src/components/QuotePage.tsx` and one form/email logic (`src/lib/quote-form.ts`, Korean text in `quote-form.kr.ts`)
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
+- `/guides/appoint-korea-origin-forwarder`, `/guides/lcl-nominated-consolidator-korea`, `/guides/ship-korean-cosmetics-overseas` — Guides (`src/lib/guide-pages.ts`, copy rules COPY.md §7.5)
 - `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) member section
 - `/robots.txt`, `/sitemap.xml`
 - The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only, never sent anywhere). English service pages have no Korean version yet, so their toggle goes to `/kr`.
@@ -49,10 +50,10 @@ Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the sam
 
 ## Verification snapshot (2026-12-23)
 
-- Unit tests: 245 passed (28 files)
+- Unit tests: 257 passed (29 files)
 - ESLint and `tsc --noEmit`: passed
-- Production build: passed (14 static pages)
-- E2E (Docker, CI-equivalent, no booking URL): 135 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
+- Production build: passed (17 static pages)
+- E2E (Docker, CI-equivalent, no booking URL): 169 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
 - Visual regression: 35 screenshots plus 2 placeholder-fit checks. Light theme: EN/KR home, EN/KR quote and air freight at 320, 390×700, 768, 1024 and 1440 px. Dark theme: the same five pages at 390×700 and 1440 px
 
 ## Light and dark theme
