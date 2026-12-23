@@ -101,11 +101,18 @@ describe('KS WAYS technical SEO plumbing', () => {
     expect(contactFax).toBe('+82 2 6961 5765');
     expect(organizationJsonLd('en')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
     expect(organizationJsonLd('kr')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
-    // Legal entity as registered (supplied by KS WAYS 2026-11-01). The entity is named by its brand,
-    // `KS WAYS`, so answer engines cite the brand; the registered name stays in legalName.
+    // Legal entity as registered (supplied by KS WAYS 2026-11-01). Owner decision 2026-12-24: the
+    // Organization is named `KSWAYS CO.,LTD.`, short form `KSWAYS`; the visible brand `KS WAYS` stays
+    // as an alternate name.
     for (const locale of ['en', 'kr'] as const) {
-      expect(organizationJsonLd(locale)).toMatchObject({ name: 'KS WAYS', legalName: 'KSWAYS CO.,LTD.', taxID: '196-81-01177' });
+      expect(organizationJsonLd(locale)).toMatchObject({
+        name: 'KSWAYS CO.,LTD.',
+        legalName: 'KSWAYS CO.,LTD.',
+        alternateName: ['KSWAYS', 'KS WAYS'],
+        taxID: '196-81-01177',
+      });
     }
+    expect(organizationRef().name).toBe('KSWAYS CO.,LTD.');
   });
 
   describe('structured data graph (SEO-3)', () => {

@@ -7,6 +7,12 @@ export const siteUrl = 'https://ksways.co';
 export const companyName = 'KSWAYS CO.,LTD.';
 export const businessRegistrationNumber = '196-81-01177';
 export const brandName = 'KS WAYS';
+/**
+ * Short company name for structured data only (owner decision 2026-12-24): the Organization is named
+ * by its registered entity, `KSWAYS CO.,LTD.`, with `KSWAYS` as the short form. Visible copy keeps
+ * the brand spelling `KS WAYS`, which stays in alternateName so the two can be matched.
+ */
+export const companyShortName = 'KSWAYS';
 export const contactEmail = 'info@ksways.co';
 export const contactTelephone = '+82 2 6961 5778';
 export const contactFax = '+82 2 6961 5765';
@@ -199,7 +205,7 @@ const organizationLogo = {
  * pages repeat name and url next to the @id rather than relying on a bare cross-page reference.
  */
 export function organizationRef() {
-  return { '@type': 'Organization', '@id': organizationId, name: brandName, url: siteUrl } as const;
+  return { '@type': 'Organization', '@id': organizationId, name: companyName, url: siteUrl } as const;
 }
 
 export function organizationJsonLd(locale: Locale) {
@@ -207,8 +213,9 @@ export function organizationJsonLd(locale: Locale) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': organizationId,
-    name: brandName,
+    name: companyName,
     legalName: companyName,
+    alternateName: [companyShortName, brandName],
     taxID: businessRegistrationNumber,
     url: siteUrl,
     logo: organizationLogo,

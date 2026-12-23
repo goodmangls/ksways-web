@@ -1,1 +1,1 @@
-🧩 feat: link structured data to one Organization @id with logo and Seoul address, add BreadcrumbList and guide Article schema, and add the crawler review, AEO scorecard, RFQ log and KPI templates
+🏷️ fix: name the Organization KSWAYS CO.,LTD. with KSWAYS as its short form in structured data
