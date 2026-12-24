@@ -639,7 +639,9 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Meta description
 
-`KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
+`Appoint KS WAYS for EXW pickup in Korea: supplier pickup, export clearance coordination, and handover to your nominated consolidator.`
+
+Previous (until 2026-12-23): `KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
 
 #### H1
 
@@ -647,14 +649,29 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Intro
 
-`EXW shipments from Korea often require more than a basic freight rate. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can affect the vehicle choice, handling cost, and shipment feasibility. KS WAYS reviews these details before confirming the practical route.`
+The first sentence is the direct answer to the buyer's question (it sits beside the H1 and opens the Service JSON-LD):
 
-#### Key sections
+`Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated.`
+
+The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, *coordinates* Korean export clearance and *hands over* to the nominated consolidator or carrier, "subject to exporter documentation, cargo acceptance, and the agreed scope".
+
+#### Key sections (2026-12-23, SEO/AEO brief §1)
 
 - `What EXW means in practice`
-- `Pickup information required`
-- `When container loading needs a separate location`
-- `How to avoid delays in EXW shipments`
+- `Appointing a forwarder in Korea`
+- `Already have an LCL booking?` — deliver to the consolidator's booking and CFS; never book the same cargo twice.
+- `Not booked yet?` — confirm the nominated party accepts the cargo, agree scope and cost before pickup.
+- `Export and import clearance are separate`
+- `What an EXW quote covers` — what a quote is made of: the KS WAYS service charge and third-party costs (trucking, export brokerage, CFS). Describe the parts only. No prices, and no claim about how KS WAYS bills them (itemised, at cost) until the owner confirms it.
+- `How to avoid pickup delays`
+
+#### EXW claim rules
+
+- KS WAYS **coordinates** Korean export clearance. Don't write that KS WAYS files the declaration or clears the cargo itself: whether it files directly or through a customs broker is not yet confirmed by the owner.
+- Under EXW the contract puts export clearance on the buyer's side, but the Korean export declaration still needs exporter information and documents from the supplier. Say that, and don't state Korean customs law beyond it.
+- The FAQ "Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?" and its answer are fixed wording from the brief. Pinned in `service-pages.test.ts`.
+- Don't cite a specific buyer enquiry, customer or booking on the page.
+- The page's quote CTA is `/quote?service=exw-pickup`: Incoterms EXW, mode left as "Not sure".
 
 #### Incoterms rules (source: WCAworld Incoterms® 2020 chart, Dropbox `KS WAYS/WCA_Incoterms2020.pdf`)
 
@@ -685,6 +702,7 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 - EXW card links to `/services/exw-pickup-korea`; the EXW page links back under "Related".
 - DDP is always framed as a case-by-case review with destination partners, since the seller pays import duties and taxes. Asserted in `ServiceLandingPage.render.test.tsx`.
 - State what the term does not settle (price, payment, ownership) and that choosing a term is between buyer and seller.
+- `EXW or FCA from Korea` (2026-12-23): who loads, who clears export and where risk passes under each rule, checked against ICC Academy's "FCA & EXW Incoterms® 2020 explained" (an ICC-certified trainer's article, not an official ICC position, so don't write "ICC states"). Compare only; no recommendation of either term.
 - Freight service pages (air, ocean, special cargo) repeat a compact Incoterms strip that links to the hub. This follows SAR from the 2026-11-05 benchmark, which repeats an Incoterm block on every service page. The air strip lists the all-mode rules only. The codes come from the hub data, so the strip and the grid never drift apart.
 
 ### 7.4 Partner Network Korea

@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
+import { servicePagePath, servicePages } from './service-pages';
 import { contactFax, contactTelephone, homeFaqs, homeSeo, organizationJsonLd, resolveBookingUrl, siteUrl } from './seo';
 
 const languages = homeSeo.en.alternates?.languages as Record<string, string>;
@@ -99,5 +100,69 @@ describe('KS WAYS technical SEO plumbing', () => {
     // A missing slash parses leniently; the normalized href must come back, never the raw text,
     // or the browser resolves it as a relative path on ksways.co.
     expect(resolveBookingUrl('https:/cal.com/ksways/30min')).toBe('https://cal.com/ksways/30min');
+  });
+
+  describe('indexing regression guard', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    // The live, indexed URL set. Removing or renaming one loses its search history, so a change here
+    // needs a redirect (301/308) to the closest page, not just an edit to this list.
+    const indexedPaths = [
+      '',
+      '/kr',
+      '/quote',
+      '/kr/quote',
+      '/services/air-freight-korea',
+      '/services/ocean-freight-korea',
+      '/services/special-cargo-korea',
+      '/services/exw-pickup-korea',
+      '/services/incoterms-korea',
+      '/network/korea-agent-network',
+    ];
+
+    it('lists exactly the indexed URLs, once each', () => {
+      const urls = sitemap().map((entry) => entry.url);
+      expect(urls).toEqual(indexedPaths.map((path) => `${siteUrl}${path}`));
+      expect(new Set(urls).size).toBe(urls.length);
+    });
+
+    it('never stamps lastmod with the build time', () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date('2027-03-01T00:00:00Z'));
+      const first = sitemap();
+      vi.setSystemTime(new Date('2028-07-15T00:00:00Z'));
+      expect(sitemap()).toEqual(first);
+    });
+
+    it('writes lastmod as a content date (YYYY-MM-DD) taken from the page data', () => {
+      for (const entry of sitemap()) {
+        if (entry.lastModified === undefined) continue;
+        expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(Number.isNaN(Date.parse(String(entry.lastModified)))).toBe(false);
+      }
+      for (const page of servicePages) {
+        expect(sitemap().find((entry) => entry.url === `${siteUrl}${servicePagePath(page.slug)}`)?.lastModified).toBe(page.contentUpdated);
+      }
+    });
+
+    it('lets every crawler in and points to the sitemap', () => {
+      expect(robots().rules).toEqual({ userAgent: '*', allow: '/' });
+    });
+
+    it('gives every service page a self-canonical and no hreflang, since none has a Korean twin yet', () => {
+      for (const page of servicePages) {
+        expect(page.meta.alternates?.canonical).toBe(servicePagePath(page.slug));
+        expect(page.meta.alternates?.languages).toBeUndefined();
+        expect(page.meta.openGraph?.url).toBe(`${siteUrl}${servicePagePath(page.slug)}`);
+      }
+    });
+
+    it('pairs the home pages with each other through hreflang and self-canonicals', () => {
+      expect(homeSeo.en.alternates?.canonical).toBe('/');
+      expect(homeSeo.kr.alternates?.canonical).toBe('/kr');
+      expect(homeSeo.kr.alternates?.languages).toEqual(homeSeo.en.alternates?.languages);
+    });
   });
 });
