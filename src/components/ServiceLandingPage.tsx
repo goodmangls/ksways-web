@@ -118,21 +118,32 @@ function IncotermsStrip({ scope }: { scope: NonNullable<ServicePage['incotermsSt
   );
 }
 
-export function ServiceLandingPage({ page, basePath }: { page: ServicePage; basePath: 'services' | 'network' }) {
+const CRUMBS: Record<'services' | 'network' | 'guides', { label: string; href?: string }> = {
+  services: { label: 'Services', href: '/#services' },
+  network: { label: 'Network', href: '/#network' },
+  // There is no guides index page yet, so the crumb is plain text rather than a link to nowhere.
+  guides: { label: 'Guides' },
+};
+
+export function ServiceLandingPage({ page, basePath }: { page: ServicePage; basePath: 'services' | 'network' | 'guides' }) {
   const quoteHref = page.quoteServiceKey ? `/quote?service=${page.quoteServiceKey}` : '/quote';
   const pageUrl = `${siteUrl}/${basePath}/${page.slug}`;
   const lead = splitLead(page.lead);
-  const crumb = basePath === 'network' ? { label: 'Network', href: '/#network' } : { label: 'Services', href: '/#services' };
+  const crumb = CRUMBS[basePath];
+  // A guide is an article, not an offer: it keeps the FAQ schema but must not claim to be a Service.
+  const isGuide = basePath === 'guides';
 
   return (
     <main className="min-h-screen bg-surface text-ink">
-      <script
-        id={`service-jsonld-${page.slug}`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceJsonLd({ name: page.eyebrow, description: page.lead, url: pageUrl })),
-        }}
-      />
+      {isGuide ? null : (
+        <script
+          id={`service-jsonld-${page.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(serviceJsonLd({ name: page.eyebrow, description: page.lead, url: pageUrl })),
+          }}
+        />
+      )}
       <script
         id={`service-faq-jsonld-${page.slug}`}
         type="application/ld+json"
@@ -146,7 +157,11 @@ export function ServiceLandingPage({ page, basePath }: { page: ServicePage; base
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-ink/72">
               <li>
-                <Link href={crumb.href} className="inline-flex min-h-11 items-center transition hover:text-ink">{crumb.label}</Link>
+                {crumb.href ? (
+                  <Link href={crumb.href} className="inline-flex min-h-11 items-center transition hover:text-ink">{crumb.label}</Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center">{crumb.label}</span>
+                )}
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="font-semibold text-accent-text">{page.eyebrow}</li>
@@ -165,7 +180,7 @@ export function ServiceLandingPage({ page, basePath }: { page: ServicePage; base
               <ArrowIcon />
             </a>
             <Link href="/#services" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border border-ink/45 px-7 font-bold text-ink transition hover:border-ink hover:bg-ink/[.06] sm:w-auto">
-              Back to services
+              {isGuide ? 'See our services' : 'Back to services'}
             </Link>
           </div>
         </div>

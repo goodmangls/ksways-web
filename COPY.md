@@ -780,6 +780,25 @@ Source: `KS WAYS/WCABenefits2026.pdf` (16 pages, WCAworld's own marketing). Most
   - If enrolment lapses, remove both lines in the same change.
 - ❌ Not relevant to KS WAYS's public site: WCA Pharma, Dangerous Goods, Projects and other specialty networks (KS WAYS is not a member of these), the UPS courier discount (USA/Thailand members only), All World Shipping, World Insurance Services, the Academy, FREIGHTOSCOPE, VOTI, and the networking events. Claiming any of these would imply a membership or service KS WAYS does not hold.
 
+### 7.5 Guides (`/guides/<slug>`, 2026-12-23)
+
+Data: `src/lib/guide-pages.ts`. Guides reuse the service page layout but are articles: FAQPage schema only, no Service schema, a plain `Guides` breadcrumb, and the plain `/quote` CTA (a quote preset would label the enquiry with a service page as its source). Guarded by `src/lib/guide-pages.test.ts`.
+
+| Guide | URL | Question it answers |
+|---|---|---|
+| How to appoint a Korea origin forwarder | `/guides/appoint-korea-origin-forwarder` | Who can appoint the Korea-side forwarder, and what to send |
+| LCL with a nominated consolidator | `/guides/lcl-nominated-consolidator-korea` | What the origin side does when the LCL consolidator is already booked |
+| Shipping Korean cosmetics overseas | `/guides/ship-korean-cosmetics-overseas` | Documents, DG screening and packing before cosmetics leave Korea |
+
+Rules:
+- One question per guide, answered in the first sentence of the lead (it sits beside the H1). Link to the service page that does the work instead of restating it. No FAQ question may repeat one asked on another page.
+- Same claim rules as the EXW page: KS WAYS coordinates export clearance, never "clears" or "files"; no prices, no "at cost", no guarantees; no country lists.
+- Incoterms: buyer contracts the main carriage under EXW, FCA, FAS, FOB; seller under CPT, CIP, CFR, CIF, DAP, DPU, DDP (Incoterms® 2020, as on the hub). Always flag FAS, FOB, CFR, CIF as "sea and inland waterway only" (never just "sea"), since the guides also cover air. Who moves cargo from supplier to CFS follows the rule too: the buyer's side under EXW, the seller under FCA to the CFS. Delivery points (as on the hub): FCA at the named place, and at the seller's premises the seller loads the collecting vehicle; FAS alongside the ship at the named port; FOB on board. Only EXW and FCA-at-premises leave an inland pickup to the buyer's side. A routing instruction always names the destination, because the named place under EXW or FCA is in Korea. Import clearance sits with the consignee except under DDP, where the seller arranges it.
+- Wording: "Incoterms rule" (as on the hub), never a bare "Incoterm". Capability is "KS WAYS can review", not "KS WAYS reviews", where no practice has been confirmed.
+- Cosmetics: no experience or track-record claim until the owner confirms it. Battery devices are screened from the battery details the manufacturer provides, not only from an SDS. No destination-country regulation names (registration, notification schemes); say only that the destination sets them and the importer confirms them. DG classification always comes from each product's SDS (or battery details), never from the category; carrier acceptance is a separate check and never changes the classification, and no UN numbers are printed. SDS section 14 "Transport information" lists UN number, proper shipping name, class and, where one is assigned, packing group (OSHA HCS Appendix D, Table D.1, GHS format; non-mandatory under OSHA, hence "if section 14 is blank or unclear"). Air follows the IATA Dangerous Goods Regulations, sea the IMDG Code.
+- Every guide is linked from at least one service page `related` block (EXW → LCL and appoint guides, ocean → LCL guide, special cargo → cosmetics guide), so none is an orphan.
+- Owner TODO before adding experience or volume claims: cosmetics shipping history, and who files the Korean export declaration (exporter's broker or KS WAYS's).
+
 ---
 
 ## 8. Blog and Insight Content Roadmap
