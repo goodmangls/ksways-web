@@ -54,6 +54,19 @@ test('the EXW page answers, links and asks for a quote without JavaScript', asyn
   const faq = jsonLd.find((item) => item['@type'] === 'FAQPage');
   expect(faq?.mainEntity[0].name).toBe('Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?');
   expect(jsonLd.some((item) => item['@type'] === 'Service')).toBe(true);
+  expect(jsonLd.find((item) => item['@type'] === 'Service')?.provider['@id']).toBe('https://ksways.co/#organization');
+  expect(jsonLd.some((item) => item['@type'] === 'BreadcrumbList')).toBe(true);
+});
+
+test('both home pages emit the same Organization node with logo and address', async ({ request }) => {
+  for (const path of ['/', '/kr']) {
+    const html = await (await request.get(path)).text();
+    const jsonLd = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+    const org = jsonLd.find((item) => item['@type'] === 'Organization');
+    expect(org?.['@id'], path).toBe('https://ksways.co/#organization');
+    expect(org?.logo?.url, path).toBe('https://ksways.co/assets/ksways-logo-color.png');
+    expect(org?.address?.addressLocality, path).toBe('Seoul');
+  }
 });
 
 test('each guide renders its answer, FAQ schema without a Service claim, and links in the initial HTML', async ({ request }) => {
@@ -71,7 +84,7 @@ test('each guide renders its answer, FAQ schema without a Service claim, and lin
     expect(cta?.[1], guide.path).toBe('/quote');
 
     const jsonLd = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
-    expect(jsonLd.map((item) => item['@type']), guide.path).toContain('FAQPage');
+    expect(jsonLd.map((item) => item['@type']), guide.path).toEqual(['Article', 'BreadcrumbList', 'FAQPage']);
     expect(jsonLd.some((item) => item['@type'] === 'Service'), guide.path).toBe(false);
   }
   // The service pages point back, so no guide is an orphan.

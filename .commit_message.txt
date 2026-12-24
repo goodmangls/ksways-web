@@ -1,1 +1,1 @@
-📚 feat: add three /guides pages (appointing a Korea origin forwarder, LCL with a nominated consolidator, shipping Korean cosmetics) with FAQ schema, sitemap entries and internal links
+🏷️ fix: name the Organization KSWAYS CO.,LTD. with KSWAYS as its short form in structured data

@@ -24,6 +24,7 @@ export const guidePages: GuidePage[] = [
   {
     slug: 'appoint-korea-origin-forwarder',
     contentUpdated: '2026-12-23',
+    published: '2026-12-23',
     meta: guideMeta(
       'appoint-korea-origin-forwarder',
       'How to Appoint a Korea Origin Freight Forwarder — KS WAYS Guide',
@@ -130,6 +131,7 @@ export const guidePages: GuidePage[] = [
   {
     slug: 'lcl-nominated-consolidator-korea',
     contentUpdated: '2026-12-23',
+    published: '2026-12-23',
     meta: guideMeta(
       'lcl-nominated-consolidator-korea',
       'LCL from Korea with a Nominated Consolidator — KS WAYS Guide',
@@ -225,6 +227,7 @@ export const guidePages: GuidePage[] = [
   {
     slug: 'ship-korean-cosmetics-overseas',
     contentUpdated: '2026-12-23',
+    published: '2026-12-23',
     meta: guideMeta(
       'ship-korean-cosmetics-overseas',
       'Shipping Korean Cosmetics Overseas: Documents, DG Screening and Packing',

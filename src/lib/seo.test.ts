@@ -1,9 +1,26 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { guidePagePath, guidePages } from './guide-pages';
 import { servicePagePath, servicePages } from './service-pages';
-import { contactFax, contactTelephone, homeFaqs, homeSeo, organizationJsonLd, resolveBookingUrl, siteUrl } from './seo';
+import { homeContent } from './content';
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  contactFax,
+  contactTelephone,
+  homeFaqs,
+  homeSeo,
+  organizationId,
+  organizationJsonLd,
+  organizationRef,
+  registeredOffice,
+  resolveBookingUrl,
+  serviceJsonLd,
+  siteUrl,
+} from './seo';
 
 const languages = homeSeo.en.alternates?.languages as Record<string, string>;
 
@@ -84,10 +101,82 @@ describe('KS WAYS technical SEO plumbing', () => {
     expect(contactFax).toBe('+82 2 6961 5765');
     expect(organizationJsonLd('en')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
     expect(organizationJsonLd('kr')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
-    // Legal entity as registered (supplied by KS WAYS 2026-11-01). Brand stays `KS WAYS`.
+    // Legal entity as registered (supplied by KS WAYS 2026-11-01). Owner decision 2026-12-24: the
+    // Organization is named `KSWAYS CO.,LTD.`, short form `KSWAYS`; the visible brand `KS WAYS` stays
+    // as an alternate name.
     for (const locale of ['en', 'kr'] as const) {
-      expect(organizationJsonLd(locale)).toMatchObject({ legalName: 'KSWAYS CO.,LTD.', taxID: '196-81-01177', alternateName: 'KS WAYS' });
+      expect(organizationJsonLd(locale)).toMatchObject({
+        name: 'KSWAYS CO.,LTD.',
+        legalName: 'KSWAYS CO.,LTD.',
+        alternateName: ['KSWAYS', 'KS WAYS'],
+        taxID: '196-81-01177',
+      });
     }
+    expect(organizationRef().name).toBe('KSWAYS CO.,LTD.');
+  });
+
+  describe('structured data graph (SEO-3)', () => {
+    it('gives the Organization one @id for both locales, an absolute logo, and the verified Seoul office only', () => {
+      for (const locale of ['en', 'kr'] as const) {
+        const org = organizationJsonLd(locale);
+        expect(org['@id']).toBe('https://ksways.co/#organization');
+        expect(org.logo).toMatchObject({ '@type': 'ImageObject', url: 'https://ksways.co/assets/ksways-logo-color.png' });
+        expect(org.address).toEqual({
+          '@type': 'PostalAddress',
+          streetAddress: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu',
+          addressLocality: 'Seoul',
+          postalCode: '07566',
+          addressCountry: 'KR',
+        });
+        // Owner TODOs: no Busan office, no founding date, no sameAs until confirmed.
+        expect(JSON.stringify(org)).not.toMatch(/Busan|부산|foundingDate|sameAs/);
+      }
+      // The address in the schema must be the one the footer shows.
+      const { streetAddress, addressLocality, postalCode } = registeredOffice;
+      expect(homeContent.en.footer.address).toBe(`${streetAddress}, ${addressLocality} ${postalCode}, Republic of Korea`);
+    });
+
+    it('points Service providers and Article publishers at the Organization @id', () => {
+      expect(serviceJsonLd({ name: 'x', description: 'y', url: siteUrl }).provider).toEqual(organizationRef());
+      const article = articleJsonLd({ headline: 'h', description: 'd', url: `${siteUrl}/guides/x`, datePublished: '2026-12-23', dateModified: '2026-12-23' });
+      expect(article.author['@id']).toBe(organizationId);
+      expect(article.publisher['@id']).toBe(organizationId);
+      expect(article.mainEntityOfPage).toBe(`${siteUrl}/guides/x`);
+      expect(article).not.toHaveProperty('image');
+      expect(article.publisher.logo.url).toBe('https://ksways.co/assets/ksways-logo-color.png');
+    });
+
+    it('keeps personal and quote data out of the RFQ log template and the funnel event spec', () => {
+      // Exact column list: a new column has to be added here on purpose, after a privacy check.
+      const [header, example] = readFileSync(join(process.cwd(), 'docs/seo/rfq-log-template.csv'), 'utf8').split('\n');
+      expect(header.split(',')).toEqual([
+        'rfq_id', 'received_date', 'channel', 'first_touch_page', 'service', 'mode', 'incoterms_rule', 'origin_region',
+        'destination_region', 'cargo_class', 'first_reply_date', 'first_reply_hours', 'status', 'quoted_date', 'outcome',
+        'outcome_reason', 'notes',
+      ]);
+      expect(example).toMatch(/no names, contacts, prices, rates, cargo details or quote contents/);
+      const kpi = readFileSync(join(process.cwd(), 'docs/seo/monthly-kpi-template.md'), 'utf8');
+      // Exact allow-list per event: any new property has to be added here on purpose.
+      const events = Object.fromEntries(
+        [...kpi.matchAll(/\| `(quote_[a-z_]+)` \| [^|]+ \| ([^|]+) \|/g)].map((match) => [match[1], [...match[2].matchAll(/`([a-z_]+)`(?! \/|\))/g)].map((m) => m[1]).filter((p) => !['default', 'gmail', 'outlook', 'copy', 'none'].includes(p))]),
+      );
+      expect(events).toEqual({
+        quote_cta_click: ['page_path', 'locale', 'service_key'],
+        quote_form_view: ['locale', 'service_key'],
+        quote_email_option: ['locale', 'service_key', 'option'],
+      });
+    });
+
+    it('builds breadcrumbs with a URL on every item', () => {
+      const trail = breadcrumbJsonLd([
+        { name: 'Home', url: siteUrl },
+        { name: 'Page', url: `${siteUrl}/services/x` },
+      ]);
+      expect(trail.itemListElement).toEqual([
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: 'Page', item: `${siteUrl}/services/x` },
+      ]);
+    });
   });
 
   it('accepts only https booking URLs and treats blanks as unset', () => {
