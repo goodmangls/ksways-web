@@ -97,6 +97,7 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/components/HomePage.mobile.test.ts` | 디스플레이 행간 하한 1.0 · 자간 상한 `-0.035em`(홈·서비스 템플릿) · `/kr` 한글 `break-keep` · 모바일 터치 타깃 |
 
 | `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·테마별 단색판(라이트 `*-dark.svg`, 다크 `*-white.svg`) 두 판·공식 사이트 새 탭 링크·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
+| `src/lib/hero-slides.test.ts` · `HomePage.render.test.tsx`(홈 3단계) | 히어로 사진은 `public/assets/hero` 로컬 파일만(Unsplash 핫링크 0) · 작가명 플레이스홀더 금지, 무료 사진은 작가 프로필 링크 · 지명은 Unsplash 페이지가 밝힌 사진(부산)에만 · 사진마다 캡션·크레딧이 같이 회전 · 핵심 카드 FCL·LCL·항공(사진, `src/lib/service-photos.ts`) / 보조 3종(아이콘) · 카드 링크 이름은 제목만 |
 | `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) · 꼬리말 섹션 링크는 맨 앵커(`#company`) 금지, 언어별 홈 앵커(`/#company`, `/kr#company`) · 국문 견적 링크 `/kr/quote` · 국문에 `Industry Experience`·`핸드오프` 혼용 금지 |
 | `src/lib/quote-form.kr.test.ts` · `src/components/QuoteForm.kr.render.test.tsx` | 국문 견적서: 필드 구조·옵션 값은 영문과 동일(라벨만 번역) · 조건 로직은 영어 정식값으로 동작 · 국문 이메일 골격·줄 수 동일 · 일반적인 국문 요청이 mailto 한도(1800자) 아래 · `sessionStorage` 초안 복원 |
 | `e2e/locale-links.spec.ts` | 국문 홈 견적 CTA → `/kr/quote` · 상세 페이지 꼬리말 → 홈 앵커 · 견적서 언어 전환 시 입력 유지 · `?service=` 로 오면 초안 복원 안 함 |

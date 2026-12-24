@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import { homeContent } from '@/lib/content';
 import { getHeroSlides } from '@/lib/hero-slides';
+import { servicePhotos } from '@/lib/service-photos';
 import { HomePage } from './HomePage';
 
 // 마크마다 두 판이 HTML 에 함께 있고 CSS 가 하나만 보인다(jsdom 은 CSS 를 적용하지 않는다):
@@ -29,7 +30,9 @@ describe('HomePage render smoke', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(homeContent.en.hero.headline.trim().slice(0, 12));
     expect(container.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(2);
-    expect(container.querySelectorAll('img[src*="images.unsplash.com"], img[srcset*="images.unsplash.com"]').length).toBeGreaterThan(0);
+    // Hero photos ship from public/assets/hero; the home page hotlinks nothing from Unsplash.
+    expect(container.querySelectorAll('img[src*="images.unsplash.com"], img[srcset*="images.unsplash.com"]')).toHaveLength(0);
+    expect(container.querySelectorAll('img.ks-hero-bg-slide[src*="%2Fassets%2Fhero%2F"], img.ks-hero-bg-slide[src^="/assets/hero/"]').length).toBe(getHeroSlides().length);
   });
 
   it('renders Korean copy on the kr locale', () => {
@@ -135,13 +138,37 @@ describe('HomePage render smoke', () => {
     // globals.css의 ks-hero-bg-cycle keyframes가 실제로 적용될 슬라이드 요소
     expect(container.querySelectorAll('img.ks-hero-bg-slide').length).toBe(getHeroSlides().length);
 
-    const credits = screen.getAllByText(/^Unsplash\+?$/);
+    const heroFigure = container.querySelector('img.ks-hero-bg-slide')!.closest('figure') as HTMLElement;
+    const credits = within(heroFigure).getAllByText(/^Unsplash\+?$/);
     expect(credits.length).toBe(getHeroSlides().length);
     credits.forEach((credit) => {
       const link = credit.closest('a');
       expect(link?.getAttribute('href')).toContain('unsplash.com');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     });
+  });
+
+  it('shows FCL, LCL and Air as photo cards and the rest as a secondary group, in both locales', () => {
+    for (const locale of ['en', 'kr'] as const) {
+      render(<HomePage locale={locale} copy={homeContent[locale]} />);
+      const services = document.getElementById('services')!;
+      const copy = homeContent[locale].operating;
+
+      for (const service of copy.services) {
+        // Each card's link is named by its title alone, not by the photo alt or body copy.
+        const link = within(services).getByRole('link', { name: service.href.startsWith('http') ? new RegExp(`^${service.title}`) : service.title });
+        expect(link).toHaveAttribute('href', service.href);
+      }
+      for (const key of ['fcl', 'lcl', 'air'] as const) {
+        const img = within(services).getByRole('img', { name: servicePhotos[key].alt[locale] });
+        expect(img.getAttribute('src')).toContain(servicePhotos[key].src);
+        expect(within(services).getByRole('link', { name: servicePhotos[key].credit })).toHaveAttribute('href', servicePhotos[key].creditUrl);
+      }
+      // Secondary cards carry icons, not photos.
+      expect(within(services).getAllByRole('img')).toHaveLength(3);
+      expect(within(services).getByRole('heading', { name: copy.moreHeading })).toBeInTheDocument();
+      cleanup();
+    }
   });
 
   it('lets visitors pause and resume the hero slideshow (WCAG 2.2.2)', () => {

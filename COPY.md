@@ -208,6 +208,8 @@ Future pillar page for Korea-origin ocean & air worldwide / WCA partners could l
 
 ## 3. Homepage Copy System
 
+> **Home step 3 (2026-12-24), live.** Hero: slogan `The smart way to global logistics`, subline `Your Korea Gateway for Ocean & Air Freight.` / `한국을 거점으로 세계를 연결하는 해상·항공 물류 파트너.`, a one-sentence lead and the tags `FCL · LCL`, `Air Freight`, `Special Cargo`, `WCA · MPL member`. Photo captions name only what each photo shows; only the Busan photo names a place, because its Unsplash page says Busan. Services: core cards `FCL Ocean Freight`, `LCL Ocean Freight` (both link to `/services/ocean-freight-korea`) and `Air Freight`; secondary group `More from Korea` / `그 밖의 서비스`. The company pillars in §4 are no longer on the page.
+
 > **Live status (checked 2026-11-01).** Sections 3 to 7 mix live text with target copy written to the positioning lock. Sections 3 and 4 are mostly target: only these strings match `src/lib/content.ts` / `src/lib/seo.ts` word for word: meta title 1, the brand H1 `The smart way to global logistics`, the CTAs `Get a Quote` and `Explore Partner Network`, the headline `A clearer path for every enquiry.`, the headline `Ready to move smarter?` and the contact CTA labels. The live hero lead, section bodies, service cards and steps are older wording. Section 5 (Korean) is mostly target as well. Sections 6 (FAQ bank) and 7 (service drafts) are roughly a third and a half live. Moving the site onto this copy is a separate code change. Until it lands, check `content.ts`, `seo.ts` and `service-pages.ts` before treating any string here as live.
 
 ### Meta title options

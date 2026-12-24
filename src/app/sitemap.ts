@@ -8,8 +8,8 @@ import { siteUrl } from '@/lib/seo';
 // Bump a date only when the words a reader sees change, and leave it out for a route whose last
 // content change can't be confirmed.
 const staticRoutes: Array<{ route: string; contentUpdated?: string }> = [
-  { route: '/', contentUpdated: '2026-12-19' },
-  { route: '/kr', contentUpdated: '2026-12-23' },
+  { route: '/', contentUpdated: '2026-12-24' },
+  { route: '/kr', contentUpdated: '2026-12-24' },
   { route: '/quote', contentUpdated: '2026-12-23' },
   { route: '/kr/quote', contentUpdated: '2026-12-23' },
 ];
