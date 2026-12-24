@@ -63,6 +63,12 @@ describe('text contrast floors', () => {
     expect(offenders(/\btext-navy\/(\d+)/g, LIGHT_SURFACE_FLOOR)).toEqual([]);
   });
 
+  it('keeps themed ink text at or above the stricter (light) floor', () => {
+    // `text-ink/NN` follows the theme: navy on light surfaces, white on dark ones. The light
+    // floor is the higher of the two, so it covers both (asserted per theme in theme-tokens.test.ts).
+    expect(offenders(/\btext-ink\/(\d+)/g, LIGHT_SURFACE_FLOOR)).toEqual([]);
+  });
+
   it('keeps white text on dark surfaces at or above the floor', () => {
     expect(offenders(/text-white\/(\d+)/g, DARK_SURFACE_FLOOR)).toEqual([]);
   });
@@ -87,12 +93,14 @@ describe('text contrast floors', () => {
   it('draws form fields and choice cards with the control border, not a hairline', () => {
     const field = sources.find(({ file }) => file === 'QuoteField.tsx')!.text;
     const form = sources.find(({ file }) => file === 'QuoteForm.tsx')!.text;
-    expect(field).toContain('border-border-control');
-    expect(form).toContain('border-border-control');
+    // `border-control` is the theme role over `--ks-border-control` (dark: #6a7a7c, ≥3:1 on dark surfaces).
+    expect(field).toContain('border border-control');
+    expect(form).toContain('border-control bg-raised');
     expect(field).not.toMatch(/\bborder-navy\/\d+/);
     // Placeholders are a lighter, regular-weight muted token so an example never
     // reads as typed data (design review F-003). Muted clears 4.5:1 on paper/white.
-    expect(field).toContain('placeholder:font-normal placeholder:text-muted');
+    // `subtle` is the theme role over `--ks-muted`.
+    expect(field).toContain('placeholder:font-normal placeholder:text-subtle');
     expect(field).not.toMatch(/placeholder:text-navy/);
   });
 });

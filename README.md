@@ -47,13 +47,17 @@ npm run test:visual:update:docker   # regenerate visual baselines (Docker requir
 
 Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the same Playwright Docker image that CI uses. Never update them with a local, non-Docker run.
 
-## Verification snapshot (2026-12-22)
+## Verification snapshot (2026-12-23)
 
-- Unit tests: 201 passed (26 files)
+- Unit tests: 235 passed (28 files)
 - ESLint and `tsc --noEmit`: passed
-- Production build: passed (14 static pages, `/kr/quote` added)
-- E2E (Docker, CI-equivalent, no booking URL): 92 passed, 4 skipped (the configured Cal.com cases; run separately with the booking URL: 4 passed)
-- Visual regression: 20 screenshots (EN/KR home, EN/KR quote, air freight at 320/768/1024/1440 px) plus 2 placeholder-fit checks
+- Production build: passed (14 static pages)
+- E2E (Docker, CI-equivalent, no booking URL): 121 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
+- Visual regression: 35 screenshots plus 2 placeholder-fit checks. Light theme: EN/KR home, EN/KR quote and air freight at 320, 390×700, 768, 1024 and 1440 px. Dark theme: the same five pages at 390×700 and 1440 px
+
+## Light and dark theme
+
+Light is the default for every first visit, whatever the operating system prefers. The sun/moon button next to KR/EN (inside the menu below 425px) switches to dark, and the choice is kept in `localStorage` across reloads, pages and languages. Theme tokens and the rules for adding colour are in `DESIGN.md` → "Themes".
 
 ## Deployment
 

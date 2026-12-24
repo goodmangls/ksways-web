@@ -26,6 +26,8 @@ export type HomeCopy = {
     quote: string;
     langToggle: string;
     menuLabel: string;
+    /** Accessible name of the sun/moon button; aria-pressed carries the on/off state. */
+    themeToggle: string;
     skipToContent: string;
   };
   hero: {
@@ -102,6 +104,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       quote: 'Get a Quote',
       langToggle: 'KR',
       menuLabel: 'Menu',
+      themeToggle: 'Dark mode',
       skipToContent: 'Skip to content',
     },
     hero: {
@@ -231,6 +234,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       quote: '견적 문의',
       langToggle: 'EN',
       menuLabel: '메뉴',
+      themeToggle: '다크 모드',
       skipToContent: '본문으로 건너뛰기',
     },
     hero: {

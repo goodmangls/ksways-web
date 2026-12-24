@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { HomeCopy } from '@/lib/content';
 import { BrandLogo } from './BrandLogo';
 import { MobileNav } from './MobileNav';
+import { ThemeToggle } from './ThemeToggle';
 
 type Props = {
   nav: HomeCopy['nav'];
@@ -35,18 +36,20 @@ export function SiteHeader({ nav, homeHref, toggleHref, quoteHref, isHome = fals
         {nav.skipToContent}
       </a>
       <BrandLogo href={homeHref} priority />
-      <nav aria-label="Primary navigation" className="hidden items-center gap-8 text-sm font-semibold text-white/78 lg:flex">
-        <a href={section('company')} className="inline-flex min-h-11 items-center transition hover:text-white">{nav.company}</a>
-        <a href={section('services')} className="inline-flex min-h-11 items-center transition hover:text-white">{nav.services}</a>
-        <a href={section('network')} className="inline-flex min-h-11 items-center transition hover:text-white">{nav.network}</a>
-        <a href={section('solutions')} className="inline-flex min-h-11 items-center transition hover:text-white">{nav.solutions}</a>
+      <nav aria-label="Primary navigation" className="hidden items-center gap-8 text-sm font-semibold text-ink/78 lg:flex">
+        <a href={section('company')} className="inline-flex min-h-11 items-center transition hover:text-ink">{nav.company}</a>
+        <a href={section('services')} className="inline-flex min-h-11 items-center transition hover:text-ink">{nav.services}</a>
+        <a href={section('network')} className="inline-flex min-h-11 items-center transition hover:text-ink">{nav.network}</a>
+        <a href={section('solutions')} className="inline-flex min-h-11 items-center transition hover:text-ink">{nav.solutions}</a>
       </nav>
       <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
         {/* Below 360px the row is ~23px too wide for logo + toggle + quote + menu; the toggle moves into the menu there. */}
-        <Link href={toggleHref} className="grid h-11 min-w-11 place-items-center rounded-full border border-white/30 px-3 text-sm font-bold text-white transition hover:border-white/70 max-[359px]:hidden sm:px-4" aria-label="Toggle language">
+        <Link href={toggleHref} className="grid h-11 min-w-11 place-items-center rounded-full border border-ink/30 px-3 text-sm font-bold text-ink transition hover:border-ink/70 max-[359px]:hidden sm:px-4" aria-label="Toggle language">
           {nav.langToggle}
         </Link>
-        <a href={section('contact')} className="hidden min-h-11 items-center rounded-full border border-white/45 px-5 text-sm font-bold text-white transition hover:border-white hover:bg-white/[.06] sm:inline-flex">{nav.contact}</a>
+        {/* Below 425px the row has no room for a fifth 44px control; the toggle moves into the menu there. */}
+        <ThemeToggle label={nav.themeToggle} className="max-[424px]:hidden" />
+        <a href={section('contact')} className="hidden min-h-11 items-center rounded-full border border-ink/45 px-5 text-sm font-bold text-ink transition hover:border-ink hover:bg-ink/[.06] sm:inline-flex">{nav.contact}</a>
         <a href={quoteHref} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-extrabold text-navy transition hover:bg-accent-strong sm:px-5">{nav.quote}</a>
         <MobileNav nav={nav} sectionBase={sectionBase} toggleHref={toggleHref} />
       </div>
