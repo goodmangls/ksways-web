@@ -59,7 +59,8 @@ function HighlightedHeadline({ headline }: { headline: string }) {
 export function HomePage({ locale, copy }: Props) {
   const alternateLocale: Locale = locale === 'en' ? 'kr' : 'en';
   const toggleHref = getLocalizedPath(locale === 'en' ? '/' : '/kr', alternateLocale);
-  const quoteHref = '/quote';
+  // 국문 홈의 견적 버튼은 국문 견적서로 간다(언어 유지).
+  const quoteHref = getLocalizedPath('/quote', locale);
   const networkHref = '/network/korea-agent-network';
   const contactPhoneHref = `tel:${copy.contact.phone.replace(/[^+\d]/g, '')}`;
   const faqs = homeFaqs[locale];
@@ -76,7 +77,8 @@ export function HomePage({ locale, copy }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
       />
-      <section aria-labelledby="hero-heading" className="relative isolate bg-navy text-white">
+      {/* data-cal-hide-zone: the floating Cal.com button hides while the hero and its proof strip are on screen. */}
+      <section data-cal-hide-zone aria-labelledby="hero-heading" className="relative isolate bg-navy text-white">
         <SiteHeader nav={copy.nav} homeHref={locale === 'en' ? '/' : '/kr'} toggleHref={toggleHref} quoteHref={quoteHref} isHome />
 
         <div id="content" className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-12 px-6 pb-16 pt-10 sm:px-10 lg:min-h-[640px] lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:px-14 lg:pb-20 lg:pt-14">
@@ -260,7 +262,7 @@ export function HomePage({ locale, copy }: Props) {
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-heading" className="mx-auto max-w-[1280px] px-6 pb-20 sm:px-10 lg:px-14 lg:pb-28">
+      <section id="contact" data-cal-hide-zone aria-labelledby="contact-heading" className="mx-auto max-w-[1280px] px-6 pb-20 sm:px-10 lg:px-14 lg:pb-28">
         <div className="rounded-[28px] bg-navy p-8 text-white sm:p-12 lg:flex lg:items-end lg:justify-between lg:gap-16 lg:p-16">
           <div>
             <h2 id="contact-heading" className="ks-type-hero max-w-3xl text-[clamp(34px,9vw,42px)] font-black leading-[1.04] tracking-[-.028em] sm:text-[clamp(40px,4vw,60px)] sm:leading-[1.02] sm:tracking-[-.03em]">{copy.contact.headline}</h2>

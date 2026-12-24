@@ -545,6 +545,7 @@ The readability reference for controls (quote form): a visible boundary, a legib
 
 - Use a dark, rounded CTA block near the end of the page.
 - Contact copy should encourage structured cargo details, partner introductions, or Zoom/Cal.com consultation through `info@ksways.co`.
+- The floating Cal.com "Book a consultation" button must never cover a primary action or proof content. It is hidden on `/quote` and `/kr/quote` (`<main data-cal-hidden>`, which already carry a booking link) and while any `[data-cal-hide-zone]` is on screen (home hero with its proof strip, and the contact section). `scroll-padding-bottom: 96px` keeps keyboard focus clear of it (WCAG 2.4.11). Guarded by `e2e/cal-floating.spec.ts`.
 - Buttons must stack full-width on mobile and remain at least `52px` high.
 
 ### Footer

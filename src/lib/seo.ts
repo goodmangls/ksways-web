@@ -88,7 +88,7 @@ export const homeSeo: Record<Locale, Metadata> = {
   },
   kr: {
     title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.',
+    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.',
     alternates: {
       canonical: '/kr',
       languages: {
@@ -150,7 +150,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
   kr: [
     {
       question: 'KS WAYS는 어떤 회사인가요?',
-      answer: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상 Industry Experience를 기반으로 합니다.',
+      answer: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력을 기반으로 합니다.',
     },
     {
       question: 'KS WAYS는 WCA 회원 물류회사인가요?',
@@ -189,7 +189,7 @@ export function organizationJsonLd(locale: Locale) {
     faxNumber: contactFax,
     description:
       locale === 'kr'
-        ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.'
+        ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.'
         : 'KS WAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     areaServed: 'Worldwide',
     knowsAbout: [

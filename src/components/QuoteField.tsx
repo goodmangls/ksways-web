@@ -1,5 +1,5 @@
 import { CircleAlert } from 'lucide-react';
-import type { QuoteFormField, QuoteFormValues } from '@/lib/quote-form';
+import { getQuoteOptionLabel, type QuoteFormField, type QuoteFormValues, type QuoteLocale } from '@/lib/quote-form';
 
 // The global two-tone focus ring in globals.css owns the focus indicator here;
 // nothing in this class may suppress the outline or add a shadow ring — see
@@ -37,7 +37,13 @@ type QuoteFieldProps = {
   /** 제출 시도 후 비어 있는 필수 항목. aria-invalid 와 연결된 오류 문구를 켠다. */
   invalid?: boolean;
   onChange: (name: keyof QuoteFormValues, value: string) => void;
+  /** 라벨·옵션·오류 문구 언어. 값은 언어와 무관하게 영어 정식값이다. */
+  locale?: QuoteLocale;
 };
+
+function fieldErrorText(label: string, locale: QuoteLocale) {
+  return locale === 'kr' ? `${label}을(를) 입력해 주세요.` : `Enter ${label.toLowerCase()} to continue.`;
+}
 
 function getLabelClass(field: QuoteFormField, highlighted: boolean) {
   if (highlighted) {
@@ -47,7 +53,7 @@ function getLabelClass(field: QuoteFormField, highlighted: boolean) {
   return field.type === 'textarea' ? 'md:col-span-2' : undefined;
 }
 
-export function QuoteField({ field, value, highlighted, invalid = false, onChange }: QuoteFieldProps) {
+export function QuoteField({ field, value, highlighted, invalid = false, onChange, locale = 'en' }: QuoteFieldProps) {
   // Emphasis via border color, not a ring: Tailwind rings compile to
   // box-shadow and would overwrite the focus ring's inner layer.
   const surface = getSurface(highlighted, invalid);
@@ -63,11 +69,11 @@ export function QuoteField({ field, value, highlighted, invalid = false, onChang
         {field.unit ? <span className="sr-only"> ({field.unit})</span> : null}
         {field.required ? <span className="text-accent-ink"> *</span> : null}
       </span>
-      <QuoteFieldControl field={field} value={value} inputClass={inputClass} unitSurface={surface} a11y={a11y} onChange={handleChange} />
+      <QuoteFieldControl field={field} value={value} inputClass={inputClass} unitSurface={surface} a11y={a11y} onChange={handleChange} locale={locale} />
       {invalid ? (
         <span id={errorId} className="mt-2 flex items-start gap-1.5 text-sm font-semibold leading-snug text-warning">
           <CircleAlert aria-hidden="true" className="mt-px size-4 shrink-0" />
-          Enter {field.label.toLowerCase()} to continue.
+          {fieldErrorText(field.label, locale)}
         </span>
       ) : null}
       {field.helper ? <span className="mt-2 block text-xs font-semibold leading-relaxed text-navy/66">{field.helper}</span> : null}
@@ -83,9 +89,10 @@ type QuoteFieldControlProps = {
   unitSurface: string;
   a11y: { 'aria-invalid'?: boolean; 'aria-describedby'?: string };
   onChange: (event: { target: { value: string } }) => void;
+  locale: QuoteLocale;
 };
 
-function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChange }: QuoteFieldControlProps) {
+function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChange, locale }: QuoteFieldControlProps) {
   if (field.type === 'textarea') {
     return <textarea name={field.name} value={value} onChange={onChange} placeholder={field.placeholder} rows={5} className={inputClass} {...a11y} />;
   }
@@ -93,7 +100,11 @@ function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChan
   if (field.type === 'select') {
     return (
       <select name={field.name} value={value} onChange={onChange} className={inputClass} {...a11y}>
-        {field.options?.map((option) => <option key={option}>{option}</option>)}
+        {field.options?.map((option) => (
+          <option key={option} value={option}>
+            {getQuoteOptionLabel(option, locale)}
+          </option>
+        ))}
       </select>
     );
   }

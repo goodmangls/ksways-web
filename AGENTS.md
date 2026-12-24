@@ -53,7 +53,7 @@ Single-context — 루트 `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md
 npm run dev          # 개발 서버
 npm run lint         # ESLint
 npm run type-check   # tsc --noEmit
-npm run test:run     # vitest (2026-12-19 기준 24파일·190건)
+npm run test:run     # vitest (2026-12-22 기준 26파일·201건)
 npm run build        # 프로덕션 빌드 (정적 13페이지)
 npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 ```
@@ -95,7 +95,10 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/components/HomePage.mobile.test.ts` | 디스플레이 행간 하한 1.0 · 자간 상한 `-0.035em`(홈·서비스 템플릿) · `/kr` 한글 `break-keep` · 모바일 터치 타깃 |
 
 | `src/components/HomePage.render.test.tsx` | 증명 띠(proof strip)의 네트워크 마크 순서(WCA → MPL)·흰색 단색판(`*-white.svg`) 사용·공식 사이트 새 탭 링크·MPL 칸 높이 = WCA 이미지 높이·꼬리말 마크 순서 |
-| `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) |
+| `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) · 꼬리말 섹션 링크는 맨 앵커(`#company`) 금지, 언어별 홈 앵커(`/#company`, `/kr#company`) · 국문 견적 링크 `/kr/quote` · 국문에 `Industry Experience`·`핸드오프` 혼용 금지 |
+| `src/lib/quote-form.kr.test.ts` · `src/components/QuoteForm.kr.render.test.tsx` | 국문 견적서: 필드 구조·옵션 값은 영문과 동일(라벨만 번역) · 조건 로직은 영어 정식값으로 동작 · 국문 이메일 골격·줄 수 동일 · 일반적인 국문 요청이 mailto 한도(1800자) 아래 · `sessionStorage` 초안 복원 |
+| `e2e/locale-links.spec.ts` | 국문 홈 견적 CTA → `/kr/quote` · 상세 페이지 꼬리말 → 홈 앵커 · 견적서 언어 전환 시 입력 유지 · `?service=` 로 오면 초안 복원 안 함 |
+| `e2e/cal-floating.spec.ts` | Cal.com 떠 있는 버튼: 홈 히어로·문의 섹션·견적서에서 숨김, 실제로 눌림, 키보드 포커스를 가리지 않음. 예약 URL 이 없는 빌드(CI)는 위젯을 싣지 않음만 확인 — 설정 경로는 스펙 머리말대로 로컬/Docker 에서 돌린다 |
 
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
 

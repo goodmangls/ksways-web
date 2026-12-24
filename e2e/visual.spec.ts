@@ -16,6 +16,7 @@ const TARGETS: ReadonlyArray<{ path: string; name: string }> = [
   { path: '/', name: 'home-en' },
   { path: '/kr', name: 'home-kr' },
   { path: '/quote', name: 'quote' },
+  { path: '/kr/quote', name: 'quote-kr' },
   { path: '/services/air-freight-korea', name: 'service-air' },
 ];
 

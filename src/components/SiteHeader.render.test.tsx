@@ -16,7 +16,7 @@ const NAV = homeContent.en.nav;
 // DESIGN.md "The One Desk Rule" — 모든 페이지가 같은 헤더를 쓴다 (디자인 리뷰 F-001).
 // 서브페이지는 로고 + 링크 하나뿐인 축소 헤더였고, 검색으로 서비스 페이지에 들어온
 // 방문자는 로고를 거치지 않고는 Company·Network·한국어 사이트로 갈 수 없었다.
-function expectFullHeader(sectionBase: string) {
+function expectFullHeader(sectionBase: string, toggleHref = '/kr') {
   const banner = screen.getByRole('banner');
   const primary = within(banner).getByRole('navigation', { name: 'Primary navigation' });
   for (const [name, id] of [
@@ -27,7 +27,7 @@ function expectFullHeader(sectionBase: string) {
   ] as const) {
     expect(within(primary).getByRole('link', { name }), name).toHaveAttribute('href', `${sectionBase}#${id}`);
   }
-  expect(within(banner).getByRole('link', { name: 'Toggle language' })).toHaveAttribute('href', '/kr');
+  expect(within(banner).getByRole('link', { name: 'Toggle language' })).toHaveAttribute('href', toggleHref);
   expect(within(banner).getByRole('link', { name: NAV.contact })).toHaveAttribute('href', `${sectionBase}#contact`);
   expect(within(banner).getByRole('button', { name: NAV.menuLabel })).toBeInTheDocument();
   return banner;
@@ -66,7 +66,8 @@ describe('SiteHeader', () => {
     expectFullHeader('/');
     cleanup();
 
+    // 견적서의 언어 버튼은 국문 홈이 아니라 같은 견적서의 국문판으로 간다(입력 유지).
     render(<QuotePage />);
-    expectFullHeader('/');
+    expectFullHeader('/', '/kr/quote');
   });
 });

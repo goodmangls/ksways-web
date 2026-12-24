@@ -89,6 +89,16 @@
 }
 
 * { box-sizing: border-box; }
+
+/* Cal.com floating booking button (<cal-floating-button>, appended to <body> by the embed).
+   Its embed options only choose bottom-right or bottom-left, so overlap is solved by hiding:
+   always on pages that carry their own booking link (the quote form marks <main data-cal-hidden>),
+   and while a [data-cal-hide-zone] such as the home hero is on screen (CalFloatingVisibility).
+   scroll-padding-bottom keeps keyboard-focused and anchored content clear of the button
+   (WCAG 2.4.11 Focus Not Obscured). */
+body:has([data-cal-hidden]) cal-floating-button,
+html[data-cal-zone="covered"] cal-floating-button { display: none; }
+html:has(cal-floating-button) { scroll-padding-bottom: 96px; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;

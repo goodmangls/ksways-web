@@ -1,1 +1,1 @@
-✨ feat: link WCA and MPL network marks to their official sites
+🌐 fix: keep Korean visitors on a Korean quote form, fix footer anchors, and stop the Cal.com button covering content

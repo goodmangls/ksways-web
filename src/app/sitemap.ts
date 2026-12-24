@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { servicePages } from '@/lib/service-pages';
 import { siteUrl } from '@/lib/seo';
 
-const staticRoutes = ['/', '/kr', '/quote'];
+const staticRoutes = ['/', '/kr', '/quote', '/kr/quote'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

@@ -7,10 +7,12 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - `/` — Primary global homepage (English)
 - `/kr` — Korean homepage
 - /quote — structured freight quote request form
+- `/kr/quote` — the same quote form in Korean; the email draft is written in Korean. Both share `src/components/QuotePage.tsx` and one form/email logic (`src/lib/quote-form.ts`, Korean text in `quote-form.kr.ts`)
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
 - `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) member section
 - `/robots.txt`, `/sitemap.xml`
-- The language toggle maps `/` ↔ `/kr`.
+- The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only, never sent anywhere). English service pages have no Korean version yet, so their toggle goes to `/kr`.
+- Footer section links always point at the locale home (`/#company`, `/kr#company`), so they work from subpages too.
 
 ## Brand and content
 
@@ -27,7 +29,7 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_KSWAYS_BOOKING_URL` | Cal.com booking link used by the "book a call" pop-up. Set in Vercel; rebuild after changing it. |
+| `NEXT_PUBLIC_KSWAYS_BOOKING_URL` | Cal.com booking link used by the "book a call" pop-up. Set in Vercel; rebuild after changing it. The floating button hides on the quote forms (they carry their own booking link) and while the home hero or contact section is on screen. CI builds without it; `e2e/cal-floating.spec.ts` covers both cases (see the spec header for running the configured case). |
 
 ## Commands
 
@@ -45,12 +47,13 @@ npm run test:visual:update:docker   # regenerate visual baselines (Docker requir
 
 Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the same Playwright Docker image that CI uses. Never update them with a local, non-Docker run.
 
-## Verification snapshot (2026-12-19)
+## Verification snapshot (2026-12-22)
 
-- Unit tests: 190 passed (24 files)
+- Unit tests: 201 passed (26 files)
 - ESLint and `tsc --noEmit`: passed
-- Production build: passed (13 static pages)
-- Visual regression: 16 screenshots (EN/KR home, quote, air freight at 320/768/1024/1440 px) plus 2 placeholder-fit checks; baselines regenerated for the MPL mark
+- Production build: passed (14 static pages, `/kr/quote` added)
+- E2E (Docker, CI-equivalent, no booking URL): 92 passed, 4 skipped (the configured Cal.com cases; run separately with the booking URL: 4 passed)
+- Visual regression: 20 screenshots (EN/KR home, EN/KR quote, air freight at 320/768/1024/1440 px) plus 2 placeholder-fit checks
 
 ## Deployment
 

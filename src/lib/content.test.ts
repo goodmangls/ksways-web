@@ -86,7 +86,9 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(koreanCopy).not.toContain('중국');
     expect(koreanCopy).not.toContain('일본');
     expect(koreanCopy).toContain('30년 이상');
-    expect(koreanCopy).toContain('Industry Experience');
+    expect(koreanCopy).toContain('업계 경력');
+    expect(koreanCopy).not.toContain('Industry Experience');
+    expect(koreanCopy).not.toContain('핸드오프');
     expect(koreanCopy).toContain('항공화물');
     expect(koreanCopy).toContain('특송 물류');
     expect(koreanCopy).toContain('해운사');
@@ -134,7 +136,7 @@ describe('KS WAYS bilingual homepage content', () => {
     // EXW 단독 카드는 '특정 조건 전문' 으로 읽혀 인코텀즈 허브로 바꿨다(2026-11-13)
     expect(homeContent.kr.operating.services.find((service) => service.title === '인코텀즈·픽업')?.href).toBe('/services/incoterms-korea');
     expect(homeContent.kr.footer.tagline).toContain('글로벌 해상·항공 물류회사');
-    expect(homeContent.kr.footer.credentials.map((item) => item.label)).toEqual(['WCA·MPL 회원사', '해운 강점', 'Industry Experience']);
+    expect(homeContent.kr.footer.credentials.map((item) => item.label)).toEqual(['WCA·MPL 회원사', '해운 강점', '업계 경력']);
     expect(homeContent.kr.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.kr.footer.businessRegistration).toBe('사업자등록번호 196-81-01177');
     expect(homeContent.kr.footer.address).toBe('RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea');
@@ -146,8 +148,20 @@ describe('KS WAYS bilingual homepage content', () => {
     const koreanContactColumn = homeContent.kr.footer.columns.find((column) => column.title === '문의');
     expect(koreanServicesColumn?.links.map((link) => link.label)).toContain('BridgeLogis');
     expect(koreanContactColumn?.links.map((link) => link.label)).not.toContain('BridgeLogis');
-    expect(koreanContactColumn?.links).toContainEqual({ label: '견적 문의', href: '/quote' });
+    // 국문 꼬리말의 견적 링크는 국문 견적서로 간다(언어 유지, 2026-12-22).
+    expect(koreanContactColumn?.links).toContainEqual({ label: '견적 문의', href: '/kr/quote' });
     expect(koreanContactColumn?.links).toContainEqual({ label: 'info@ksways.co', href: 'mailto:info@ksways.co' });
     expect(koreanContactColumn?.links.map((link) => link.label)).not.toContain('info@ksways.co 이메일');
+  });
+
+  it('points footer section links at the locale home page, never at a bare fragment', () => {
+    // 꼬리말은 상세 페이지·견적서에도 붙는다. '#company' 같은 맨 앵커는 그 페이지에 없는 곳을 가리켰다.
+    for (const [locale, home] of [['en', '/'], ['kr', '/kr']] as const) {
+      const hrefs = homeContent[locale].footer.columns.flatMap((column) => column.links.map((link) => link.href));
+      expect(hrefs.filter((href) => href.startsWith('#'))).toEqual([]);
+      for (const id of ['company', 'network', 'solutions']) {
+        expect(hrefs).toContain(`${home}#${id}`);
+      }
+    }
   });
 });
