@@ -17,13 +17,12 @@ const toggleLabels: Record<Locale, { pause: string; play: string }> = {
 const creditLinkClass = '-my-1.5 inline-block py-1.5 underline-offset-4 transition hover:text-white hover:underline';
 
 type HeroPhotoPanelProps = {
-  caption: string;
   slides: readonly HeroSlide[];
   locale: Locale;
 };
 
 /** 히어로 사진 패널. 전면 배경 대신 우측 패널로 옮겨 헤드라인이 사진 위에 얹히지 않게 했다. */
-export function HeroPhotoPanel({ caption, slides, locale }: HeroPhotoPanelProps) {
+export function HeroPhotoPanel({ slides, locale }: HeroPhotoPanelProps) {
   const [paused, setPaused] = useState(false);
   const labels = toggleLabels[locale];
 
@@ -32,7 +31,7 @@ export function HeroPhotoPanel({ caption, slides, locale }: HeroPhotoPanelProps)
       data-paused={paused}
       className="relative isolate m-0 aspect-[4/3] overflow-hidden rounded-[28px] border border-border-dark bg-navy-2 lg:aspect-[4/4.4]"
     >
-      <div className="absolute inset-0 -z-10" aria-label="Rotating hero images for ocean freight, air cargo, and express courier logistics">
+      <div className="absolute inset-0 -z-10" aria-label={locale === 'kr' ? '해상·항공·특송 물류 사진 슬라이드' : 'Rotating photos of ocean freight, air cargo, and courier logistics'}>
         {slides.map((slide, index) => (
           <Image
             key={slide.id}
@@ -56,7 +55,18 @@ export function HeroPhotoPanel({ caption, slides, locale }: HeroPhotoPanelProps)
         {paused ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
       </button>
       <figcaption className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[18px] border border-white/12 bg-navy/85 px-5 py-3.5 sm:inset-x-5 sm:bottom-5">
-        <span className="text-sm font-bold text-white">{caption}</span>
+        {/* Each caption fades with its photo (same rotation as the credits), so it always names the photo on screen. */}
+        <span className="grid text-sm font-bold text-white">
+          {slides.map((slide, index) => (
+            <span
+              key={`${slide.id}-caption`}
+              className="ks-hero-bg-attribution col-start-1 row-start-1"
+              style={{ '--ks-slide-index': index } as CSSProperties}
+            >
+              {slide.caption[locale]}
+            </span>
+          ))}
+        </span>
         <span className="grid text-xs font-semibold text-white/72">
           {slides.map((slide, index) => (
             <span

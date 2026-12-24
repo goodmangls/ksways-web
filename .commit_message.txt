@@ -1,1 +1,1 @@
-🏷️ fix: name the Organization KSWAYS CO.,LTD. with KSWAYS as its short form in structured data
+🖼️ feat: rebuild the home hero and services with verified local photos, per-slide captions and core service cards
