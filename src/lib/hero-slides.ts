@@ -50,14 +50,15 @@ const heroSlides: readonly HeroSlide[] = [
     sourceUrl: photoUrl('e3pdZ99J2Uo'),
   },
   {
-    id: 'bJyJlh2qQb4',
-    src: '/assets/hero/container-yard.jpg',
-    alt: 'Aerial view of stacked shipping containers in a port container yard for ocean freight logistics',
-    caption: { en: 'Container yard from above', kr: '컨테이너 야적장' },
-    credit: 'Andreas Felske',
-    creditUrl: profileUrl('andreasfelske'),
+    // Taken at Maasvlakte, Rotterdam (Unsplash page); the alt and caption name no place.
+    id: 'tu64PVY0MTM',
+    src: '/assets/hero/project-cargo-lift.jpg',
+    alt: 'Heavy-lift cranes loading large cylindrical project cargo onto a ship for special cargo logistics',
+    caption: { en: 'Project cargo heavy lift', kr: '프로젝트 화물 중량물 선적' },
+    credit: 'Julia Taubitz',
+    creditUrl: profileUrl('justmejuliee'),
     sourceLabel: 'Unsplash',
-    sourceUrl: photoUrl('bJyJlh2qQb4'),
+    sourceUrl: photoUrl('tu64PVY0MTM'),
   },
   {
     // Getty Images via Unsplash+ (KS WAYS Dropbox "WCA LOGO/Unsp", 원본 4896×3264 → 2048px).
