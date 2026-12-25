@@ -37,7 +37,7 @@ Fill once a month. Every number names its source. A number that could not be rea
 | 2. Click a quote CTA | Not measured | Only with custom events |
 | 3. Open the quote form | Vercel page views of `/quote`, `/kr/quote` | Yes |
 | 4. Choose an email option in the dialog (default app, Gmail, Outlook, or copy the summary) | Not measured | Only with custom events. "Copy" puts the text on the clipboard and opens no draft, so it is counted as an option chosen, not as a draft created |
-| 5. Email actually sent | — | **No.** The form opens a mailto draft; sending happens in the visitor's mail client. Report it as unmeasurable |
+| 5. Email actually sent | — | **No.** With the email app, sending happens in the visitor's mail client. Report it as unmeasurable. Requests sent with "Send request" (only when `RESEND_API_KEY` is set) can be counted in the `info@` quote ledger |
 
 RFQs received is a separate KPI, read from the RFQ log. It is not step 5: the log also holds enquiries from phone, WQS, MPL and direct email, and a sent email that never arrives is not in it. Report RFQs whose channel is `quote-form` on their own line if a form-specific figure is needed.
 

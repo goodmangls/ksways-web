@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import { homeContent } from '@/lib/content';
 import { getQuoteInitialValues, type QuoteLocale } from '@/lib/quote-form';
+import { quoteDirectUi } from '@/lib/quote-form-ui';
+import { getQuoteSendConfig } from '@/lib/quote-send';
 import { contactEmail } from '@/lib/seo';
 import { QuoteForm } from './QuoteForm';
 import { QuoteFormFromSearch } from './QuoteFormFromSearch';
@@ -30,6 +32,8 @@ export function QuotePage({ locale }: { locale: QuoteLocale }) {
   const copy = heroCopy[locale];
   const home = homeContent[locale];
   const isKr = locale === 'kr';
+  // Read at build time (the page is static): without a key the page never offers to send by itself.
+  const directSend = getQuoteSendConfig(process.env) !== null;
 
   return (
     // data-cal-hidden: 이 페이지는 폼 안에 상담 예약 링크가 있으므로 떠 있는 Cal.com 버튼을 숨긴다(globals.css).
@@ -47,7 +51,7 @@ export function QuotePage({ locale }: { locale: QuoteLocale }) {
             <p className="text-sm font-black uppercase tracking-[.16em] text-accent-text">{copy.eyebrow}</p>
             <h1 className="ks-type-hero mt-5 text-[clamp(40px,6vw,82px)] font-black leading-[1.04] tracking-[-.028em] text-balance sm:leading-[1] sm:tracking-[-.03em]">{copy.title}</h1>
             <BodyText measure="default" className="mt-6">
-              {copy.body}
+              {directSend ? quoteDirectUi[locale].heroBody(contactEmail) : copy.body}
             </BodyText>
           </div>
         </div>
@@ -56,8 +60,8 @@ export function QuotePage({ locale }: { locale: QuoteLocale }) {
       {/* The fallback is the form itself with default values, so the prerendered HTML already
           reserves its height. A null fallback painted the footer mid-screen and then pushed it
           down when the client form arrived: CLS 0.43 (guarded by e2e/layout-shift.spec.ts). */}
-      <Suspense fallback={<QuoteForm initialValues={getQuoteInitialValues(null)} locale={locale} />}>
-        <QuoteFormFromSearch locale={locale} />
+      <Suspense fallback={<QuoteForm initialValues={getQuoteInitialValues(null)} locale={locale} directSend={directSend} />}>
+        <QuoteFormFromSearch locale={locale} directSend={directSend} />
       </Suspense>
       <SiteFooter footer={home.footer} />
     </main>

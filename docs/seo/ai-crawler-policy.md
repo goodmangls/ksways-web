@@ -13,7 +13,7 @@ Host: https://ksways.co
 Sitemap: https://ksways.co/sitemap.xml
 ```
 
-Every crawler, search and AI alike, may fetch every page. The site has no private or customer pages: quotes go out as a mailto draft, and no form data is stored on the server. Nothing sensitive is exposed by this rule.
+Every crawler, search and AI alike, may fetch every page. The site has no private or customer pages: quotes go out as a mailto draft or as an email from `/api/quote`, and no form data is stored on the server. Nothing sensitive is exposed by this rule.
 
 ## What each opt-out would cost
 

@@ -7,13 +7,14 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - `/` — Primary global homepage (English)
 - `/kr` — Korean homepage
 - /quote — structured freight quote request form
+- `/api/quote` — receives "Send request" from both quote forms and emails it to `info@ksways.co` (`src/lib/quote-send.ts`). Off (503) without `RESEND_API_KEY`
 - `/kr/quote` — the same quote form in Korean; the email draft is written in Korean. Both share `src/components/QuotePage.tsx` and one form/email logic (`src/lib/quote-form.ts`, Korean text in `quote-form.kr.ts`)
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
 - `/guides/appoint-korea-origin-forwarder`, `/guides/lcl-nominated-consolidator-korea`, `/guides/ship-korean-cosmetics-overseas` — Guides (`src/lib/guide-pages.ts`, copy rules COPY.md §7.5)
 - `docs/seo/` — AI crawler policy review, AEO scorecard, RFQ log template, monthly KPI template (internal, not served)
 - `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) member section
 - `/robots.txt`, `/sitemap.xml`
-- The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only, never sent anywhere). English service pages have no Korean version yet, so their toggle goes to `/kr`.
+- The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). English service pages have no Korean version yet, so their toggle goes to `/kr`.
 - Footer section links always point at the locale home (`/#company`, `/kr#company`), so they work from subpages too.
 
 ## Brand and content
@@ -32,6 +33,18 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_KSWAYS_BOOKING_URL` | Cal.com booking link used by the "book a call" pop-up. Set in Vercel; rebuild after changing it. The floating button hides on the quote forms (they carry their own booking link) and while the home hero or contact section is on screen. CI builds without it; `e2e/cal-floating.spec.ts` covers both cases (see the spec header for running the configured case). |
+| `RESEND_API_KEY` | Secret, server only. Turns on "Send request" on `/quote` and `/kr/quote`. The pages are static, so redeploy after adding or removing it. Without it the forms offer the email app only. |
+| `QUOTE_FROM_EMAIL` | Optional sender, default `KS WAYS Website <quote@ksways.co>`. Must be on a domain verified in Resend. |
+
+### Turning on "Send request"
+
+1. Confirm the privacy wording under the button (`quoteDirectUi` → `noServer` in `src/lib/quote-form-ui.ts`): purpose, Resend in the United States, how to ask for deletion.
+2. In Resend, add the domain `ksways.co` and copy its DNS records to the domain's DNS. They sit on `send.` and `resend._domainkey.`, so Google Workspace mail is not affected. Leave Resend's inbound mail off.
+3. Create an API key with sending access only, and add it to Vercel as `RESEND_API_KEY` for Preview first. Redeploy.
+4. Send a test from the preview page. Check that it arrives at `info@ksways.co`, that Reply goes to the customer's address, and that the quote ledger records it as `웹 견적서`.
+5. Add the key for Production, redeploy, and set `contentUpdated` for both quote routes in `src/app/sitemap.ts`.
+
+There is no rate limit in the code. The endpoint accepts same-origin form data only and mails one fixed address, so abuse means extra mail in `info@`. If it happens, add a Vercel Firewall rate-limit rule for `/api/quote`.
 
 ## Commands
 

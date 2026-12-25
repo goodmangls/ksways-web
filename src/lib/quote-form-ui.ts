@@ -129,3 +129,64 @@ export const quoteFormUi = {
 } satisfies Record<QuoteLocale, { sectionLabels: Record<Section, string>; sectionDescriptions: Record<Section, string>; [key: string]: unknown }>;
 
 export type QuoteFormUi = (typeof quoteFormUi)['en'];
+
+// Wording for the page that sends by itself (RESEND_API_KEY set at build time). `ui` replaces the
+// lines above that describe the email-app handoff; the rest exists only in this mode.
+export const quoteDirectUi = {
+  en: {
+    heroBody: (email: string) => `Start with the transport mode, complete the key cargo facts, then send the request to ${email} from this page.`,
+    ui: {
+      intro:
+        'Choose the transport mode first. The form then keeps the most useful route, cargo, equipment, and special-handling fields visible for KS WAYS review. Your request leaves this page only when you press Send request.',
+      dgNotice: 'DG cargo selected — please add UN No. and DG class, and email us the MSDS / DG declaration separately.',
+      fieldsLeft: (count: number) => `${count} required fields left before you can send.`,
+      asideEyebrow: 'Send your request',
+      asideHeading: 'Send it straight to our team.',
+      asideBody: (email: string) =>
+        `Complete the required basics and send. We reply to the email address you enter. This form takes no files, so email packing lists, MSDS, photos, or drawings to ${email}.`,
+      noServer: (email: string) =>
+        `We use these details to prepare and answer your quote. They reach ${email} through Resend, an email service based in the United States. To have them deleted, email ${email}.`,
+      attachmentsTitle: 'Files worth emailing',
+    },
+    sendRequest: 'Send request',
+    sending: 'Sending…',
+    invalidEmail: 'Enter a valid email address so we can reply.',
+    sendFailed: (email: string) =>
+      `We could not confirm that your request was sent. Your entries are still here. Try again, or use “Choose email app” to write to ${email}.`,
+    sentHeading: 'Your request has been sent.',
+    sentBody: (address: string) => `KS WAYS will reply to ${address}. We do not email you a copy, so copy the summary if you want a record.`,
+    sentFiles: (email: string) => `To add a packing list, MSDS, photos, or drawings, email them to ${email} with your company name in the subject.`,
+    sendAnother: 'Start another request',
+  },
+  kr: {
+    heroBody: (email: string) => `운송 방식을 고르고 핵심 화물 정보를 채운 뒤, 이 페이지에서 ${email} 로 바로 보내세요.`,
+    ui: {
+      intro:
+        '운송 방식을 먼저 고르면 그에 맞는 구간, 화물, 장비, 특수 취급 항목만 보여 드립니다. 입력한 내용은 “견적 요청 보내기”를 눌러야 전송됩니다.',
+      dgNotice: '위험물(DG)을 선택했습니다. UN 번호와 위험물 등급을 적고, MSDS·위험물 신고서는 이메일로 따로 보내 주세요.',
+      fieldsLeft: (count: number) => `보내기 전에 필수 항목 ${count}개가 남았습니다.`,
+      asideEyebrow: '견적 요청',
+      asideHeading: '담당 팀에 바로 보내세요.',
+      asideBody: (email: string) =>
+        `필수 항목을 채우고 보내시면 입력하신 이메일로 답장드립니다. 이 양식에는 파일을 첨부할 수 없으니 패킹리스트, MSDS, 사진, 도면은 ${email} 로 보내 주세요.`,
+      noServer: (email: string) =>
+        `입력하신 정보는 견적 작성과 답변에 사용하며, 미국의 이메일 발송 서비스 Resend 를 거쳐 ${email} 로 전달됩니다. 삭제를 원하시면 ${email} 로 알려 주세요.`,
+      attachmentsTitle: '이메일로 보내면 좋은 자료',
+    },
+    sendRequest: '견적 요청 보내기',
+    sending: '보내는 중…',
+    invalidEmail: '답장받으실 이메일 주소를 정확히 입력해 주세요.',
+    sendFailed: (email: string) =>
+      `전송을 확인하지 못했습니다. 입력한 내용은 그대로 있습니다. 다시 보내거나 “이메일 앱 선택”으로 ${email} 에 보내 주세요.`,
+    sentHeading: '견적 요청을 보냈습니다.',
+    sentBody: (address: string) => `${address} 로 답장드리겠습니다. 사본은 따로 보내 드리지 않으니, 필요하시면 요청 내용을 복사해 두세요.`,
+    sentFiles: (email: string) => `패킹리스트, MSDS, 사진, 도면은 제목에 회사명을 적어 ${email} 로 보내 주세요.`,
+    sendAnother: '새 요청 작성',
+  },
+} satisfies Record<QuoteLocale, { ui: Partial<QuoteFormUi>; [key: string]: unknown }>;
+
+export type QuoteDirectUi = (typeof quoteDirectUi)['en'];
+
+export function getQuoteFormUi(locale: QuoteLocale, directSend: boolean): QuoteFormUi {
+  return directSend ? { ...quoteFormUi[locale], ...quoteDirectUi[locale].ui } : quoteFormUi[locale];
+}

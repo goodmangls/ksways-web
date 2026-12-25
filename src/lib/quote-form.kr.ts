@@ -53,6 +53,13 @@ export const krFieldText: Partial<Record<keyof QuoteFormValues, FieldText>> = {
   additionalNotes: { label: '추가 메모', placeholder: '선호 선사, 프리타임, 통관, 보험, 창고, 첨부 자료 등' },
 };
 
+// "견적 요청 보내기"가 켜진 화면에서만 쓴다(quote-form.ts directFieldText).
+export const krDirectFieldText = {
+  email: { label: '이메일', placeholder: '예: jane@example.com' },
+  phone: { label: '전화번호', placeholder: '예: 010-0000-0000' },
+  unNumberHelper: '일반 화물이면 비워 두세요. 화물 구분이 위험물(DG)일 때 적고, MSDS·위험물 신고서는 이메일로 따로 보내 주세요.',
+};
+
 // 영어 정식값 → 한국어 표시. 목록에 없는 값(컨테이너 코드 등)은 그대로 보여 준다.
 export const krOptionLabels: Record<string, string> = {
   'Not sure': '잘 모르겠음',
@@ -118,5 +125,5 @@ export const krEmail = {
     targetRate: '희망 운임 / 예산',
     specialHandling: '특수 화물 메모',
     additionalNotes: '추가 메모',
-  } satisfies Record<keyof QuoteFormValues, string>,
+  } satisfies Record<Exclude<keyof QuoteFormValues, 'phone'>, string>,
 };

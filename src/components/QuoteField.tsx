@@ -36,6 +36,8 @@ type QuoteFieldProps = {
   highlighted: boolean;
   /** 제출 시도 후 비어 있는 필수 항목. aria-invalid 와 연결된 오류 문구를 켠다. */
   invalid?: boolean;
+  /** Replaces the "field is empty" message, e.g. for an address that is not an email. */
+  errorText?: string;
   onChange: (name: keyof QuoteFormValues, value: string) => void;
   /** 라벨·옵션·오류 문구 언어. 값은 언어와 무관하게 영어 정식값이다. */
   locale?: QuoteLocale;
@@ -53,7 +55,7 @@ function getLabelClass(field: QuoteFormField, highlighted: boolean) {
   return field.type === 'textarea' ? 'md:col-span-2' : undefined;
 }
 
-export function QuoteField({ field, value, highlighted, invalid = false, onChange, locale = 'en' }: QuoteFieldProps) {
+export function QuoteField({ field, value, highlighted, invalid = false, errorText, onChange, locale = 'en' }: QuoteFieldProps) {
   // Emphasis via border color, not a ring: Tailwind rings compile to
   // box-shadow and would overwrite the focus ring's inner layer.
   const surface = getSurface(highlighted, invalid);
@@ -73,7 +75,7 @@ export function QuoteField({ field, value, highlighted, invalid = false, onChang
       {invalid ? (
         <span id={errorId} className="mt-2 flex items-start gap-1.5 text-sm font-semibold leading-snug text-alert">
           <CircleAlert aria-hidden="true" className="mt-px size-4 shrink-0" />
-          {fieldErrorText(field.label, locale)}
+          {errorText ?? fieldErrorText(field.label, locale)}
         </span>
       ) : null}
       {field.helper ? <span className="mt-2 block text-xs font-semibold leading-relaxed text-ink/66">{field.helper}</span> : null}
@@ -94,7 +96,7 @@ type QuoteFieldControlProps = {
 
 function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChange, locale }: QuoteFieldControlProps) {
   if (field.type === 'textarea') {
-    return <textarea name={field.name} value={value} onChange={onChange} placeholder={field.placeholder} rows={5} className={inputClass} {...a11y} />;
+    return <textarea name={field.name} value={value} onChange={onChange} placeholder={field.placeholder} rows={5} maxLength={field.maxLength} className={inputClass} {...a11y} />;
   }
 
   if (field.type === 'select') {
@@ -122,6 +124,7 @@ function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChan
           required={field.required}
           type="text"
           inputMode="decimal"
+          maxLength={field.maxLength}
           className={`${fieldClass} ${unitSurface} pr-16`}
           {...a11y}
         />
@@ -140,6 +143,9 @@ function QuoteFieldControl({ field, value, inputClass, unitSurface, a11y, onChan
       placeholder={field.placeholder}
       required={field.required}
       type={field.type === 'date' ? 'date' : 'text'}
+      inputMode={field.inputMode}
+      autoComplete={field.autoComplete}
+      maxLength={field.maxLength}
       className={inputClass}
       {...a11y}
     />
