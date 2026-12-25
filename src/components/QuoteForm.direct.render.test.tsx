@@ -101,8 +101,32 @@ describe('QuoteForm sending straight from the page', () => {
     await user.click(panelButton(/Send request/));
     await user.click(panelButton(/Sending/));
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    // What is on screen must stay what was sent.
+    expect(field('destination')).toBeDisabled();
+    expect(screen.getByRole('button', { name: /^Ocean/ })).toBeDisabled();
     finish(Response.json({ ok: true }));
     await waitFor(() => expect(screen.getByRole('heading', { name: /request has been sent/i })).toBeInTheDocument());
+  });
+
+  it('stays the same request after a reload, and becomes a new one after a confirmed send', async () => {
+    fetchMock.mockImplementationOnce(async () => { throw new TypeError('answer lost'); });
+    show();
+    fill();
+    await user.click(panelButton(/Send request/));
+    await screen.findByText(/could not confirm/i, { selector: '[role="alert"]' });
+    expect(field('destination')).toBeEnabled();
+
+    cleanup();
+    render(<QuoteForm directSend restoreDraft />);
+    await user.click(panelButton(/Send request/));
+    await user.click(await screen.findByRole('button', { name: /another request/i }));
+    fill();
+    await user.click(panelButton(/Send request/));
+    await screen.findByRole('heading', { name: /request has been sent/i });
+
+    const [lost, retried, next] = fetchMock.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).submissionId);
+    expect(retried).toBe(lost);
+    expect(next).not.toBe(lost);
   });
 
   it('works in Korean', async () => {

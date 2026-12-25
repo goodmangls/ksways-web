@@ -289,7 +289,7 @@ export function QuoteForm({
             </BodyText>
           </div>
 
-          <fieldset className="sm:rounded-[28px] sm:border sm:border-ink/10 sm:bg-surface sm:p-5">
+          <fieldset disabled={sending} className="sm:rounded-[28px] sm:border sm:border-ink/10 sm:bg-surface sm:p-5">
             <legend className="text-sm font-black uppercase tracking-[.14em] text-accent-text sm:px-2">{ui.transportLegend}</legend>
             {/* Cards are at least 9rem wide, as many per row as fit. Five fixed columns at xl left
                 74px for "Multimodal" (101px), which ran past the card edge. */}
@@ -314,7 +314,7 @@ export function QuoteForm({
           </fieldset>
 
           {visibleSections.map((section) => (
-            <fieldset key={section} id={sectionAnchor(section)} className="grid scroll-mt-8 gap-4">
+            <fieldset key={section} id={sectionAnchor(section)} disabled={sending} className="grid scroll-mt-8 gap-4">
               <legend className="text-lg font-black tracking-[-.03em] text-ink">{ui.sectionLabels[section]}</legend>
               <p className="text-sm leading-relaxed text-ink/70">{ui.sectionDescriptions[section]}</p>
               <div className="grid gap-4 md:grid-cols-2">
