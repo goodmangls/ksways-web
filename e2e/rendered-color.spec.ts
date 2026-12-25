@@ -28,12 +28,14 @@ async function bronzeSurfaces(page: Page) {
   }, BRONZE);
 }
 
-for (const width of [375, 1440]) {
-  test.describe(`bronze surfaces carry ink text @ ${width}px`, () => {
+// 다크 테마에서는 테마 잉크(text-ink)가 흰색이 되므로, 브론즈 위 글자가 테마를 따라가면 여기서 걸린다.
+for (const theme of ['light', 'dark'] as const) for (const width of [375, 1440]) {
+  test.describe(`bronze surfaces carry ink text @ ${width}px ${theme}`, () => {
     test.use({ viewport: { width, height: 900 } });
 
     for (const { path } of SMOKE_PAGES) {
       test(path, async ({ page }) => {
+        if (theme === 'dark') await page.addInitScript(() => localStorage.setItem('ks-theme', 'dark'));
         await page.goto(path);
         const surfaces = await bronzeSurfaces(page);
 
@@ -56,3 +58,18 @@ test('the header quote CTA keeps ink text on hover', async ({ page }) => {
   await expect(cta).toHaveCSS('background-color', BRONZE[1]);
   await expect(cta).toHaveCSS('color', INK);
 });
+
+// 서비스 행 화살표는 hover 때만 브론즈 원판이 된다 — 위 스윕은 글자 노드만 보므로 아이콘을 따로 본다.
+// 화살표는 currentColor 라, 테마 잉크를 물려받으면 다크에서 브론즈 위 흰색(3.08:1)이 된다.
+for (const theme of ['light', 'dark'] as const) {
+  test(`the service row arrow keeps ink on its bronze hover disc (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    if (theme === 'dark') await page.addInitScript(() => localStorage.setItem('ks-theme', 'dark'));
+    await page.goto('/');
+    const row = page.locator('#services li a').first();
+    await row.hover();
+    const disc = row.locator('span[aria-hidden="true"]').last();
+    await expect(disc).toHaveCSS('background-color', BRONZE[0]);
+    await expect(disc).toHaveCSS('color', INK);
+  });
+}

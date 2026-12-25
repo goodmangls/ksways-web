@@ -1,1 +1,1 @@
-🎨 style: show WCA and MPL network marks in solid white on dark surfaces
+✨ feat: send quote requests straight from /quote and /kr/quote through /api/quote

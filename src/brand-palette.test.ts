@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from './test-utils/contrast';
+import { themeColor } from './test-utils/theme-css';
 
 /**
  * Guards the bronze brand palette introduced in the 2026-08 pivot.
@@ -203,7 +204,7 @@ describe('brand palette', () => {
     expect(tooClose).toEqual([]);
   });
 
-  it('keeps default body text readable on the default background', () => {
+  it('keeps default body text readable on the default background, in both themes', () => {
     // The `body` rule is the last line of defense: anything rendered inside the
     // layout but outside a <main> that sets its own text color inherits it. It
     // shipped as near-white on near-white (1.02:1) and nobody noticed, because
@@ -212,19 +213,14 @@ describe('brand palette', () => {
     const body = rule.slice(0, rule.indexOf('}'));
 
     const varName = (prop: string) => body.match(new RegExp(`${prop}:\\s*var\\((--[\\w-]+)\\)`))?.[1];
-    const value = (name: string) => globalsCss.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
-
     const fg = varName('color');
     const bg = varName('background');
-    expect(fg).toBeDefined();
-    expect(bg).toBeDefined();
+    expect(fg).toBe('--ks-ink');
+    expect(bg).toBe('--ks-surface');
 
-    const fgHex = value(fg!);
-    const bgHex = value(bg!);
-    expect(fgHex).toBeDefined();
-    expect(bgHex).toBeDefined();
-
-    expect(contrastRatio(fgHex!, bgHex!)).toBeGreaterThanOrEqual(4.5);
+    for (const theme of ['light', 'dark'] as const) {
+      expect(contrastRatio(themeColor(globalsCss, theme, fg!), themeColor(globalsCss, theme, bg!))).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it('leaves no orphaned kicker copy behind the removed section eyebrows', () => {
