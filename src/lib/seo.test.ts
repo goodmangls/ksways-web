@@ -9,6 +9,7 @@ import { homeContent } from './content';
 import {
   articleJsonLd,
   breadcrumbJsonLd,
+  busanBranchAddress,
   contactFax,
   contactTelephone,
   homeFaqs,
@@ -110,6 +111,7 @@ describe('KS WAYS technical SEO plumbing', () => {
         legalName: 'KSWAYS CO.,LTD.',
         alternateName: ['KSWAYS', 'KS WAYS'],
         taxID: '196-81-01177',
+        foundingDate: '2018-03-19',
       });
     }
     expect(organizationRef().name).toBe('KSWAYS CO.,LTD.');
@@ -128,12 +130,17 @@ describe('KS WAYS technical SEO plumbing', () => {
           postalCode: '07566',
           addressCountry: 'KR',
         });
-        // Owner TODOs: no Busan office, no founding date, no sameAs until confirmed.
-        expect(JSON.stringify(org)).not.toMatch(/Busan|부산|foundingDate|sameAs/);
+        // The Busan branch is a department, never the registered address.
+        expect(org.department).toEqual([
+          { '@type': 'Organization', name: 'KSWAYS CO.,LTD. Busan Branch', address: { '@type': 'PostalAddress', streetAddress: '#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', addressLocality: 'Busan', addressCountry: 'KR' } },
+        ]);
+        // Owner TODO: no sameAs until the URLs are confirmed.
+        expect(JSON.stringify(org)).not.toMatch(/sameAs/);
       }
       // The address in the schema must be the one the footer shows.
       const { streetAddress, addressLocality, postalCode } = registeredOffice;
       expect(homeContent.en.footer.address).toBe(`${streetAddress}, ${addressLocality} ${postalCode}, Republic of Korea`);
+      expect(homeContent.en.footer.branch.lines).toEqual([busanBranchAddress.streetAddress, `${busanBranchAddress.addressLocality}, Republic of Korea`]);
     });
 
     it('points Service providers and Article publishers at the Organization @id', () => {

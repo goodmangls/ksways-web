@@ -6,6 +6,9 @@ export const siteUrl = 'https://ksways.co';
 // by KS WAYS on 2026-11-01. `brandName` stays the public-facing name.
 export const companyName = 'KSWAYS CO.,LTD.';
 export const businessRegistrationNumber = '196-81-01177';
+
+/** Date the company was incorporated (owner confirmed 2026-12-25). Company age, not industry experience. */
+export const foundingDate = '2018-03-19';
 export const brandName = 'KS WAYS';
 /**
  * Short company name for structured data only (owner decision 2026-12-24): the Organization is named
@@ -184,12 +187,20 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
 /** One node id for the company, shared by the en and kr home pages and referenced from every other page. */
 export const organizationId = `${siteUrl}/#organization`;
 
-/** Registered office as shown in the site footer. Only verified addresses go here (Busan is an owner TODO). */
+/** Registered office as shown in the site footer. Only verified addresses go here. */
 export const registeredOffice = {
   '@type': 'PostalAddress',
   streetAddress: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu',
   addressLocality: 'Seoul',
   postalCode: '07566',
+  addressCountry: 'KR',
+} as const;
+
+/** Busan branch as shown in the site footer (owner confirmed 2026-12-25). No postal code until the owner gives one. */
+export const busanBranchAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: '#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu',
+  addressLocality: 'Busan',
   addressCountry: 'KR',
 } as const;
 
@@ -217,10 +228,12 @@ export function organizationJsonLd(locale: Locale) {
     legalName: companyName,
     alternateName: [companyShortName, brandName],
     taxID: businessRegistrationNumber,
+    foundingDate,
     url: siteUrl,
     logo: organizationLogo,
     image: organizationLogo.url,
     address: registeredOffice,
+    department: [{ '@type': 'Organization', name: `${companyName} Busan Branch`, address: busanBranchAddress }],
     email: contactEmail,
     telephone: contactTelephone,
     faxNumber: contactFax,
