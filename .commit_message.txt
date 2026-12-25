@@ -1,1 +1,1 @@
-🔒 chore: update vulnerable dev dependencies with npm audit fix
+🧪 test: give the quote form interaction tests a 30s limit
