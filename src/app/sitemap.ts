@@ -10,8 +10,8 @@ import { siteUrl } from '@/lib/seo';
 const staticRoutes: Array<{ route: string; contentUpdated?: string }> = [
   { route: '/', contentUpdated: '2026-12-25' },
   { route: '/kr', contentUpdated: '2026-12-24' },
-  { route: '/quote', contentUpdated: '2026-12-23' },
-  { route: '/kr/quote', contentUpdated: '2026-12-23' },
+  { route: '/quote', contentUpdated: '2026-12-25' },
+  { route: '/kr/quote', contentUpdated: '2026-12-25' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
