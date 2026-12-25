@@ -79,7 +79,7 @@ describe('KS WAYS service and network page content', () => {
     // The buyer's question and the agreed answer, word for word (SEO/AEO brief 2026-12-23).
     expect(page.faqs[0]).toEqual({
       question: 'Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?',
-      answer: 'Yes. KS WAYS can review supplier pickup, Korean export clearance coordination and handover to your nominated consolidator, subject to exporter documentation, cargo acceptance and the agreed scope.',
+      answer: 'Yes. KS WAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
     });
     expect(page.sections.find((section) => section.title === 'Already have an LCL booking?')?.body).toContain('do not make a second booking');
     expect(page.checklist).toEqual(expect.arrayContaining(['Commercial invoice', 'Packing list', 'Exporter (supplier) details for the export declaration', 'Consolidator booking number and CFS details, if booked']));

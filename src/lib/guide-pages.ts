@@ -23,7 +23,7 @@ function guideMeta(slug: string, title: string, description: string, shareDescri
 export const guidePages: GuidePage[] = [
   {
     slug: 'appoint-korea-origin-forwarder',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     published: '2026-12-23',
     meta: guideMeta(
       'appoint-korea-origin-forwarder',
@@ -69,7 +69,7 @@ export const guidePages: GuidePage[] = [
         items: [
           'Contact with the supplier on ready date, packing, and documents',
           'Pickup from the supplier, where it is in scope',
-          'Korean export clearance coordinated with the exporter’s documents',
+          'Exporter and declarant in Korea confirmed by the shipper and supplier, with the documents ready',
           'Delivery to the consolidator’s CFS, the container terminal, or the airport cargo terminal',
           'Shipment documents and milestone updates sent to you',
         ],
@@ -82,7 +82,7 @@ export const guidePages: GuidePage[] = [
     related: [
       {
         label: 'EXW pickup in Korea',
-        body: 'Buying EXW? See how KS WAYS handles supplier pickup, export clearance coordination, and handover to your nominated consolidator.',
+        body: 'Buying EXW? See how KS WAYS handles supplier pickup, local transport, and handover to your nominated consolidator.',
         href: '/services/exw-pickup-korea',
       },
       {
@@ -130,7 +130,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'lcl-nominated-consolidator-korea',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     published: '2026-12-23',
     meta: guideMeta(
       'lcl-nominated-consolidator-korea',
@@ -140,7 +140,7 @@ export const guidePages: GuidePage[] = [
     ),
     eyebrow: 'LCL Consolidation Guide',
     title: 'LCL from Korea with a nominated consolidator',
-    lead: 'When your LCL cargo from Korea is booked with a consolidator you nominated, the origin task is to get the supplier’s cargo to that consolidator’s CFS (container freight station) before the receiving cut-off, with Korean export clearance coordinated and the cargo matching the booking. Where the Incoterms rule leaves that leg to the buyer, as EXW does, KS WAYS can collect from the supplier, coordinate export clearance, and deliver to the nominated CFS against your booking, subject to exporter documentation, cargo acceptance, and the agreed scope. If nothing is booked yet, KS WAYS can quote the LCL move itself.',
+    lead: 'When your LCL cargo from Korea is booked with a consolidator you nominated, the origin task is to get the supplier’s cargo to that consolidator’s CFS (container freight station) before the receiving cut-off, with Korean export clearance completed by the exporter’s side and the cargo matching the booking. Where the Incoterms rule leaves that leg to the buyer, as EXW does, KS WAYS can collect from the supplier and deliver to the nominated CFS against your booking, subject to cargo acceptance and the scope agreed in advance; the shipper and supplier confirm the exporter and the declarant in Korea. If nothing is booked yet, KS WAYS can quote the LCL move itself.',
     sections: [
       {
         title: 'How a nominated LCL booking works',
@@ -154,7 +154,7 @@ export const guidePages: GuidePage[] = [
           'Marks on every package that match the shipping documents',
           'Package count, dimensions, and gross weight that match the booking',
           'Delivery before the CFS receiving cut-off',
-          'Export clearance coordinated in time for the sailing',
+          'Export clearance completed by the exporter’s side in time for the sailing',
         ],
       },
       {
