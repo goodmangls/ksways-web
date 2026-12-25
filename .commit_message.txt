@@ -1,1 +1,1 @@
-✨ feat: send quote requests straight from /quote and /kr/quote through /api/quote
+🔒 chore: update vulnerable dev dependencies with npm audit fix
