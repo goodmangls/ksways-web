@@ -37,7 +37,9 @@ function getUrlParam(href: string, key: string): string | null {
   return new URL(href).searchParams.get(key);
 }
 
-describe('QuoteForm interactions', () => {
+// These tests type into the full form one key at a time, which passes the 5s default on a busy machine.
+// A timed-out test also keeps typing into the next one, so one timeout shows up as unrelated failures.
+describe('QuoteForm interactions', { timeout: 30_000 }, () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
