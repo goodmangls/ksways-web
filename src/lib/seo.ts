@@ -140,10 +140,6 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
       answer: 'Yes. KS WAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
     },
     {
-      question: 'Can KS WAYS handle EXW pickup in Korea?',
-      answer: 'KS WAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.',
-    },
-    {
       question: 'Which Incoterms does KS WAYS handle from Korea?',
       answer: 'KS WAYS can review Korea-origin shipments under all eleven Incoterms® 2020 rules: EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP. Overseas buyers can nominate KS WAYS under EXW, FCA, or FOB; Korean exporters can book with KS WAYS under C and D rules. DDP is reviewed case by case with destination partners.',
     },

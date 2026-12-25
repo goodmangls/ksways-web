@@ -83,16 +83,12 @@ describe('guide pages', () => {
     expect(copy).not.toMatch(/UN ?\d{4}/);
   });
 
-  it('asks no question that another page already answers', () => {
-    // Scoped to guide questions. The home FAQ and the EXW page already share one question
-    // ("Can KS WAYS handle EXW pickup in Korea?"); that predates the guides and is listed in the
-    // SEO-2 pull request notes for a separate copy fix.
+  it('asks each FAQ question on one English page only: home, service pages and guides', () => {
     const normalise = (question: string) => question.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-    const elsewhere = new Set([...homeFaqs.en, ...servicePages.flatMap((page) => page.faqs)].map((faq) => normalise(faq.question)));
-    const guideQuestions = guidePages.flatMap((page) => page.faqs).map((faq) => normalise(faq.question));
+    const questions = [...homeFaqs.en, ...servicePages.flatMap((page) => page.faqs), ...guidePages.flatMap((page) => page.faqs)]
+      .map((faq) => normalise(faq.question));
 
-    expect(guideQuestions.filter((question) => elsewhere.has(question))).toEqual([]);
-    expect(new Set(guideQuestions).size).toBe(guideQuestions.length);
+    expect(questions.filter((question, index) => questions.indexOf(question) !== index)).toEqual([]);
   });
 
   it('links each guide to live pages only, and each guide back from at least one service page', () => {
