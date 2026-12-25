@@ -7,7 +7,7 @@ It should be used as the source of truth for homepage copy, service-page expansi
 > **Positioning lock (2026-09-09)**
 >
 > 1. **Main offer**: Ocean and air logistics **from Korea to worldwide destinations** (ocean-led, air as core companion).
-> 2. **Business model**: Global forwarding through **WCA partner networking** — primary audience is overseas freight forwarders / WCA partners who appoint KS WAYS as Korea origin agent.
+> 2. **Business model**: Global forwarding through **WCA and MPL partner networking** — primary audience is overseas freight forwarders / WCA and MPL partners who appoint KS WAYS as Korea origin agent. MPL (MarcoPoloLine Group) membership started 2026-12-18; see "MPL membership" below.
 > 3. **Do not claim China/Japan or NE Asia regional coverage — anywhere.** The business is Korea-origin ocean and air; regional-coverage language misstates it. Removed from the live site on 2026-09-17, and `content.test.ts` / `seo.test.ts` / `service-pages.test.ts` now fail the build if it returns. Keep Korea geography. Exporters/importers/brands remain secondary audiences.
 
 ---
@@ -42,6 +42,7 @@ KS WAYS is a Korea-origin global logistics company providing ocean freight and a
 - Korea origin agent
 - Ocean freight strength
 - WCA member network
+- MPL member network
 - Global logistics partner
 - Freight forwarding
 - Ocean freight
@@ -207,6 +208,8 @@ Future pillar page for Korea-origin ocean & air worldwide / WCA partners could l
 
 ## 3. Homepage Copy System
 
+> **Home step 3 (2026-12-24), live.** Hero: slogan `The smart way to global logistics`, subline `Your Korea Gateway for Ocean & Air Freight.` / `한국을 거점으로 세계를 연결하는 해상·항공 물류 파트너.`, a one-sentence lead and the tags `FCL · LCL`, `Air Freight`, `Special Cargo`, `WCA · MPL member`. Photo captions name only what each photo shows; only the Busan photo names a place, because its Unsplash page says Busan. Services: core cards `FCL Ocean Freight`, `LCL Ocean Freight` (both link to `/services/ocean-freight-korea`) and `Air Freight`; secondary group `More from Korea` / `그 밖의 서비스`. The company pillars in §4 are no longer on the page.
+
 > **Live status (checked 2026-11-01).** Sections 3 to 7 mix live text with target copy written to the positioning lock. Sections 3 and 4 are mostly target: only these strings match `src/lib/content.ts` / `src/lib/seo.ts` word for word: meta title 1, the brand H1 `The smart way to global logistics`, the CTAs `Get a Quote` and `Explore Partner Network`, the headline `A clearer path for every enquiry.`, the headline `Ready to move smarter?` and the contact CTA labels. The live hero lead, section bodies, service cards and steps are older wording. Section 5 (Korean) is mostly target as well. Sections 6 (FAQ bank) and 7 (service drafts) are roughly a third and a half live. Moving the site onto this copy is a separate code change. Until it lands, check `content.ts`, `seo.ts` and `service-pages.ts` before treating any string here as live.
 
 ### Meta title options
@@ -356,6 +359,28 @@ Recommended:
 - `Responsive communication and operational accountability`
 - `Route and lead-sharing opportunities`
 
+#### MPL membership (MarcoPoloLine Group)
+
+KS WAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18. MPL is a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. Source review and decisions: `docs/01-plan/features/mpl-membership-content.md`.
+
+- **Order and weight**: name WCA first ("WCA and MPL", "WCA·MPL"), but show both networks with equal weight. Marks render at the same height (`NetworkBadge`).
+- **Names**: write `MarcoPoloLine Group (MPL)` on first use in body text, then `MPL`. Labels may use `MPL` alone.
+- **Dates**: never state a start date earlier than December 2026.
+- **Don't**:
+  - Claim an exclusive MPL agency for Korea (MPL allows up to 5 members per country; another Korean member exists).
+  - Present the MPL Payment Protection Plan (PPP) as a guarantee or quote its amounts. KS WAYS is a full member, so PPP participation is mandatory and may be stated as a fact: `As a full member, KS WAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms.`
+  - Copy MPL's office or country counts without a date; MPL's own pages disagree.
+  - Reuse MPL's marketing lines as KS WAYS claims.
+
+| Place | EN | KR |
+|---|---|---|
+| Hero eyebrow | `Global ocean and air logistics. WCA and MPL network member.` | `글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.` |
+| Network headline | `Partner networks behind every Korea-origin shipment.` | `한국발 화물을 잇는 글로벌 파트너 네트워크.` |
+| Footer credential | `WCA · MPL Member` — `Global partner networks` | `WCA·MPL 회원사` — `글로벌 파트너 네트워크` |
+| Hero lead (first body use, full name) | `… WCA and MarcoPoloLine Group (MPL) partner cooperation …` | `… WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율 …` |
+| Home SEO description (`homeSeo`) | `… and a WCA and MarcoPoloLine Group (MPL) member, …`; share preview `… as a WCA and MPL member.` | `KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 …`; share preview `… WCA·MPL 회원 해상·항공 물류회사 …` |
+| Footer mark alt text | `WCAworld member` · `MarcoPoloLine Group (MPL) member` | `WCAworld 회원사` · `MarcoPoloLine Group(MPL) 회원사` |
+
 #### WCAworld member tools (WQS · PartnerPay)
 
 KS WAYS works with WCAworld member partners through two WCAworld member benefits. Shown in the home network section (compact) and on `/network/korea-agent-network` (full section + FAQ).
@@ -430,7 +455,7 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 #### Body
 
-`Start with the right path: send structured cargo details, introduce your company for partner cooperation, or request a Zoom / Calendly consultation through info@ksways.co.`
+`Start with the right path: send structured cargo details, introduce your company for partner cooperation, or request a Zoom / Cal.com consultation through info@ksways.co.`
 
 #### CTA labels
 
@@ -446,7 +471,7 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 - Quote CTA: open a pre-filled email to `info@ksways.co`.
 - Partner CTA: open a pre-filled partnership email to `info@ksways.co`.
-- Schedule CTA: use `NEXT_PUBLIC_KSWAYS_CALENDLY_URL` when an official booking link is configured; otherwise open a pre-filled Zoom / Calendly meeting-request email to `info@ksways.co`.
+- Schedule CTA: use `NEXT_PUBLIC_KSWAYS_BOOKING_URL` when an official booking link is configured; otherwise open a pre-filled Zoom / Cal.com meeting-request email to `info@ksways.co`.
 - Do not load a public live-chat widget by default; keep the conversion path focused on email, partner details, and scheduled consultation requests.
 
 ---
@@ -502,6 +527,8 @@ KS WAYS can support Korea-connected shipments to Europe through air freight, oce
 
 ### Q4. Can KS WAYS handle EXW pickup in Korea?
 
+> English: asked on `/services/exw-pickup-korea` only, not on the home page (2026-12-25). An English question appears on one page only.
+
 KS WAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.
 
 ### Q5. What information is needed for a freight quote?
@@ -526,7 +553,7 @@ KS WAYS focuses on Korea-origin ocean and air freight to worldwide destinations,
 
 ### Q10. How can I contact KS WAYS?
 
-For quotation, partnership, or consultation enquiries, contact KS WAYS through the official group email `info@ksways.co`. The website CTA can also request a Zoom / Calendly consultation slot.
+For quotation, partnership, or consultation enquiries, contact KS WAYS through the official group email `info@ksways.co`. The website CTA can also request a Zoom / Cal.com consultation slot.
 
 ### Q11. Can WCAworld members send RFQs to KS WAYS through WQS?
 
@@ -616,7 +643,9 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Meta description
 
-`KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
+`Appoint KS WAYS for EXW pickup in Korea: supplier pickup, export clearance coordination, and handover to your nominated consolidator.`
+
+Previous (until 2026-12-23): `KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
 
 #### H1
 
@@ -624,14 +653,29 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Intro
 
-`EXW shipments from Korea often require more than a basic freight rate. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can affect the vehicle choice, handling cost, and shipment feasibility. KS WAYS reviews these details before confirming the practical route.`
+The first sentence is the direct answer to the buyer's question (it sits beside the H1 and opens the Service JSON-LD):
 
-#### Key sections
+`Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated.`
+
+The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, *coordinates* Korean export clearance and *hands over* to the nominated consolidator or carrier, "subject to exporter documentation, cargo acceptance, and the agreed scope".
+
+#### Key sections (2026-12-23, SEO/AEO brief §1)
 
 - `What EXW means in practice`
-- `Pickup information required`
-- `When container loading needs a separate location`
-- `How to avoid delays in EXW shipments`
+- `Appointing a forwarder in Korea`
+- `Already have an LCL booking?` — deliver to the consolidator's booking and CFS; never book the same cargo twice.
+- `Not booked yet?` — confirm the nominated party accepts the cargo, agree scope and cost before pickup.
+- `Export and import clearance are separate`
+- `What an EXW quote covers` — what a quote is made of: the KS WAYS service charge and third-party costs (trucking, export brokerage, CFS). Describe the parts only. No prices, and no claim about how KS WAYS bills them (itemised, at cost) until the owner confirms it.
+- `How to avoid pickup delays`
+
+#### EXW claim rules
+
+- KS WAYS **coordinates** Korean export clearance. Don't write that KS WAYS files the declaration or clears the cargo itself: whether it files directly or through a customs broker is not yet confirmed by the owner.
+- Under EXW the contract puts export clearance on the buyer's side, but the Korean export declaration still needs exporter information and documents from the supplier. Say that, and don't state Korean customs law beyond it.
+- The FAQ "Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?" and its answer are fixed wording from the brief. Pinned in `service-pages.test.ts`.
+- Don't cite a specific buyer enquiry, customer or booking on the page.
+- The page's quote CTA is `/quote?service=exw-pickup`: Incoterms EXW, mode left as "Not sure".
 
 #### Incoterms rules (source: WCAworld Incoterms® 2020 chart, Dropbox `KS WAYS/WCA_Incoterms2020.pdf`)
 
@@ -662,6 +706,7 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 - EXW card links to `/services/exw-pickup-korea`; the EXW page links back under "Related".
 - DDP is always framed as a case-by-case review with destination partners, since the seller pays import duties and taxes. Asserted in `ServiceLandingPage.render.test.tsx`.
 - State what the term does not settle (price, payment, ownership) and that choosing a term is between buyer and seller.
+- `EXW or FCA from Korea` (2026-12-23): who loads, who clears export and where risk passes under each rule, checked against ICC Academy's "FCA & EXW Incoterms® 2020 explained" (an ICC-certified trainer's article, not an official ICC position, so don't write "ICC states"). Compare only; no recommendation of either term.
 - Freight service pages (air, ocean, special cargo) repeat a compact Incoterms strip that links to the hub. This follows SAR from the 2026-11-05 benchmark, which repeats an Incoterm block on every service page. The air strip lists the all-mode rules only. The codes come from the hub data, so the strip and the grid never drift apart.
 
 ### 7.4 Partner Network Korea
@@ -739,6 +784,25 @@ Source: `KS WAYS/WCABenefits2026.pdf` (16 pages, WCAworld's own marketing). Most
   - If enrolment lapses, remove both lines in the same change.
 - ❌ Not relevant to KS WAYS's public site: WCA Pharma, Dangerous Goods, Projects and other specialty networks (KS WAYS is not a member of these), the UPS courier discount (USA/Thailand members only), All World Shipping, World Insurance Services, the Academy, FREIGHTOSCOPE, VOTI, and the networking events. Claiming any of these would imply a membership or service KS WAYS does not hold.
 
+### 7.5 Guides (`/guides/<slug>`, 2026-12-23)
+
+Data: `src/lib/guide-pages.ts`. Guides reuse the service page layout but are articles: FAQPage schema only, no Service schema, a plain `Guides` breadcrumb, and the plain `/quote` CTA (a quote preset would label the enquiry with a service page as its source). Guarded by `src/lib/guide-pages.test.ts`.
+
+| Guide | URL | Question it answers |
+|---|---|---|
+| How to appoint a Korea origin forwarder | `/guides/appoint-korea-origin-forwarder` | Who can appoint the Korea-side forwarder, and what to send |
+| LCL with a nominated consolidator | `/guides/lcl-nominated-consolidator-korea` | What the origin side does when the LCL consolidator is already booked |
+| Shipping Korean cosmetics overseas | `/guides/ship-korean-cosmetics-overseas` | Documents, DG screening and packing before cosmetics leave Korea |
+
+Rules:
+- One question per guide, answered in the first sentence of the lead (it sits beside the H1). Link to the service page that does the work instead of restating it. No FAQ question may repeat one asked on another page.
+- Same claim rules as the EXW page: KS WAYS coordinates export clearance, never "clears" or "files"; no prices, no "at cost", no guarantees; no country lists.
+- Incoterms: buyer contracts the main carriage under EXW, FCA, FAS, FOB; seller under CPT, CIP, CFR, CIF, DAP, DPU, DDP (Incoterms® 2020, as on the hub). Always flag FAS, FOB, CFR, CIF as "sea and inland waterway only" (never just "sea"), since the guides also cover air. Who moves cargo from supplier to CFS follows the rule too: the buyer's side under EXW, the seller under FCA to the CFS. Delivery points (as on the hub): FCA at the named place, and at the seller's premises the seller loads the collecting vehicle; FAS alongside the ship at the named port; FOB on board. Only EXW and FCA-at-premises leave an inland pickup to the buyer's side. A routing instruction always names the destination, because the named place under EXW or FCA is in Korea. Import clearance sits with the consignee except under DDP, where the seller arranges it.
+- Wording: "Incoterms rule" (as on the hub), never a bare "Incoterm". Capability is "KS WAYS can review", not "KS WAYS reviews", where no practice has been confirmed.
+- Cosmetics: no experience or track-record claim until the owner confirms it. Battery devices are screened from the battery details the manufacturer provides, not only from an SDS. No destination-country regulation names (registration, notification schemes); say only that the destination sets them and the importer confirms them. DG classification always comes from each product's SDS (or battery details), never from the category; carrier acceptance is a separate check and never changes the classification, and no UN numbers are printed. SDS section 14 "Transport information" lists UN number, proper shipping name, class and, where one is assigned, packing group (OSHA HCS Appendix D, Table D.1, GHS format; non-mandatory under OSHA, hence "if section 14 is blank or unclear"). Air follows the IATA Dangerous Goods Regulations, sea the IMDG Code.
+- Every guide is linked from at least one service page `related` block (EXW → LCL and appoint guides, ocean → LCL guide, special cargo → cosmetics guide), so none is an orphan.
+- Owner TODO before adding experience or volume claims: cosmetics shipping history, and who files the Korean export declaration (exporter's broker or KS WAYS's).
+
 ---
 
 ## 8. Blog and Insight Content Roadmap
@@ -809,7 +873,24 @@ Outline:
 
 ## 9. Structured Data Recommendations
 
-### Organization schema
+### As implemented (SEO-3, 2026-12-23)
+
+Source: `src/lib/seo.ts`, rendered by `HomePage.tsx` and `ServiceLandingPage.tsx`, guarded by `src/lib/seo.test.ts`, `ServiceLandingPage.render.test.tsx` and `e2e/seo.spec.ts`.
+
+| Page | Nodes |
+|---|---|
+| `/`, `/kr` | `Organization` (`@id` `https://ksways.co/#organization`), `FAQPage` |
+| `/services/*`, `/network/*` | `Service` (provider → Organization `@id` + name + url), `BreadcrumbList` (Home › Services or Network › page), `FAQPage` |
+| `/guides/*` | `Article` (author and publisher → Organization `@id`; `datePublished` = `published`, `dateModified` = `contentUpdated`), `BreadcrumbList` (Home › guide, since "Guides" has no page), `FAQPage` |
+
+Organization rules:
+- `name` and `legalName` are the registered `KSWAYS CO.,LTD.`; `alternateName` is `KSWAYS` (short form, owner decision 2026-12-24) and the brand `KS WAYS`. References from other pages (`provider`, `author`, `publisher`) use the same `name`. Visible copy still writes `KS WAYS`.
+- `logo`: absolute `ksways-logo-color.png` (1127×407). `address`: the Seoul office exactly as in the footer (a test compares the two).
+- `memberOf`: WCA Inter Global and MarcoPoloLine Group, as stated on the site.
+- **Left out until the owner confirms them:** Busan address, `foundingDate`, `sameAs` profiles. A test fails if any of them appears.
+- Schema changes are not visible copy: they never bump `contentUpdated`.
+
+### Original recommendation (2026-07, superseded where it differs from the table above)
 
 Use `Organization` or `LocalBusiness` with logistics-specific description.
 
@@ -832,9 +913,8 @@ Use FAQ schema only for questions visibly shown on the page. Recommended initial
 
 1. What does KS WAYS do?
 2. Is KS WAYS a freight forwarder in Korea?
-3. Can KS WAYS handle EXW pickup in Korea?
-4. What information is needed for a freight quote?
-5. How can I contact KS WAYS?
+3. What information is needed for a freight quote?
+4. How can I contact KS WAYS?
 
 ### Service schema
 
@@ -915,7 +995,7 @@ Recommended services:
 2. Add an FAQ section with 5 AEO-ready questions.
 3. Add JSON-LD Organization schema.
 4. Add FAQ schema only if FAQ is visible on the page.
-5. Configure `NEXT_PUBLIC_KSWAYS_CALENDLY_URL` only when an official booking link is available; otherwise keep consultation requests routed through `info@ksways.co`.
+5. Configure `NEXT_PUBLIC_KSWAYS_BOOKING_URL` only when an official booking link is available; otherwise keep consultation requests routed through `info@ksways.co`.
 
 ### Phase 2: Service landing pages — done
 
@@ -951,3 +1031,14 @@ KS WAYS should not compete by sounding like every freight forwarder.
 The site should consistently communicate this message:
 
 **KS WAYS is the Korea origin partner for worldwide ocean and air cargo, combining freight execution from Korea, WCA partner networking, clear communication, and trusted cooperation for overseas forwarders.**
+
+## Korean wording cleanup (2026-12-22)
+
+| Before | After | Where |
+|---|---|---|
+| `30년 이상 Industry Experience` | `30년 이상의 업계 경력` | Korean home company section, FAQ, SEO description |
+| `Industry Experience` (Korean footer credential, company point title) | `업계 경력` | Korean footer, company section |
+| `경력 기반 · 30년 이상` (hero proof) | `업계 경력 · 30년 이상` | Korean hero proof strip: makes clear it is industry experience, not company age |
+| `핸드오프` | `인계` (`파트너 인계`, `인계 조율`, `책임 있는 화물 인계`, `배송 인계`) | Korean home copy |
+
+The Korean quote form text lives in `src/lib/quote-form.kr.ts` (fields, options, email) and `src/lib/quote-form-ui.ts` (screen text). Option values stay English internally; only labels are translated.

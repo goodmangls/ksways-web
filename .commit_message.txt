@@ -1,1 +1,1 @@
-⬆️ vitest 5 짝 맞춤 — @vitest/coverage-v8 5.1.0·@types/node 24(런타임 Node 24 와 일치)
+✨ feat: send quote requests straight from /quote and /kr/quote through /api/quote

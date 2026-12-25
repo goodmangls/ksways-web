@@ -26,9 +26,12 @@ const globalsCss = readFileSync(join(ROOT, 'src/app/globals.css'), 'utf8');
 const RING_OUTER = '#e7c99a'; // --ks-accent-soft (gold)
 const RING_INNER = '#001112'; // --ks-navy
 const SURFACES = [
-  ['hero / network / footer', '#001112'],
-  ['section paper', '#f4f7f6'],
-  ['white card', '#ffffff'],
+  ['dark band / network / footer (dark theme band)', '#001112'],
+  ['section paper (light theme surface)', '#f4f7f6'],
+  ['white card (light theme raised)', '#ffffff'],
+  ['light theme band (header, hero, footer)', '#fbf8f3'],
+  ['dark theme surface', '#031d20'],
+  ['dark theme raised card', '#0a2b2f'],
 ] as const;
 
 /** WCAG 1.4.11 Non-text Contrast. */

@@ -54,7 +54,8 @@ describe('structured KS WAYS mailto templates', () => {
   });
 
   it('routes the visible quote CTA to the structured quote page instead of opening a raw mailto draft', () => {
-    expect(source).toContain("const quoteHref = '/quote';");
+    // 국문 문의 섹션의 견적 버튼은 국문 견적서로 간다.
+    expect(source).toContain("const quoteHref = locale === 'kr' ? '/kr/quote' : '/quote';");
     expect(source).toContain('{ href: quoteHref, label: quoteLabel');
   });
 });

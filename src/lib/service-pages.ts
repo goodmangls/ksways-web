@@ -24,6 +24,13 @@ export type IncotermGroup = {
 export type ServicePage = {
   slug: string;
   quoteServiceKey?: string;
+  /**
+   * Date (YYYY-MM-DD) of the last real change to this page's visible copy. The sitemap uses it as
+   * lastmod, so bump it only when the text a reader sees changes, never for styling or refactors.
+   */
+  contentUpdated: string;
+  /** Guides only: first publication date (YYYY-MM-DD) for the Article schema's datePublished. */
+  published?: string;
   meta: Metadata;
   eyebrow: string;
   title: string;
@@ -78,6 +85,7 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     slug: 'air-freight-korea',
+    contentUpdated: '2026-11-14',
     meta: {
       title: 'Air Freight Korea — KS WAYS Global Logistics',
       description: 'KS WAYS supports Korea-connected air freight with global coverage review, time-sensitive delivery planning, specialized handling checks, customs-document coordination, and transparent shipment follow-up.',
@@ -166,6 +174,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'ocean-freight-korea',
+    contentUpdated: '2026-12-23',
     meta: {
       title: 'Ocean Freight Korea — FCL and LCL Logistics by KS WAYS',
       description: 'KS WAYS supports Korea-connected ocean freight, including FCL, LCL, container loading review, carrier coordination, and overseas partner handoff.',
@@ -200,6 +209,13 @@ export const servicePages: ServicePage[] = [
       },
     ],
     incotermsStrip: 'all',
+    related: [
+      {
+        label: 'LCL with a nominated consolidator',
+        body: 'Already booked with an LCL consolidator? See what the CFS expects and how the origin pickup is planned around the cut-off.',
+        href: '/guides/lcl-nominated-consolidator-korea',
+      },
+    ],
     checklistTitle: 'Information needed for an ocean freight quote',
     checklist: ['Origin and destination port or address', 'FCL or LCL preference', 'Cargo dimensions', 'Gross weight', 'Package count', 'Incoterms', 'Cargo ready date', 'Loading and stuffing conditions'],
     faqs: [
@@ -215,6 +231,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'special-cargo-korea',
+    contentUpdated: '2026-12-23',
     quoteServiceKey: 'special-cargo',
     meta: {
       title: 'Special Cargo Korea — DG, Perishables, Oversized Cargo Review',
@@ -259,6 +276,13 @@ export const servicePages: ServicePage[] = [
       },
     ],
     incotermsStrip: 'all',
+    related: [
+      {
+        label: 'Shipping Korean cosmetics overseas',
+        body: 'Documents, dangerous goods screening from each product’s SDS, and packing for cosmetics by air or ocean.',
+        href: '/guides/ship-korean-cosmetics-overseas',
+      },
+    ],
     checklistTitle: 'Information needed for special cargo review',
     checklist: ['Origin and destination address or port/airport', 'Commodity description and HS code if available', 'Cargo photos, packing details, and handling marks', 'Dimensions, gross weight, and package count', 'MSDS, DG declaration, temperature range, or certificates if applicable', 'Cargo ready date and required delivery window', 'Incoterms and pickup conditions', 'Customs, insurance, or security requirements'],
     faqs: [
@@ -278,13 +302,15 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'exw-pickup-korea',
+    quoteServiceKey: 'exw-pickup',
+    contentUpdated: '2026-12-25',
     meta: {
       title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-      description: 'KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.',
+      description: 'Appoint KS WAYS for EXW pickup in Korea: supplier pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
       alternates: { canonical: '/services/exw-pickup-korea' },
       openGraph: {
         title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-        description: 'EXW pickup and local handling review for Korea export shipments.',
+        description: 'Appoint a Korea-side forwarder for EXW pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
         url: 'https://ksways.co/services/exw-pickup-korea',
         siteName: 'KS WAYS',
         type: 'website',
@@ -293,17 +319,60 @@ export const servicePages: ServicePage[] = [
       twitter: {
         card: 'summary_large_image',
         title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-        description: 'EXW pickup and local handling review for Korea export shipments.',
+        description: 'Appoint a Korea-side forwarder for EXW pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
         images: [shareImage],
       },
     },
     eyebrow: 'EXW Pickup Korea',
     title: 'EXW pickup and local handling in Korea',
-    lead: 'EXW shipments from Korea often require more than a basic freight rate. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can affect the vehicle choice, handling cost, and shipment feasibility. KS WAYS reviews these details before confirming the practical route.',
+    lead: 'Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated. KS WAYS reviews the supplier pickup and supports the Korea-side logistics agreed in advance, such as pickup, transport, and handover to your nominated consolidator or carrier, subject to cargo acceptance and the agreed scope. KS WAYS does not act as the exporter or file the export declaration: the shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can change the vehicle, the handling cost, and what is feasible, so we check them before confirming the route.',
     sections: [
       {
         title: 'What EXW means in practice',
         body: 'Under Incoterms® 2020 EXW, the seller only makes the goods available at its own premises. From that point the buyer, or the buyer-appointed logistics partner, carries the cost and risk — including loading onto the collecting vehicle and export clearance — unless the sales contract says otherwise. That is why the physical pickup conditions matter as much as the freight route.',
+      },
+      {
+        title: 'Appointing a forwarder in Korea',
+        body: 'Under EXW the buyer arranges carriage from the supplier’s premises, so the buyer can choose its own forwarder in Korea. This works alongside a consolidator or carrier the buyer has already nominated abroad: KS WAYS takes care of the Korea side up to the handover point that booking sets, and the nominated party carries on from there.',
+        items: [
+          'Pickup scheduling and loading review at the supplier',
+          'Exporter and declarant in Korea confirmed by the shipper and supplier',
+          'Delivery to the nominated consolidator’s CFS or to the carrier',
+        ],
+      },
+      {
+        title: 'Already have an LCL booking?',
+        body: 'Send us the consolidator’s booking number and its CFS delivery instructions. KS WAYS checks the cut-off, the CFS address, and the receiving requirements, then delivers to that consolidator. We do not make a second booking for the same cargo.',
+        items: [
+          'Consolidator name and booking number',
+          'CFS address and receiving hours',
+          'Cut-off date and delivery instructions',
+          'Marks and documents the CFS needs on arrival',
+        ],
+      },
+      {
+        title: 'Not booked yet?',
+        body: 'Tell us whether you already have a nominated consolidator or carrier. If you do, KS WAYS confirms with that party that it will accept the cargo; if you don’t, we review the options with you. In both cases we agree the scope and the cost with you before arranging pickup.',
+        items: [
+          'Nominated consolidator or carrier, if any',
+          'Whether that party accepts the cargo',
+          'Scope agreed in advance, such as pickup and CFS delivery',
+          'Cost of each part, agreed before pickup',
+        ],
+      },
+      {
+        title: 'Export and import clearance are separate',
+        body: 'Korean export clearance and import clearance at destination are separate steps handled by different parties. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents the export declaration needs; KS WAYS does not act as the exporter or file the declaration, and supports the Korea-side logistics agreed in advance, such as pickup and transport. Import clearance, duties, and taxes at destination stay with the buyer or the buyer’s import broker unless agreed otherwise.',
+      },
+      {
+        title: 'What an EXW quote covers',
+        body: 'An EXW quote shows the KS WAYS service charge separately from third-party costs such as trucking and CFS receiving. Each quote states which third-party costs are included and who bills them. Third-party charges depend on the cargo, the pickup site, and the receiving facility, so they are confirmed once those details are known.',
+        items: [
+          'KS WAYS service charge',
+          'Pickup trucking from the supplier',
+          'CFS receiving and handling at the consolidator',
+          'Waiting time, special equipment, or repacking, only if needed',
+        ],
       },
       {
         title: 'How to avoid pickup delays',
@@ -314,16 +383,57 @@ export const servicePages: ServicePage[] = [
     related: [
       {
         label: 'Incoterms from Korea',
-        body: 'Shipping under FCA, FOB, CIF, DAP, DDP, or another Incoterms® 2020 rule? See where cost and risk change hands, and what KS WAYS handles from the Korea side.',
+        body: 'Shipping under FCA, FOB, CIF, DAP, DDP, or another Incoterms® 2020 rule? See where cost and risk change hands, how EXW and FCA differ, and what KS WAYS handles from the Korea side.',
         href: '/services/incoterms-korea',
+      },
+      {
+        label: 'Ocean freight from Korea',
+        body: 'FCL and LCL from Korea to worldwide destinations, with container loading review and partner handoff.',
+        href: '/services/ocean-freight-korea',
+      },
+      {
+        label: 'LCL with a nominated consolidator',
+        body: 'CFS cut-off, matching the booking, and packing for consolidation when your LCL consolidator is already booked.',
+        href: '/guides/lcl-nominated-consolidator-korea',
+      },
+      {
+        label: 'How to appoint a Korea origin forwarder',
+        body: 'Which Incoterms let a buyer appoint the Korea-side forwarder, and what to send in the routing instruction.',
+        href: '/guides/appoint-korea-origin-forwarder',
       },
     ],
     checklistTitle: 'Information needed for EXW pickup review',
-    checklist: ['Shipper address', 'Contact person', 'Cargo ready date', 'Dimensions and gross weight', 'Packaging photos', 'Loading equipment availability', 'Vehicle access limits', 'Container stuffing requirements'],
+    checklist: [
+      'Commercial invoice',
+      'Packing list',
+      'Exporter (supplier) details for the export declaration',
+      'Supplier authorisation for the export filing, if the broker requires one',
+      'Supplier pickup address',
+      'Contact person',
+      'Cargo ready date',
+      'Dimensions and gross weight',
+      'Packaging photos',
+      'Loading equipment availability',
+      'Vehicle access limits',
+      'Container stuffing requirements',
+      'Consolidator booking number and CFS details, if booked',
+    ],
     faqs: [
+      {
+        question: 'Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?',
+        answer: 'Yes. KS WAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
+      },
       {
         question: 'Can KS WAYS handle EXW pickup in Korea?',
         answer: 'KS WAYS can review EXW pickup requirements in Korea and coordinate feasible local handling options based on cargo and site conditions.',
+      },
+      {
+        question: 'My consolidator has already booked the cargo. Do I need another booking?',
+        answer: 'No. Send the booking number and the CFS delivery instructions. KS WAYS delivers to that booking once exporter documentation, cargo acceptance and the agreed scope are confirmed, and does not book the same cargo twice.',
+      },
+      {
+        question: 'Who handles export and import clearance under EXW?',
+        answer: 'Under EXW the buyer’s side is responsible for Korean export clearance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents; KS WAYS does not act as the exporter or file the declaration. Import clearance, duties, and taxes at destination stay with the buyer or its import broker unless agreed otherwise.',
       },
       {
         question: 'Why can EXW pickup cost change after review?',
@@ -333,6 +443,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'incoterms-korea',
+    contentUpdated: '2026-12-25',
     meta: {
       title: 'Incoterms from Korea — EXW, FCA, FOB, CIF, DAP, DDP | KS WAYS',
       description: 'KS WAYS ships from Korea under every Incoterms® 2020 rule — EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP — and plans pickup, export handling, and handoff around where cost and risk change hands.',
@@ -371,6 +482,16 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        title: 'EXW or FCA from Korea',
+        body: 'EXW and FCA both suit a buyer who books the main carriage, but they split the Korea-side work differently. Under EXW the seller makes the goods available at its premises, and the buyer’s side loads them and handles export clearance. Under FCA the seller clears export and hands the goods to the carrier or person the buyer nominates: at the seller’s premises the seller also loads the collecting vehicle, and at another named place, such as a CFS or terminal, the goods arrive ready for unloading. Even under EXW, the Korean export declaration needs exporter information and documents from the supplier, so agree early who provides them. Which term to use is a commercial decision between buyer and seller; KS WAYS can work under either.',
+        items: [
+          'Loading at the seller’s premises — EXW: buyer’s side · FCA: seller',
+          'Korean export clearance — EXW: buyer’s side · FCA: seller',
+          'Risk passes — EXW: when the goods are made available · FCA: on handover at the named place',
+          'Both are any-mode rules, for ocean, air, or multimodal shipments',
+        ],
+      },
+      {
         title: 'What the term does not settle',
         body: 'Incoterms rules set delivery, cost, and risk points. They do not set price, payment terms, or transfer of ownership, and the named place matters as much as the three letters. KS WAYS explains what a term means for pickup and handoff; which term to agree is a commercial decision between buyer and seller.',
       },
@@ -383,7 +504,7 @@ export const servicePages: ServicePage[] = [
         {
           family: 'E',
           title: 'Pickup at the seller’s door',
-          body: 'The buyer’s side does everything from the seller’s premises. KS WAYS reviews pickup, loading, and Korean export clearance for the overseas buyer or its forwarder.',
+          body: 'The buyer’s side does everything from the seller’s premises. KS WAYS reviews pickup and loading for the overseas buyer or its forwarder; the exporter and declarant for Korean export clearance are confirmed by the shipper and supplier.',
           terms: [
             {
               code: 'EXW',
@@ -490,6 +611,10 @@ export const servicePages: ServicePage[] = [
         answer: 'Yes. Overseas buyers and forwarders can nominate KS WAYS to receive cargo at the named place or port in Korea and book the main carriage on their instructions. Send the sales term, named place, shipper contact, and cargo details.',
       },
       {
+        question: 'What is the difference between EXW and FCA for a shipment from Korea?',
+        answer: 'Under EXW the buyer’s side loads the goods at the seller’s premises and handles Korean export clearance. Under FCA the seller clears export and hands the goods to the buyer’s nominated carrier or forwarder at the named place. Either way, the export declaration needs exporter information from the supplier. See the EXW pickup page for how KS WAYS handles the Korea side.',
+      },
+      {
         question: 'Can KS WAYS ship DDP from Korea?',
         answer: 'Under DDP the seller pays import duties and taxes and handles import clearance at destination. KS WAYS reviews DDP enquiries case by case with WCA partners at destination; whether it works depends on the destination country’s rules and who can act for the seller there.',
       },
@@ -501,9 +626,10 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'korea-agent-network',
+    contentUpdated: '2026-12-19',
     meta: {
       title: 'Korea Logistics Agent Network — Partner with KS WAYS',
-      description: 'Partner with KS WAYS for Korea-origin ocean and air cargo support on global lanes through WCA cooperation and 30+ years of airline, shipping line, and forwarding experience.',
+      description: 'Partner with KS WAYS for Korea-origin ocean and air cargo support on global lanes through WCA and MPL network cooperation and 30+ years of airline, shipping line, and forwarding experience.',
       alternates: { canonical: '/network/korea-agent-network' },
       openGraph: {
         title: 'Korea Logistics Agent Network — Partner with KS WAYS',
@@ -522,7 +648,7 @@ export const servicePages: ServicePage[] = [
     },
     eyebrow: 'Korea Agent Network',
     title: 'Korea logistics support for global partners',
-    lead: 'KS WAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+    lead: 'KS WAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA and MarcoPoloLine Group (MPL) network cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     trustCards: [
       {
         label: 'Global access',
@@ -536,7 +662,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         label: 'Trust base',
-        value: 'WCA + 30+ years',
+        value: 'WCA · MPL + 30+ years',
         body: 'Carrier-side and global forwarding experience supports reliable, partner-safe handoff instead of anonymous local handling.',
       },
     ],
@@ -549,6 +675,10 @@ export const servicePages: ServicePage[] = [
       {
         title: 'What partners can expect',
         body: 'Partners can expect practical enquiry review, clear information requests, responsive milestone updates, and accountable handoff through the shipment process.',
+      },
+      {
+        title: 'For MarcoPoloLine Group members',
+        body: 'Since December 2026, KS WAYS has been a member of the MarcoPoloLine Group (MPL), a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. MPL members can appoint KS WAYS as their Korea origin agent for ocean, air, and special cargo. As a full member, KS WAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms. Enquiries can be sent to info@ksways.co.',
       },
     ],
     memberTools: {
@@ -615,6 +745,11 @@ export const servicePages: ServicePage[] = [
 /** All eleven Incoterms® 2020 rules in hub order — the single source for the hub grid and the service-page strips. */
 export function incotermTerms(): IncotermTerm[] {
   return getServicePage('incoterms-korea')?.incoterms?.groups.flatMap((group) => group.terms) ?? [];
+}
+
+/** Public path of a service page: the partner network page lives under /network, the rest under /services. */
+export function servicePagePath(slug: string) {
+  return slug === 'korea-agent-network' ? `/network/${slug}` : `/services/${slug}`;
 }
 
 export function getServicePage(slug: string) {
