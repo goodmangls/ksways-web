@@ -303,7 +303,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: 'exw-pickup-korea',
     quoteServiceKey: 'exw-pickup',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     meta: {
       title: 'EXW Pickup Korea — Local Handling and Export Coordination',
       description: 'Appoint KS WAYS for EXW pickup in Korea: supplier pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
@@ -443,7 +443,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'incoterms-korea',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     meta: {
       title: 'Incoterms from Korea — EXW, FCA, FOB, CIF, DAP, DDP | KS WAYS',
       description: 'KS WAYS ships from Korea under every Incoterms® 2020 rule — EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP — and plans pickup, export handling, and handoff around where cost and risk change hands.',

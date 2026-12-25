@@ -23,7 +23,7 @@ function guideMeta(slug: string, title: string, description: string, shareDescri
 export const guidePages: GuidePage[] = [
   {
     slug: 'appoint-korea-origin-forwarder',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     published: '2026-12-23',
     meta: guideMeta(
       'appoint-korea-origin-forwarder',
@@ -130,7 +130,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'lcl-nominated-consolidator-korea',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-25',
     published: '2026-12-23',
     meta: guideMeta(
       'lcl-nominated-consolidator-korea',
