@@ -18,7 +18,7 @@ const referral = 'utm_source=ksways&utm_medium=referral';
 
 /**
  * Service card photos, shipped from public/assets/services (KS WAYS Dropbox "Unsplash_Logistics", 960px wide).
- * All free Unsplash License photos. Credits were read from each photo's Unsplash page on 2026-12-24.
+ * All free Unsplash License photos. Credits were read from each photo's Unsplash page on 2026-12-24 (Air: 2026-12-25).
  * Alt text describes only what is in the frame: no place names, no carrier or brand names.
  */
 export const servicePhotos: Record<PhotoServiceKey, ServicePhoto> = {
@@ -49,16 +49,17 @@ export const servicePhotos: Record<PhotoServiceKey, ServicePhoto> = {
     sourceUrl: `https://unsplash.com/photos/WZrmEaufAyQ?${referral}`,
   },
   air: {
-    id: 'e3pdZ99J2Uo',
-    src: '/assets/services/air-cargo-ramp.jpg',
+    // Cropped to the pallet and tug so no airline livery or advertising sign is in frame.
+    id: 'tOEUa-6GT_o',
+    src: '/assets/services/air-cargo-loading.jpg',
     width: 960,
     height: 640,
     alt: {
-      en: 'Air cargo containers on dollies and ground handling equipment on an airport ramp',
-      kr: '공항 계류장의 항공 화물 컨테이너와 지상 조업 장비',
+      en: 'Ground crew moving a wrapped air cargo pallet on a dolly beside an aircraft',
+      kr: '항공기 옆에서 지상 조업원이 포장된 항공 화물 팔레트를 옮기는 모습',
     },
     credit: 'Kent Lâm',
     creditUrl: `https://unsplash.com/@kentlam?${referral}`,
-    sourceUrl: `https://unsplash.com/photos/e3pdZ99J2Uo?${referral}`,
+    sourceUrl: `https://unsplash.com/photos/tOEUa-6GT_o?${referral}`,
   },
 };
