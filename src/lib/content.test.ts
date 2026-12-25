@@ -23,6 +23,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.en.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.en.footer.businessRegistration).toBe('Business Registration No. 196-81-01177');
     expect(homeContent.en.footer.address).toBe('RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea');
+    expect(homeContent.en.footer.branch).toEqual({ label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan, Republic of Korea'] });
     expect(homeContent.en.footer.email).toBe('info@ksways.co');
     expect(homeContent.en.footer.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.en.footer.fax).toBe('Fax +82 2 6961 5765');
@@ -141,6 +142,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.kr.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.kr.footer.businessRegistration).toBe('사업자등록번호 196-81-01177');
     expect(homeContent.kr.footer.address).toBe('RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea');
+    expect(homeContent.kr.footer.branch).toEqual({ label: '부산지점', lines: ['부산시 해운대구 센텀중앙로 97, A동 1606호'] });
     expect(homeContent.kr.footer.email).toBe('info@ksways.co');
     expect(homeContent.kr.footer.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.kr.footer.fax).toBe('Fax +82 2 6961 5765');

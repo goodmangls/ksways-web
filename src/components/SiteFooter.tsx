@@ -44,6 +44,17 @@ function FooterAddress({ address }: { address: string }) {
   );
 }
 
+function FooterBranch({ branch }: { branch: FooterCopy['branch'] }) {
+  return (
+    <p className="ks-type-body mt-3 max-w-xl text-base leading-[1.6] text-ink/72">
+      <span className="block font-bold text-ink/78">{branch.label}</span>
+      {branch.lines.map((line) => (
+        <span key={line} className="block">{line}</span>
+      ))}
+    </p>
+  );
+}
+
 export function SiteFooter({ footer }: { footer: FooterCopy }) {
   const phoneHref = `tel:${footer.phone.replace(/[^+\d]/g, '')}`;
 
@@ -92,6 +103,7 @@ export function SiteFooter({ footer }: { footer: FooterCopy }) {
             <p className="mt-1">{footer.businessRegistration}</p>
             <p className="mt-1">{footer.legal}</p>
             <FooterAddress address={footer.address} />
+            <FooterBranch branch={footer.branch} />
           </div>
           <div className="flex max-w-xl flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-1 lg:justify-end lg:text-right">
             <a href={`mailto:${footer.email}`} className="inline-flex min-h-11 items-center font-bold text-ink/78 transition hover:text-accent-text lg:justify-end">{footer.email}</a>
