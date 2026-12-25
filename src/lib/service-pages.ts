@@ -306,11 +306,11 @@ export const servicePages: ServicePage[] = [
     contentUpdated: '2026-12-23',
     meta: {
       title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-      description: 'Appoint KS WAYS for EXW pickup in Korea: supplier pickup, export clearance coordination, and handover to your nominated consolidator.',
+      description: 'Appoint KS WAYS for EXW pickup in Korea: supplier pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
       alternates: { canonical: '/services/exw-pickup-korea' },
       openGraph: {
         title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-        description: 'Appoint a Korea-side forwarder for EXW pickup, export clearance coordination, and handover to your nominated consolidator.',
+        description: 'Appoint a Korea-side forwarder for EXW pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
         url: 'https://ksways.co/services/exw-pickup-korea',
         siteName: 'KS WAYS',
         type: 'website',
@@ -319,13 +319,13 @@ export const servicePages: ServicePage[] = [
       twitter: {
         card: 'summary_large_image',
         title: 'EXW Pickup Korea — Local Handling and Export Coordination',
-        description: 'Appoint a Korea-side forwarder for EXW pickup, export clearance coordination, and handover to your nominated consolidator.',
+        description: 'Appoint a Korea-side forwarder for EXW pickup, local transport, and handover to your nominated consolidator, as agreed before booking.',
         images: [shareImage],
       },
     },
     eyebrow: 'EXW Pickup Korea',
     title: 'EXW pickup and local handling in Korea',
-    lead: 'Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated. KS WAYS reviews the supplier pickup, coordinates Korean export clearance, and hands the cargo over to your nominated consolidator or carrier, subject to exporter documentation, cargo acceptance, and the agreed scope. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can change the vehicle, the handling cost, and what is feasible, so we check them before confirming the route.',
+    lead: 'Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated. KS WAYS reviews the supplier pickup and supports the Korea-side logistics agreed in advance, such as pickup, transport, and handover to your nominated consolidator or carrier, subject to cargo acceptance and the agreed scope. KS WAYS does not act as the exporter or file the export declaration: the shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents. The pickup location, loading equipment, packaging, cargo dimensions, and stuffing plan can change the vehicle, the handling cost, and what is feasible, so we check them before confirming the route.',
     sections: [
       {
         title: 'What EXW means in practice',
@@ -336,7 +336,7 @@ export const servicePages: ServicePage[] = [
         body: 'Under EXW the buyer arranges carriage from the supplier’s premises, so the buyer can choose its own forwarder in Korea. This works alongside a consolidator or carrier the buyer has already nominated abroad: KS WAYS takes care of the Korea side up to the handover point that booking sets, and the nominated party carries on from there.',
         items: [
           'Pickup scheduling and loading review at the supplier',
-          'Korean export clearance coordination with the supplier’s documents',
+          'Exporter and declarant in Korea confirmed by the shipper and supplier',
           'Delivery to the nominated consolidator’s CFS or to the carrier',
         ],
       },
@@ -356,21 +356,20 @@ export const servicePages: ServicePage[] = [
         items: [
           'Nominated consolidator or carrier, if any',
           'Whether that party accepts the cargo',
-          'Scope: pickup, export clearance coordination, CFS delivery',
+          'Scope agreed in advance, such as pickup and CFS delivery',
           'Cost of each part, agreed before pickup',
         ],
       },
       {
         title: 'Export and import clearance are separate',
-        body: 'Korean export clearance and import clearance at destination are separate steps handled by different parties. Even when the buyer pays for export clearance under EXW, the Korean export declaration needs exporter information and commercial documents from the supplier’s side, so confirm early that the supplier will provide them. Import clearance, duties, and taxes at destination stay with the buyer or the buyer’s import broker unless agreed otherwise.',
+        body: 'Korean export clearance and import clearance at destination are separate steps handled by different parties. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents the export declaration needs; KS WAYS does not act as the exporter or file the declaration, and supports the Korea-side logistics agreed in advance, such as pickup and transport. Import clearance, duties, and taxes at destination stay with the buyer or the buyer’s import broker unless agreed otherwise.',
       },
       {
         title: 'What an EXW quote covers',
-        body: 'An EXW quote has two parts: the KS WAYS service and coordination charge, and third-party costs such as trucking, export customs brokerage, and CFS receiving. Third-party charges depend on the cargo, the pickup site, and the receiving facility, so they are confirmed once those details are known.',
+        body: 'An EXW quote shows the KS WAYS service charge separately from third-party costs such as trucking and CFS receiving. Each quote states which third-party costs are included and who bills them. Third-party charges depend on the cargo, the pickup site, and the receiving facility, so they are confirmed once those details are known.',
         items: [
-          'KS WAYS service and coordination charge',
+          'KS WAYS service charge',
           'Pickup trucking from the supplier',
-          'Export customs brokerage in Korea',
           'CFS receiving and handling at the consolidator',
           'Waiting time, special equipment, or repacking, only if needed',
         ],
@@ -422,7 +421,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         question: 'Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?',
-        answer: 'Yes. KS WAYS can review supplier pickup, Korean export clearance coordination and handover to your nominated consolidator, subject to exporter documentation, cargo acceptance and the agreed scope.',
+        answer: 'Yes. KS WAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
       },
       {
         question: 'Can KS WAYS handle EXW pickup in Korea?',
@@ -434,7 +433,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         question: 'Who handles export and import clearance under EXW?',
-        answer: 'Under EXW the buyer’s side arranges Korean export clearance, which KS WAYS coordinates using exporter information and documents from the supplier. Import clearance, duties, and taxes at destination stay with the buyer or its import broker unless agreed otherwise.',
+        answer: 'Under EXW the buyer’s side is responsible for Korean export clearance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the documents; KS WAYS does not act as the exporter or file the declaration. Import clearance, duties, and taxes at destination stay with the buyer or its import broker unless agreed otherwise.',
       },
       {
         question: 'Why can EXW pickup cost change after review?',
@@ -505,7 +504,7 @@ export const servicePages: ServicePage[] = [
         {
           family: 'E',
           title: 'Pickup at the seller’s door',
-          body: 'The buyer’s side does everything from the seller’s premises. KS WAYS reviews pickup, loading, and Korean export clearance for the overseas buyer or its forwarder.',
+          body: 'The buyer’s side does everything from the seller’s premises. KS WAYS reviews pickup and loading for the overseas buyer or its forwarder; the exporter and declarant for Korean export clearance are confirmed by the shipper and supplier.',
           terms: [
             {
               code: 'EXW',

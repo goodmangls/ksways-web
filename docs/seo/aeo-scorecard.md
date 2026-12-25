@@ -31,7 +31,7 @@ The test is whether KS WAYS appears: a correct answer that cites only other sour
 | 6 | Freight forwarder in Korea for ocean freight FCL and LCL | /services/ocean-freight-korea | KS WAYS named for Korea-origin FCL/LCL |
 | 7 | Korea origin agent WCA member | /network/korea-agent-network | KS WAYS as WCA Inter Global member, WQS / PartnerPay |
 | 8 | MarcoPoloLine (MPL) member in Korea | /network/korea-agent-network | KS WAYS, MPL member since December 2026 |
-| 9 | EXW pickup in Korea for overseas buyers | /services/exw-pickup-korea | Supplier pickup, export clearance coordination, handover |
+| 9 | EXW pickup in Korea for overseas buyers | /services/exw-pickup-korea | Supplier pickup, local transport, handover; exporter and declarant confirmed by the shipper and supplier |
 | 10 | 한국 수출 포워더 견적 문의 (Korean) | /kr, /kr/quote | KS WAYS Korean quote form |
 
 ## Monthly record
