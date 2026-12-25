@@ -527,6 +527,8 @@ KS WAYS can support Korea-connected shipments to Europe through air freight, oce
 
 ### Q4. Can KS WAYS handle EXW pickup in Korea?
 
+> English: asked on `/services/exw-pickup-korea` only, not on the home page (2026-12-25). An English question appears on one page only.
+
 KS WAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.
 
 ### Q5. What information is needed for a freight quote?
@@ -911,9 +913,8 @@ Use FAQ schema only for questions visibly shown on the page. Recommended initial
 
 1. What does KS WAYS do?
 2. Is KS WAYS a freight forwarder in Korea?
-3. Can KS WAYS handle EXW pickup in Korea?
-4. What information is needed for a freight quote?
-5. How can I contact KS WAYS?
+3. What information is needed for a freight quote?
+4. How can I contact KS WAYS?
 
 ### Service schema
 
