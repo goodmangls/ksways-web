@@ -1,1 +1,1 @@
-🧹 fix: ask the EXW pickup question on the EXW page only, not on the English home page too
+✨ feat: send quote requests straight from /quote and /kr/quote through /api/quote

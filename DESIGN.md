@@ -279,7 +279,7 @@ The palette is intentionally narrow. It should create a premium logistics contro
   | `text-dark-subtle` | white 76% | `primary`, `secondary` | 11.19 / 10.43:1 |
   | `text-dark-faint` | white 56% — **floor** | `primary`, `secondary` | 6.41 / 6.19:1 |
 
-- **Warning (`#B3261E`) / Warning Bright (`#FF8A80`) / Warning Text (`#FFB4AB`)**: Reserved for form validation errors and the mailto length notice. `Warning` is for light surfaces; the other two pair together on dark ones. These are **semantic, not brand** — never repurpose them as accents.
+- **Warning (`#B3261E`) / Warning Bright (`#FF8A80`) / Warning Text (`#FFB4AB`)**: Reserved for form validation errors, a quote that could not be confirmed as sent, and the mailto length notice. `Warning` is for light surfaces; the other two pair together on dark ones. These are **semantic, not brand** — never repurpose them as accents.
 
 ### Colors in code
 

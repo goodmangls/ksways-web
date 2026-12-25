@@ -16,6 +16,7 @@ import {
   getTransportModeOptions,
   getVisibleQuoteSections,
   isDgCargo,
+  isQuoteEmail,
   parseQuoteDraft,
   QUOTE_DRAFT_STORAGE_KEY,
   QUOTE_MAILTO_LENGTH_LIMIT,
@@ -24,10 +25,12 @@ import {
   type QuoteLocale,
   type QuoteSectionProgress,
 } from '@/lib/quote-form';
-import { quoteFormUi, type QuoteFormUi } from '@/lib/quote-form-ui';
+import { getQuoteFormUi, quoteDirectUi, quoteFormUi, type QuoteFormUi } from '@/lib/quote-form-ui';
 import { bookingUrl as defaultBookingUrl, contactEmail } from '@/lib/seo';
 import { QuoteField } from './QuoteField';
+import { QuoteSentPanel } from './QuoteSentPanel';
 import { BodyText, SectionHeading } from './Typography';
+import { useQuoteSend } from './useQuoteSend';
 
 type QuoteSectionKey = keyof QuoteFormUi['sectionLabels'];
 
@@ -38,6 +41,7 @@ const sectionAnchor = (section: QuoteSectionKey) => `quote-section-${section}`;
 const stepMarkerClass = 'inline-flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black';
 const stepMarkerDoneClass = 'bg-accent text-navy';
 const stepMarkerPendingClass = 'border border-white/24 text-white/70';
+const asideSecondaryButtonClass = 'mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/16 px-6 text-center font-black text-white transition hover:border-accent-soft/70 hover:bg-white/[.08]';
 
 function getStepStatus({ requiredTotal, requiredDone, filledCount, complete }: QuoteSectionProgress, ui: QuoteFormUi) {
   if (requiredTotal === 0) {
@@ -80,6 +84,8 @@ type QuoteFormProps = {
   locale?: QuoteLocale;
   /** 같은 탭에 저장된 초안을 불러온다(언어 전환·새로고침). ?service= 로 온 경우에는 끈다. */
   restoreDraft?: boolean;
+  /** Show "Send request", which posts to /api/quote. On only when the build has RESEND_API_KEY. */
+  directSend?: boolean;
 };
 
 export function QuoteForm({
@@ -88,9 +94,11 @@ export function QuoteForm({
   bookingUrl = defaultBookingUrl,
   locale = 'en',
   restoreDraft = false,
+  directSend = false,
 }: QuoteFormProps) {
-  const ui = quoteFormUi[locale];
-  const fields = getQuoteFormFields(locale);
+  const ui = getQuoteFormUi(locale, directSend);
+  const directUi = quoteDirectUi[locale];
+  const fields = getQuoteFormFields(locale, directSend);
   const transportModes = getTransportModeOptions(locale);
   // restoreDraft 는 QuoteFormFromSearch 만 켠다. 그 래퍼는 useSearchParams 때문에 서버에서
   // 프리렌더되지 않고(Suspense fallback 만 HTML 에 들어간다) 브라우저에서 처음 그려지므로,
@@ -102,6 +110,7 @@ export function QuoteForm({
   const [showFieldErrors, setShowFieldErrors] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
   const [emailOptionsOpen, setEmailOptionsOpen] = useState(false);
+  const { sending, sentTo, trapRef, send, reset } = useQuoteSend(locale);
   const formRef = useRef<HTMLFormElement>(null);
   const emailOptionsRef = useRef<HTMLDivElement>(null);
   const emailOptionsTriggerRef = useRef<HTMLButtonElement>(null);
@@ -113,18 +122,24 @@ export function QuoteForm({
   const sectionProgress = useMemo(() => getQuoteSectionProgress(values), [values]);
   const summaryRows = useMemo(() => getSummaryRows(values, ui, locale), [values, ui, locale]);
   const dgSelected = isDgCargo(values);
-  const missingRequiredFields = getMissingRequiredQuoteFields(values, locale);
+  const missingRequiredFields = getMissingRequiredQuoteFields(values, locale, directSend);
   const canOpenEmail = missingRequiredFields.length === 0;
   const mailtoOverLimit = href.length > QUOTE_MAILTO_LENGTH_LIMIT;
+  // Only a prepared draft can be cut off, so beside "Send request" the warning waits in the dialog.
+  const showPageLengthWarning = mailtoOverLimit && !directSend;
+  const emailMalformed = directSend && Boolean(values.emailOrPhone?.trim()) && !isQuoteEmail(values.emailOrPhone?.trim());
   const lengthWarning = ui.lengthWarning;
+  const sendLabel = sending ? directUi.sending : directUi.sendRequest;
+  const primaryLabel = directSend ? sendLabel : ui.chooseEmailApp;
 
   useEffect(() => {
     try {
-      window.sessionStorage.setItem(QUOTE_DRAFT_STORAGE_KEY, JSON.stringify(values));
+      if (sentTo) window.sessionStorage.removeItem(QUOTE_DRAFT_STORAGE_KEY);
+      else window.sessionStorage.setItem(QUOTE_DRAFT_STORAGE_KEY, JSON.stringify(values));
     } catch {
       // 저장 실패는 무시한다 — 폼은 그대로 동작한다.
     }
-  }, [values]);
+  }, [values, sentTo]);
 
   useEffect(() => {
     if (!emailOptionsOpen) {
@@ -161,21 +176,39 @@ export function QuoteForm({
   }
 
   function focusFirstMissingField() {
-    const firstMissingName = requiredQuoteFieldNames.find((name) => !values[name]?.trim());
+    const firstMissingName = requiredQuoteFieldNames.find((name) => !values[name]?.trim()) ?? (emailMalformed ? 'emailOrPhone' : undefined);
     const field = firstMissingName ? formRef.current?.querySelector<HTMLElement>(`[name="${firstMissingName}"]`) : null;
     field?.focus();
     field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  function handleChooseEmailApp(event: MouseEvent<HTMLButtonElement>) {
-    const missing = getMissingRequiredQuoteFields(values, locale);
+  /** Shows what is missing and returns false until the request can go out. */
+  function checkRequest() {
+    if (missingRequiredFields.length === 0 && !emailMalformed) return true;
 
-    if (missing.length > 0) {
-      setValidationMessage(ui.missingFields(missing.join(', ')));
-      setShowFieldErrors(true);
-      focusFirstMissingField();
-      return;
-    }
+    setValidationMessage(missingRequiredFields.length > 0 ? ui.missingFields(missingRequiredFields.join(', ')) : directUi.invalidEmail);
+    setShowFieldErrors(true);
+    focusFirstMissingField();
+    return false;
+  }
+
+  async function handleSend() {
+    if (sending || !checkRequest()) return;
+
+    setValidationMessage('');
+    setCopyStatus('');
+    if (!(await send(values))) setValidationMessage(directUi.sendFailed(contactEmail));
+  }
+
+  function handleSendAnother() {
+    setValues(initialValues);
+    setShowFieldErrors(false);
+    setCopyStatus('');
+    reset();
+  }
+
+  function handleChooseEmailApp(event: MouseEvent<HTMLButtonElement>) {
+    if (!checkRequest()) return;
 
     setCopyStatus('');
     emailOptionsTriggerRef.current = event.currentTarget;
@@ -236,6 +269,12 @@ export function QuoteForm({
     }
   }
 
+  if (sentTo) {
+    return (
+      <QuoteSentPanel address={sentTo} ui={directUi} copyLabel={ui.copySummary} copyStatus={copyStatus} onCopy={handleCopySummary} onSendAnother={handleSendAnother} />
+    );
+  }
+
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-20 sm:px-10 lg:px-14">
       {/* Below sm the form sits straight on the page: the white card, its padding and the
@@ -287,7 +326,8 @@ export function QuoteForm({
                       field={field}
                       value={values[field.name] ?? ''}
                       highlighted={dgSelected && (field.name === 'unNumber' || field.name === 'dgClass')}
-                      invalid={showFieldErrors && Boolean(field.required) && !values[field.name]?.trim()}
+                      invalid={showFieldErrors && ((Boolean(field.required) && !values[field.name]?.trim()) || (field.name === 'emailOrPhone' && emailMalformed))}
+                      errorText={field.name === 'emailOrPhone' && emailMalformed ? directUi.invalidEmail : undefined}
                       onChange={update}
                       locale={locale}
                     />
@@ -307,19 +347,26 @@ export function QuoteForm({
               {canOpenEmail ? ui.allReady : ui.fieldsLeft(missingRequiredFields.length)}
             </p>
             {validationMessage ? <p className="mt-3 text-sm font-black text-alert">{validationMessage}</p> : null}
-            {mailtoOverLimit ? (
+            {showPageLengthWarning ? (
               <p role="status" className="mt-3 rounded-2xl border border-alert/25 bg-alert/8 p-4 text-sm font-bold leading-relaxed text-alert">
                 {lengthWarning}
               </p>
             ) : null}
             <button
               type="button"
-              onClick={handleChooseEmailApp}
+              onClick={directSend ? handleSend : handleChooseEmailApp}
+              aria-disabled={sending || undefined}
               className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-ink px-6 text-center font-black text-raised transition hover:bg-accent-text"
             >
-              {ui.chooseEmailApp}
+              {primaryLabel}
             </button>
+            {directSend ? <p className="mt-3 text-xs font-semibold leading-relaxed text-ink/66">{ui.noServer(contactEmail)}</p> : null}
           </div>
+          {directSend ? (
+            <div aria-hidden="true" className="sr-only">
+              <input ref={trapRef} data-quote-trap type="text" name="ks-extra" tabIndex={-1} autoComplete="off" />
+            </div>
+          ) : null}
         </form>
 
         {/* 진행 단계·요약이 붙어 패널이 뷰포트보다 길어질 수 있다. sticky 요소가 뷰포트보다 길면
@@ -336,22 +383,28 @@ export function QuoteForm({
               {validationMessage}
             </div>
           ) : null}
-          {mailtoOverLimit ? (
+          {showPageLengthWarning ? (
             <p role="status" className="mt-4 rounded-2xl border border-warning-bright/40 bg-warning-bright/12 p-4 text-sm font-bold leading-relaxed text-warning-text">
               {lengthWarning}
             </p>
           ) : null}
           <button
             type="button"
-            onClick={handleChooseEmailApp}
+            onClick={directSend ? handleSend : handleChooseEmailApp}
+            aria-disabled={sending || undefined}
             className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-accent px-6 text-center font-black text-navy shadow-cta transition hover:scale-[1.015]"
           >
-            {ui.chooseEmailApp}
+            {primaryLabel}
           </button>
+          {directSend ? (
+            <button type="button" onClick={handleChooseEmailApp} className={asideSecondaryButtonClass}>
+              {ui.chooseEmailApp}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={handleCopySummary}
-            className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/16 px-6 text-center font-black text-white transition hover:border-accent-soft/70 hover:bg-white/[.08]"
+            className={asideSecondaryButtonClass}
           >
             {ui.copySummary}
           </button>
@@ -448,7 +501,7 @@ export function QuoteForm({
               <X aria-hidden="true" className="size-5" />
             </button>
 
-            <p className="font-mono text-xs font-black uppercase tracking-[.18em] text-accent-text">{ui.asideEyebrow}</p>
+            <p className="font-mono text-xs font-black uppercase tracking-[.18em] text-accent-text">{quoteFormUi[locale].asideEyebrow}</p>
             <h2 id="email-options-title" className="mt-3 pr-12 text-2xl font-black leading-[1.12] tracking-[-.02em]">
               {ui.dialogHeading}
             </h2>

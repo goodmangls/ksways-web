@@ -5,7 +5,7 @@ const CONTACT_EMAIL = 'info@ksways.co';
 const REQUIRED_FIELDS: Array<{ label: RegExp; value: string }> = [
   { label: /^Company name/, value: 'Acme Trading' },
   { label: /^Contact person/, value: 'Jane Lee' },
-  { label: /^Email \/ phone/, value: 'jane@acme.test' },
+  { label: /^Email/, value: 'jane@acme.test' },
   { label: /^Origin city/, value: 'Busan, KRPUS' },
   { label: /^Destination city/, value: 'Los Angeles, USLAX' },
   { label: /^Commodity/, value: 'Cosmetics' },

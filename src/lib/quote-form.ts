@@ -1,5 +1,5 @@
 import { contactEmail } from './seo';
-import { krEmail, krFieldText, krOptionLabels, krTransportModes } from './quote-form.kr';
+import { krDirectFieldText, krEmail, krFieldText, krOptionLabels, krTransportModes } from './quote-form.kr';
 
 /** 견적 폼의 화면·이메일 언어. 값은 언어와 무관하게 영어 정식값을 쓴다(quote-form.kr.ts). */
 export type QuoteLocale = 'en' | 'kr';
@@ -11,6 +11,8 @@ export type QuoteFormValues = {
   companyName?: string;
   contactName?: string;
   emailOrPhone?: string;
+  /** Only asked for when the page sends by itself; then emailOrPhone holds the email address. */
+  phone?: string;
   origin?: string;
   destination?: string;
   incoterms?: string;
@@ -113,6 +115,9 @@ export type QuoteFormField = {
   helper?: string;
   /** 입력칸 안쪽에 고정 표시하는 단위. 숫자만 입력하면 이메일 초안에 붙여 보낸다. */
   unit?: string;
+  inputMode?: 'email' | 'tel';
+  autoComplete?: 'email' | 'tel';
+  maxLength?: number;
 };
 
 export const quoteFormFields: QuoteFormField[] = [
@@ -148,10 +153,44 @@ export const quoteFormFields: QuoteFormField[] = [
 
 type QuoteSection = 'company' | 'route' | 'cargo' | 'ocean' | 'handling';
 
+// Limits of the "Send request" path; the server enforces the same numbers (quote-send.ts).
+export const QUOTE_LINE_MAX_LENGTH = 300;
+export const QUOTE_NOTE_MAX_LENGTH = 4000;
+
+// Direct sending needs an address to reply to, so the shared "Email / phone" box becomes two.
+const directFieldText = {
+  en: {
+    email: { label: 'Email', placeholder: 'e.g. jane@example.com' },
+    phone: { label: 'Phone', placeholder: 'e.g. +82 10 0000 0000' },
+    unNumberHelper: 'Leave blank for general cargo. Use this when Cargo type is DG cargo. Email the MSDS/DG declaration to us separately.',
+  },
+  kr: krDirectFieldText,
+};
+
+function toDirectFields(fields: QuoteFormField[], locale: QuoteLocale): QuoteFormField[] {
+  const text = directFieldText[locale];
+  return fields.flatMap((field): QuoteFormField[] => {
+    const limited = { ...field, maxLength: field.type === 'textarea' ? QUOTE_NOTE_MAX_LENGTH : QUOTE_LINE_MAX_LENGTH };
+    if (field.name === 'unNumber') return [{ ...limited, helper: text.unNumberHelper }];
+    if (field.name !== 'emailOrPhone') return [limited];
+    return [
+      { ...limited, ...text.email, inputMode: 'email', autoComplete: 'email' },
+      { name: 'phone', section: 'company', ...text.phone, inputMode: 'tel', autoComplete: 'tel', maxLength: QUOTE_LINE_MAX_LENGTH },
+    ];
+  });
+}
+
 /** 언어별 필드 정의. 구조(이름·섹션·필수·옵션 값)는 같고 라벨·예시·도움말만 바뀐다. */
-export function getQuoteFormFields(locale: QuoteLocale = 'en'): QuoteFormField[] {
-  if (locale === 'en') return quoteFormFields;
-  return quoteFormFields.map((field) => ({ ...field, ...krFieldText[field.name] }));
+export function getQuoteFormFields(locale: QuoteLocale = 'en', directSend = false): QuoteFormField[] {
+  const fields = locale === 'en' ? quoteFormFields : quoteFormFields.map((field) => ({ ...field, ...krFieldText[field.name] }));
+  return directSend ? toDirectFields(fields, locale) : fields;
+}
+
+const EMAIL_ADDRESS = /^[\w.!#$%&'*+/=?^`{|}~-]+@(?:[a-z\d-]+\.)+[a-z][a-z\d-]+$/i;
+
+/** One bare address: no display name, list, or line break. */
+export function isQuoteEmail(address = ''): boolean {
+  return address.length <= 254 && EMAIL_ADDRESS.test(address);
 }
 
 /** 옵션의 화면 표시. 영어는 값 그대로, 한국어는 번역이 없으면 값(컨테이너 코드 등)을 그대로 쓴다. */
@@ -197,8 +236,8 @@ export function isDgCargo(values: QuoteFormValues = {}) {
   return values.cargoNature === 'DG cargo';
 }
 
-export function getMissingRequiredQuoteFields(values: QuoteFormValues = {}, locale: QuoteLocale = 'en') {
-  const fields = getQuoteFormFields(locale);
+export function getMissingRequiredQuoteFields(values: QuoteFormValues = {}, locale: QuoteLocale = 'en', directSend = false) {
+  const fields = getQuoteFormFields(locale, directSend);
   return requiredQuoteFieldNames
     .filter((name) => !value(values, name))
     .map((name) => fields.find((field) => field.name === name)?.label ?? name);
@@ -244,7 +283,7 @@ export function formatQuoteFieldValue(values: QuoteFormValues, key: keyof QuoteF
 }
 
 // 섹션 헤더는 값 유무와 무관하게 항상 유지한다 — 수신 팀이 익숙한 골격 보존 (2026-07-12 확정).
-const quoteEmailSections: Array<{ title: string; fields: Array<[keyof QuoteFormValues, string]> }> = [
+const quoteEmailSections: Array<{ title: string; fields: Array<[Exclude<keyof QuoteFormValues, 'phone'>, string]> }> = [
   {
     title: '[Company / Contact]',
     fields: [
@@ -307,6 +346,8 @@ const optionFieldNames = new Set<keyof QuoteFormValues>(['transportMode', 'shipm
 
 function formatEmailValue(values: QuoteFormValues, key: keyof QuoteFormValues, locale: QuoteLocale) {
   const formatted = formatQuoteFieldValue(values, key);
+  // One "Email / phone" line in both modes: the quote ledger (ksways-workspace) reads that label.
+  if (key === 'emailOrPhone') return [formatted, value(values, 'phone')].filter(Boolean).join(' / ');
   return optionFieldNames.has(key) ? getQuoteOptionLabel(formatted, locale) : formatted;
 }
 
@@ -330,7 +371,7 @@ export function isQuoteMailtoOverLimit(values: QuoteFormValues = {}, locale: Quo
   return buildQuoteMailto(values, locale).length > QUOTE_MAILTO_LENGTH_LIMIT;
 }
 
-function buildQuoteEmailDraft(values: QuoteFormValues, locale: QuoteLocale) {
+export function buildQuoteEmailDraft(values: QuoteFormValues, locale: QuoteLocale) {
   if (locale === 'kr') {
     const company = value(values, 'companyName') || krEmail.fallbackCompany;
     return { subject: `${krEmail.subjectPrefix} — ${company}`, body: buildQuoteEmailText(values, locale) };
@@ -363,10 +404,12 @@ export function buildQuoteOutlookComposeUrl(values: QuoteFormValues = {}, locale
 }
 
 // 언어 전환(/quote ↔ /kr/quote)·새로고침 사이에 입력을 이어 주는 탭 단위 임시 저장.
-// sessionStorage 라 탭을 닫으면 사라지고, 서버나 외부로 보내지 않는다.
+// sessionStorage 라 탭을 닫으면 사라지고, 저장만으로는 어디에도 보내지 않는다.
 export const QUOTE_DRAFT_STORAGE_KEY = 'ksways:quote-draft';
 
-const draftKeys = new Set<string>(['transportMode', 'enquiryContext', ...quoteFormFields.map((field) => field.name)]);
+/** Every value a request can carry, including the ones that are not regular form fields. */
+export const quoteFieldNames: ReadonlyArray<keyof QuoteFormValues> = ['transportMode', 'enquiryContext', 'phone', ...quoteFormFields.map((field) => field.name)];
+const draftKeys = new Set<string>(quoteFieldNames);
 
 /** 저장된 초안에서 알려진 필드의 문자열 값만 꺼낸다. 깨진 값은 버린다. */
 export function parseQuoteDraft(raw: string | null): QuoteFormValues | null {

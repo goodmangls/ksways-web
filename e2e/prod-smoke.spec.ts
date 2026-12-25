@@ -39,7 +39,7 @@ test('production quote form hydrates and can open the email handoff dialog', asy
 
   await page.getByLabel(/^Company name/).fill('Canary Co');
   await page.getByLabel(/^Contact person/).fill('Canary');
-  await page.getByLabel(/^Email \/ phone/).fill('canary@example.test');
+  await page.locator('[name="emailOrPhone"]').fill('canary@example.test');
   await page.getByLabel(/^Origin city/).fill('Busan');
   await page.getByLabel(/^Destination city/).fill('Los Angeles');
   await page.getByLabel(/^Commodity/).fill('Samples');
