@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import nextConfig, { buildContentSecurityPolicy } from '../next.config';
 import sitemap from '@/app/sitemap';
 import { homeSeo, shareImage } from '@/lib/seo';
+import { guidePages } from '@/lib/guide-pages';
 import { servicePages } from '@/lib/service-pages';
 import { homeContent } from '@/lib/content';
 
@@ -45,6 +46,7 @@ function copyStrings(): { path: string; value: string }[] {
   };
   walk(homeContent, 'homeContent');
   walk(servicePages, 'servicePages');
+  walk(guidePages, 'guidePages');
   return out;
 }
 
@@ -197,7 +199,7 @@ describe('site quality hardening', () => {
       expect(homeSeo[locale].openGraph?.images).toEqual([shareImage]);
     }
 
-    for (const page of servicePages) {
+    for (const page of [...servicePages, ...guidePages]) {
       expect(page.meta.twitter, `${page.slug} twitter metadata`).toMatchObject({ card: 'summary_large_image', images: [shareImage] });
     }
   });
@@ -224,7 +226,7 @@ describe('site quality hardening', () => {
 
     expect(enLayout).toContain('lang="en"');
     expect(krLayout).toContain('lang="ko-KR"');
-    expect(rootDocument).toContain('<html lang={lang}>');
+    expect(rootDocument).toContain('<html lang={lang} suppressHydrationWarning>');
     for (const source of [enLayout, krLayout, rootDocument]) {
       expect(source).not.toContain('next/headers');
     }
@@ -241,7 +243,8 @@ describe('site quality hardening', () => {
     expect(urls).toContain('https://ksways.co/quote');
     expect(urls).toContain('https://ksways.co/network/korea-agent-network');
     expect(urls.some((url) => url.includes('/services/'))).toBe(true);
-    expect(entries.length).toBe(3 + servicePages.length);
+    expect(urls).toContain('https://ksways.co/kr/quote');
+    expect(entries.length).toBe(4 + servicePages.length + guidePages.length);
 
     const home = entries.find((entry) => entry.url === 'https://ksways.co');
     expect(home?.priority).toBe(1);

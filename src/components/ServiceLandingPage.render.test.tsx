@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { guidePages } from '@/lib/guide-pages';
 import { getServicePage, incotermTerms, servicePages } from '@/lib/service-pages';
 import { homeFaqs } from '@/lib/seo';
 import { ServiceLandingPage } from './ServiceLandingPage';
@@ -48,7 +49,7 @@ describe('ServiceLandingPage render', () => {
     // EXW 에서 적재·수출통관이 매수인 몫이라는 점이 이 페이지가 존재하는 이유 — 출처 판본을 명시
     expect(document.body.textContent).toContain('Incoterms® 2020 EXW');
     // DAT 는 2020 에서 DPU 로 대체됨 — 2010 차트에서 베껴 오면 잡는다
-    const allCopy = JSON.stringify(servicePages);
+    const allCopy = JSON.stringify([...servicePages, ...guidePages]);
     expect(allCopy).not.toMatch(/\bDAT\b|Incoterms(®)? 2010/);
   });
 
@@ -153,7 +154,14 @@ describe('ServiceLandingPage render', () => {
     expect(screen.getByText('Partner confidence')).toBeInTheDocument();
     expect(screen.getByText(airFreight.checklistTitle)).toBeInTheDocument();
     expect(screen.getByText(airFreight.faqs[0].question)).toBeInTheDocument();
-    expect(container.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(2);
+    const types = [...container.querySelectorAll('script[type="application/ld+json"]')].map((node) => JSON.parse(node.textContent ?? '{}'));
+    expect(types.map((schema) => schema['@type'])).toEqual(['Service', 'BreadcrumbList', 'FAQPage']);
+    // Visible crumb Services → schema Home › Services › page, every item with a URL.
+    expect(types[1].itemListElement.map((item: { name: string; item: string }) => [item.name, item.item])).toEqual([
+      ['Home', 'https://ksways.co'],
+      ['Services', 'https://ksways.co/#services'],
+      [airFreight.eyebrow, 'https://ksways.co/services/air-freight-korea'],
+    ]);
   });
 
   it('links the quote CTA to the plain quote route by default', () => {
@@ -168,5 +176,25 @@ describe('ServiceLandingPage render', () => {
     render(<ServiceLandingPage page={specialCargo} basePath="services" />);
 
     expect(within(screen.getByRole('banner')).getByRole('link', { name: 'Get a Quote' })).toHaveAttribute('href', '/quote?service=special-cargo');
+  });
+
+  it('renders a guide as an article: Article, breadcrumb and FAQ schema, a plain Guides crumb, and no Service claim', () => {
+    for (const guide of guidePages) {
+      const { container } = render(<ServiceLandingPage page={guide} basePath="guides" />);
+      const schemas = [...container.querySelectorAll('script[type="application/ld+json"]')].map((node) => JSON.parse(node.textContent ?? '{}'));
+
+      expect(schemas.map((schema) => schema['@type'])).toEqual(['Article', 'BreadcrumbList', 'FAQPage']);
+      expect(schemas[0]).toMatchObject({ headline: guide.title, datePublished: guide.published, dateModified: guide.contentUpdated });
+      expect(schemas[0].publisher['@id']).toBe('https://ksways.co/#organization');
+      // "Guides" has no page, so the schema trail is Home › guide.
+      expect(schemas[1].itemListElement.map((item: { item: string }) => item.item)).toEqual(['https://ksways.co', `https://ksways.co/guides/${guide.slug}`]);
+      expect(schemas[2].mainEntity).toHaveLength(guide.faqs.length);
+      const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
+      expect(within(breadcrumb).getByText('Guides')).toBeInTheDocument();
+      expect(within(breadcrumb).queryByRole('link')).toBeNull();
+      expect(screen.getByRole('link', { name: 'See our services' })).toHaveAttribute('href', '/#services');
+      expect(within(screen.getByRole('complementary', { name: 'Related pages' })).getAllByRole('link')).toHaveLength(guide.related!.length);
+      cleanup();
+    }
   });
 });

@@ -7,6 +7,8 @@ import type { ReactNode } from 'react';
 // - 카드·열 제목: heading-pillar 22px·800·행간 1.2 / heading-card 24px·900·행간 1.12
 // - 본문: body-lg 18px 행간 1.65 · body-md 16px 행간 1.6, 폭 34em — 크기를 부모에서 상속하지 않고 직접 지정
 // - 보조 텍스트는 불투명도 토큰만: text-subtle ink 76% · text-dark-subtle white 76%
+// - 톤: `themed`(기본)는 라이트/다크 테마를 따르는 ink 토큰, `inverse` 는 테마와 무관하게
+//   늘 어두운 섬(네트워크 띠·문의 카드·견적 요약)의 흰 글자
 //
 // 한국어 값(행간 1.8 / 1.75, 제목 1.22, 폭 36em, 완만한 자간)은 여기서 고르지 않는다.
 // `ks-type-*` · `ks-measure` 훅 클래스를 붙여 두면 globals.css 의 `:lang(ko)` 규칙이 /kr 에서 덮는다.
@@ -35,13 +37,13 @@ export const cardHeadingSizes = {
 export const bodyTextVariants = {
   /** body-lg — 섹션 본문·리드. */
   lg: {
-    onLight: 'ks-type-body-lg text-lg leading-[1.65] text-navy/76',
-    onDark: 'ks-type-body-lg text-lg leading-[1.65] text-white/76',
+    themed: 'ks-type-body-lg text-lg leading-[1.65] text-ink/76',
+    inverse: 'ks-type-body-lg text-lg leading-[1.65] text-white/76',
   },
   /** body-md — 카드·FAQ 답변·행 설명. */
   md: {
-    onLight: 'ks-type-body text-base leading-[1.6] text-navy/76',
-    onDark: 'ks-type-body text-base leading-[1.6] text-white/76',
+    themed: 'ks-type-body text-base leading-[1.6] text-ink/76',
+    inverse: 'ks-type-body text-base leading-[1.6] text-white/76',
   },
 } as const;
 
@@ -51,7 +53,7 @@ export const bodyMeasures = {
   narrow: 'max-w-[26em]',
 } as const;
 
-export type TextTone = 'onLight' | 'onDark';
+export type TextTone = 'themed' | 'inverse';
 
 function cx(...classes: Array<string | false | undefined>) {
   return classes.filter(Boolean).join(' ');
@@ -97,6 +99,6 @@ type BodyTextProps = {
   className?: string;
 };
 
-export function BodyText({ children, size = 'lg', tone = 'onLight', measure, as: Tag = 'p', className }: BodyTextProps) {
+export function BodyText({ children, size = 'lg', tone = 'themed', measure, as: Tag = 'p', className }: BodyTextProps) {
   return <Tag className={cx(className, measure && bodyMeasures[measure], bodyTextVariants[size][tone])}>{children}</Tag>;
 }

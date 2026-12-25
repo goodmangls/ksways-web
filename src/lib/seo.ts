@@ -6,7 +6,16 @@ export const siteUrl = 'https://ksways.co';
 // by KS WAYS on 2026-11-01. `brandName` stays the public-facing name.
 export const companyName = 'KSWAYS CO.,LTD.';
 export const businessRegistrationNumber = '196-81-01177';
+
+/** Date the company was incorporated (owner confirmed 2026-12-25). Company age, not industry experience. */
+export const foundingDate = '2018-03-19';
 export const brandName = 'KS WAYS';
+/**
+ * Short company name for structured data only (owner decision 2026-12-24): the Organization is named
+ * by its registered entity, `KSWAYS CO.,LTD.`, with `KSWAYS` as the short form. Visible copy keeps
+ * the brand spelling `KS WAYS`, which stays in alternateName so the two can be matched.
+ */
+export const companyShortName = 'KSWAYS';
 export const contactEmail = 'info@ksways.co';
 export const contactTelephone = '+82 2 6961 5778';
 export const contactFax = '+82 2 6961 5765';
@@ -88,7 +97,7 @@ export const homeSeo: Record<Locale, Metadata> = {
   },
   kr: {
     title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.',
+    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.',
     alternates: {
       canonical: '/kr',
       languages: {
@@ -131,10 +140,6 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
       answer: 'Yes. KS WAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
     },
     {
-      question: 'Can KS WAYS handle EXW pickup in Korea?',
-      answer: 'KS WAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.',
-    },
-    {
       question: 'Which Incoterms does KS WAYS handle from Korea?',
       answer: 'KS WAYS can review Korea-origin shipments under all eleven Incoterms® 2020 rules: EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP. Overseas buyers can nominate KS WAYS under EXW, FCA, or FOB; Korean exporters can book with KS WAYS under C and D rules. DDP is reviewed case by case with destination partners.',
     },
@@ -150,7 +155,7 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
   kr: [
     {
       question: 'KS WAYS는 어떤 회사인가요?',
-      answer: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상 Industry Experience를 기반으로 합니다.',
+      answer: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력을 기반으로 합니다.',
     },
     {
       question: 'KS WAYS는 WCA 회원 물류회사인가요?',
@@ -175,21 +180,68 @@ export const homeFaqs: Record<Locale, FaqItem[]> = {
   ],
 };
 
+/** One node id for the company, shared by the en and kr home pages and referenced from every other page. */
+export const organizationId = `${siteUrl}/#organization`;
+
+/** Registered office as shown in the site footer. Only verified addresses go here. */
+export const registeredOffice = {
+  '@type': 'PostalAddress',
+  streetAddress: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu',
+  addressLocality: 'Seoul',
+  postalCode: '07566',
+  addressCountry: 'KR',
+} as const;
+
+/** Busan branch as shown in the site footer (owner confirmed 2026-12-25). No postal code until the owner gives one. */
+export const busanBranchAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: '#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu',
+  addressLocality: 'Busan',
+  addressCountry: 'KR',
+} as const;
+
+const organizationLogo = {
+  '@type': 'ImageObject',
+  url: `${siteUrl}/assets/ksways-logo-color.png`,
+  width: 1127,
+  height: 407,
+} as const;
+
+/**
+ * A reference to the Organization node. The full node is only emitted on the home pages, so other
+ * pages repeat name and url next to the @id rather than relying on a bare cross-page reference.
+ */
+export function organizationRef() {
+  return { '@type': 'Organization', '@id': organizationId, name: companyName, url: siteUrl } as const;
+}
+
 export function organizationJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': organizationId,
     name: companyName,
     legalName: companyName,
+    alternateName: [companyShortName, brandName],
     taxID: businessRegistrationNumber,
-    alternateName: brandName,
+    foundingDate,
     url: siteUrl,
+    logo: organizationLogo,
+    image: organizationLogo.url,
+    address: registeredOffice,
+    department: [{ '@type': 'Organization', name: `${companyName} Busan Branch`, address: busanBranchAddress }],
     email: contactEmail,
     telephone: contactTelephone,
     faxNumber: contactFax,
+    // Network memberships stated on the site. sameAs (social or directory profiles) stays out until
+    // the owner confirms the URLs.
+    memberOf: [
+      { '@type': 'Organization', name: 'WCA Inter Global', url: 'https://www.wcaworld.com' },
+      { '@type': 'Organization', name: 'MarcoPoloLine Group (MPL)', url: 'https://www.marcopololine.com' },
+    ],
     description:
       locale === 'kr'
-        ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상 Industry Experience를 기반으로 합니다.'
+        ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.'
         : 'KS WAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     areaServed: 'Worldwide',
     knowsAbout: [
@@ -226,17 +278,35 @@ export function serviceJsonLd({ name, description, url }: { name: string; descri
     '@type': 'Service',
     name,
     description,
-    provider: {
-      '@type': 'Organization',
-      name: companyName,
-      alternateName: brandName,
-      url: siteUrl,
-      email: contactEmail,
-      telephone: contactTelephone,
-      faxNumber: contactFax,
-    },
+    provider: organizationRef(),
     areaServed: 'Worldwide',
     url,
     serviceType: name,
+  };
+}
+
+/** BreadcrumbList for a detail page. Every item but the last needs a URL, so pages without an index stop at Home. */
+export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })),
+  };
+}
+
+export function articleJsonLd({ headline, description, url, datePublished, dateModified }: { headline: string; description: string; url: string; datePublished: string; dateModified: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    // No per-guide image yet. The company logo is not a representative article image, so it stays in
+    // publisher.logo only and image is left out until each guide has its own picture.
+    datePublished,
+    dateModified,
+    author: organizationRef(),
+    publisher: { ...organizationRef(), logo: organizationLogo },
   };
 }

@@ -65,4 +65,43 @@ describe('KS WAYS service and network page content', () => {
     expect(visibleCopy).not.toContain('English-first');
     expect(visibleCopy).not.toContain('translation friction');
   });
+
+  it('answers the overseas buyer’s EXW questions on the EXW page, conditionally and without promises', () => {
+    const page = getServicePage('exw-pickup-korea');
+    expect(page).toBeDefined();
+    if (!page) return;
+
+    const titles = page.sections.map((section) => section.title);
+    expect(titles).toEqual(expect.arrayContaining(['Appointing a forwarder in Korea', 'Already have an LCL booking?', 'Not booked yet?', 'Export and import clearance are separate', 'What an EXW quote covers']));
+    // The direct answer comes first: splitLead puts the first sentence beside the H1 and the Service JSON-LD uses the lead.
+    expect(page.lead.split(/(?<=\.)\s+/)[0]).toMatch(/^Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW/);
+
+    // The buyer's question and the agreed answer, word for word (SEO/AEO brief 2026-12-23).
+    expect(page.faqs[0]).toEqual({
+      question: 'Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?',
+      answer: 'Yes. KS WAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
+    });
+    expect(page.sections.find((section) => section.title === 'Already have an LCL booking?')?.body).toContain('do not make a second booking');
+    expect(page.checklist).toEqual(expect.arrayContaining(['Commercial invoice', 'Packing list', 'Exporter (supplier) details for the export declaration', 'Consolidator booking number and CFS details, if booked']));
+    expect(page.quoteServiceKey).toBe('exw-pickup');
+    expect(page.related?.map((link) => link.href)).toContain('/services/incoterms-korea');
+
+    const visibleCopy = JSON.stringify(page);
+    // KS WAYS coordinates export clearance; it is not stated that KS WAYS itself files or clears (owner to confirm).
+    expect(visibleCopy).not.toMatch(/KS WAYS (clears|files|guarantees)/i);
+    expect(visibleCopy).not.toMatch(/guarantee|cheapest|risk-free|lowest rate/i);
+    // Fee split is described, but no price and no 'at cost' billing claim, which the owner has not confirmed.
+    expect(visibleCopy).not.toMatch(/[$₩€]|USD|KRW|at cost/i);
+    expect(visibleCopy).not.toContain('China');
+    expect(visibleCopy).not.toContain('Japan');
+  });
+
+  it('compares EXW and FCA on the Incoterms hub without telling the reader which to choose', () => {
+    const page = getServicePage('incoterms-korea');
+    const section = page?.sections.find((item) => item.title === 'EXW or FCA from Korea');
+    expect(section?.body).toContain('commercial decision between buyer and seller');
+    expect(section?.items).toEqual(expect.arrayContaining([expect.stringContaining('Korean export clearance — EXW: buyer’s side · FCA: seller')]));
+    expect(JSON.stringify(section)).not.toMatch(/should use|we recommend|use FCA instead/i);
+    expect(page?.faqs.map((faq) => faq.question)).toContain('What is the difference between EXW and FCA for a shipment from Korea?');
+  });
 });

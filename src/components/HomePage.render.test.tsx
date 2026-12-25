@@ -3,7 +3,24 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it } from 'vitest';
 import { homeContent } from '@/lib/content';
 import { getHeroSlides } from '@/lib/hero-slides';
+import { servicePhotos } from '@/lib/service-photos';
 import { HomePage } from './HomePage';
+
+// 마크마다 두 판이 HTML 에 함께 있고 CSS 가 하나만 보인다(jsdom 은 CSS 를 적용하지 않는다):
+// 라이트 테마는 진한 단색판(-dark.svg), 다크 테마는 흰색 단색판(-white.svg). 둘 다 같은 대체 텍스트·크기.
+// 공식 컬러판은 쓰지 않는다(2026-12-19·12-23 사용자 결정). 라이트 판을 돌려준다.
+function themedMark(scope: HTMLElement, name: string, file: string): HTMLElement {
+  const variants = within(scope).getAllByRole('img', { name });
+  expect(variants).toHaveLength(2);
+  const [light, dark] = variants;
+  expect(light.getAttribute('src')).toContain(`/assets/${file}-dark.svg`);
+  expect(light.className).toContain('ks-light-only');
+  expect(dark.getAttribute('src')).toContain(`/assets/${file}-white.svg`);
+  expect(dark.className).toContain('ks-dark-only');
+  expect(dark.getAttribute('width')).toBe(light.getAttribute('width'));
+  expect(dark.getAttribute('height')).toBe(light.getAttribute('height'));
+  return light;
+}
 
 describe('HomePage render smoke', () => {
   afterEach(cleanup);
@@ -13,7 +30,9 @@ describe('HomePage render smoke', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(homeContent.en.hero.headline.trim().slice(0, 12));
     expect(container.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(2);
-    expect(container.querySelectorAll('img[src*="images.unsplash.com"], img[srcset*="images.unsplash.com"]').length).toBeGreaterThan(0);
+    // Hero photos ship from public/assets/hero; the home page hotlinks nothing from Unsplash.
+    expect(container.querySelectorAll('img[src*="images.unsplash.com"], img[srcset*="images.unsplash.com"]')).toHaveLength(0);
+    expect(container.querySelectorAll('img.ks-hero-bg-slide[src*="%2Fassets%2Fhero%2F"], img.ks-hero-bg-slide[src^="/assets/hero/"]').length).toBe(getHeroSlides().length);
   });
 
   it('renders Korean copy on the kr locale', () => {
@@ -42,12 +61,20 @@ describe('HomePage render smoke', () => {
 
       // 첫 화면에서 회원 자격이 보이도록 히어로 실적 띠의 텍스트 대신 공식 마크를 쓴다
       const proofStrip = container.querySelector('dl[aria-label="Key proof points"]') as HTMLElement;
-      const interGlobal = within(proofStrip).getByRole('img', { name: wcaMark.label });
-      const mpl = within(proofStrip).getByRole('img', { name: mplMark.label });
-      // 어두운 면에서는 KS WAYS 로고처럼 흰색 단색판을 쓴다(판 없음)
-      expect(interGlobal.getAttribute('src')).toContain('/assets/wca-inter-global-badge-white.svg');
-      expect(mpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
+      const interGlobal = themedMark(proofStrip, wcaMark.label, 'wca-inter-global-badge');
+      const mpl = themedMark(proofStrip, mplMark.label, 'mpl-logo');
       expect(within(proofStrip).getByText(membership.label)).toBeInTheDocument();
+
+      // 마크는 각 네트워크 공식 사이트로 새 탭에서 연결한다
+      const expectExternalLink = (img: HTMLElement, href: string) => {
+        const link = img.closest('a')!;
+        expect(link).not.toBeNull();
+        expect(link.getAttribute('href')).toBe(href);
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      };
+      expectExternalLink(interGlobal, 'https://www.wcaworld.com');
+      expectExternalLink(mpl, 'https://www.marcopololine.com');
 
       // WCA 가 먼저, 두 마크는 같은 높이(동등 노출)
       expect(interGlobal.compareDocumentPosition(mpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -57,7 +84,7 @@ describe('HomePage render smoke', () => {
 
       // Say It Once — 네트워크 섹션에는 다시 붙이지 않는다
       expect(document.getElementById('network')!.querySelector('img[src*="wca-inter-global-badge"], img[src*="mpl-logo"]')).toBeNull();
-      expect(container.querySelectorAll('img[src*="wca-inter-global-badge"]')).toHaveLength(1);
+      expect(container.querySelectorAll('img.ks-light-only[src*="wca-inter-global-badge"]')).toHaveLength(1);
 
       // 푸터는 모든 페이지에 붙으므로 WCA 는 인지도가 높은 WCAworld 상위 브랜드, 그다음 MPL
       const footer = screen.getByRole('contentinfo');
@@ -66,10 +93,10 @@ describe('HomePage render smoke', () => {
         en: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
         kr: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
       }[locale];
-      const wcaWorld = within(footer).getByRole('img', { name: footerMarkNames.wcaWorld });
-      const footerMpl = within(footer).getByRole('img', { name: footerMarkNames.mpl });
-      expect(wcaWorld.getAttribute('src')).toContain('/assets/wcaworld-logo-white.svg');
-      expect(footerMpl.getAttribute('src')).toContain('/assets/mpl-logo-white.svg');
+      const wcaWorld = themedMark(footer, footerMarkNames.wcaWorld, 'wcaworld-logo');
+      const footerMpl = themedMark(footer, footerMarkNames.mpl, 'mpl-logo');
+      expectExternalLink(wcaWorld, 'https://www.wcaworld.com');
+      expectExternalLink(footerMpl, 'https://www.marcopololine.com');
       expect(wcaWorld.compareDocumentPosition(footerMpl) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       cleanup();
     }
@@ -111,13 +138,37 @@ describe('HomePage render smoke', () => {
     // globals.css의 ks-hero-bg-cycle keyframes가 실제로 적용될 슬라이드 요소
     expect(container.querySelectorAll('img.ks-hero-bg-slide').length).toBe(getHeroSlides().length);
 
-    const credits = screen.getAllByText(/^Unsplash\+?$/);
+    const heroFigure = container.querySelector('img.ks-hero-bg-slide')!.closest('figure') as HTMLElement;
+    const credits = within(heroFigure).getAllByText(/^Unsplash\+?$/);
     expect(credits.length).toBe(getHeroSlides().length);
     credits.forEach((credit) => {
       const link = credit.closest('a');
       expect(link?.getAttribute('href')).toContain('unsplash.com');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     });
+  });
+
+  it('shows FCL, LCL and Air as photo cards and the rest as a secondary group, in both locales', () => {
+    for (const locale of ['en', 'kr'] as const) {
+      render(<HomePage locale={locale} copy={homeContent[locale]} />);
+      const services = document.getElementById('services')!;
+      const copy = homeContent[locale].operating;
+
+      for (const service of copy.services) {
+        // Each card's link is named by its title alone, not by the photo alt or body copy.
+        const link = within(services).getByRole('link', { name: service.href.startsWith('http') ? new RegExp(`^${service.title}`) : service.title });
+        expect(link).toHaveAttribute('href', service.href);
+      }
+      for (const key of ['fcl', 'lcl', 'air'] as const) {
+        const img = within(services).getByRole('img', { name: servicePhotos[key].alt[locale] });
+        expect(img.getAttribute('src')).toContain(servicePhotos[key].src);
+        expect(within(services).getByRole('link', { name: servicePhotos[key].credit })).toHaveAttribute('href', servicePhotos[key].creditUrl);
+      }
+      // Secondary cards carry icons, not photos.
+      expect(within(services).getAllByRole('img')).toHaveLength(3);
+      expect(within(services).getByRole('heading', { name: copy.moreHeading })).toBeInTheDocument();
+      cleanup();
+    }
   });
 
   it('lets visitors pause and resume the hero slideshow (WCAG 2.2.2)', () => {
