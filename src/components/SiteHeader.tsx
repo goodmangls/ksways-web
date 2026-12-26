@@ -8,7 +8,7 @@ type Props = {
   nav: HomeCopy['nav'];
   /** The locale's homepage: the logo target and the base for section links. */
   homeHref: '/' | '/kr';
-  /** Where the language pill goes. There are no Korean subpages yet, so English subpages point at `/kr`. */
+  /** Where the language pill goes. The same page in the other language, or `/kr` when an English page has no Korean twin (`koreanTwinPath`). */
   toggleHref: string;
   quoteHref: string;
   /** On the homepage section links stay in-page (`#services`); elsewhere they go back to it (`/#services`). */

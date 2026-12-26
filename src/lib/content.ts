@@ -281,8 +281,8 @@ export const homeContent: Record<Locale, HomeCopy> = {
       moreHeading: '그 밖의 서비스',
       photoCredits: '사진',
       services: [
-        { key: 'fcl', tier: 'core', title: 'FCL 해상 운송', body: '한국발 컨테이너 단위 화물의 부킹, 운송사 조율, 적입 검토, 파트너 인계.', href: '/services/ocean-freight-korea' },
-        { key: 'lcl', tier: 'core', title: 'LCL 해상 운송', body: '컨테이너 한 대에 못 미치는 소량 화물의 해상 운송. 부킹 전에 화물 정보를 검토하고 도착지 파트너에게 명확히 인계합니다.', href: '/services/ocean-freight-korea' },
+        { key: 'fcl', tier: 'core', title: 'FCL 해상 운송', body: '한국발 컨테이너 단위 화물의 부킹, 운송사 조율, 적입 검토, 파트너 인계.', href: '/kr/services/ocean-freight-korea' },
+        { key: 'lcl', tier: 'core', title: 'LCL 해상 운송', body: '컨테이너 한 대에 못 미치는 소량 화물의 해상 운송. 부킹 전에 화물 정보를 검토하고 도착지 파트너에게 명확히 인계합니다.', href: '/kr/services/ocean-freight-korea' },
         { key: 'air', tier: 'core', title: '항공 운송', body: '긴급·고가·시간 민감 화물을 위한 라우팅, 견적 필수정보 확인, 마일스톤 후속관리.', href: '/services/air-freight-korea' },
         { key: 'special', tier: 'more', title: '특수 화물', body: 'DG, 신선화물, 오버사이즈, 고가화물, 프로젝트 제약조건을 케이스별로 검토합니다.', href: '/services/special-cargo-korea' },
         { key: 'incoterms', tier: 'more', title: '인코텀즈·픽업', body: 'EXW·FCA·FOB·CIF·DAP·DDP 등 어떤 조건이든 비용과 위험이 넘어가는 지점을 먼저 확인하고, 픽업·적입·인계를 계획합니다.', href: '/services/incoterms-korea' },
@@ -347,7 +347,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         {
           title: '서비스',
           links: [
-            { label: '해상 운송', href: '/services/ocean-freight-korea' },
+            { label: '해상 운송', href: '/kr/services/ocean-freight-korea' },
             { label: '항공 운송', href: '/services/air-freight-korea' },
             { label: '특수 화물', href: '/services/special-cargo-korea' },
             { label: '인코텀즈별 수출', href: '/services/incoterms-korea' },

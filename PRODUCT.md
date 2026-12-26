@@ -35,8 +35,8 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - `/quote`, a structured form with two ways out. The visitor's own email app (`mailto:`) is always there. When `RESEND_API_KEY` is set, a "Send request" button also emails the request to `info@ksways.co` from the page. Nothing is stored on the site either way, and the sidebar summarises what has been entered.
   - Google Meet or Cal.com consultations. The schedule CTAs link to the Cal.com booking page set in `NEXT_PUBLIC_KSWAYS_BOOKING_URL` (opens in a new tab). A Cal.com floating booking button (bottom-right, popup) also appears on every page when that URL is a cal.com link; its script loads after the page load event. Without the URL they open a prefilled meeting-request email and no Cal.com script loads.
   - No live chat. Intercom was removed in 2026-11 (about 2–3 conversations a month over six months).
-- Routes: `/`, `/kr`, `/quote`, `/kr/quote`, `/privacy`, `/kr/privacy`, `/services/{air-freight,ocean-freight,special-cargo,exw-pickup,incoterms}-korea`, `/network/korea-agent-network`, `/guides/{appoint-korea-origin-forwarder,lcl-nominated-consolidator-korea,ship-korean-cosmetics-overseas}`. Planned: Korean service pages (see below) and, from COPY.md, a cross-border service page, an insights pillar page and a contact page.
-- Language: English is the primary and `x-default`. Korean lives at `/kr`. Only the homepage, the quote form and the privacy policy are in Korean today. Korean service pages for Korean shippers will be built (owner decision 2026-12-26, no date set).
+- Routes: `/`, `/kr`, `/quote`, `/kr/quote`, `/privacy`, `/kr/privacy`, `/services/{air-freight,ocean-freight,special-cargo,exw-pickup,incoterms}-korea`, `/network/korea-agent-network`, `/kr/services/ocean-freight-korea`, `/guides/{appoint-korea-origin-forwarder,lcl-nominated-consolidator-korea,ship-korean-cosmetics-overseas}`. Planned: more Korean service pages (see below) and, from COPY.md, a cross-border service page, an insights pillar page and a contact page.
+- Language: English is the primary and `x-default`. Korean lives at `/kr`. The homepage, the quote form, the privacy policy and the ocean export page are in Korean today. Korean service pages are written for Korean shippers, not translated from the English pages (owner decision 2026-12-26); the ocean page is the first, the others have no date.
 
 ## Capabilities and Constraints
 
@@ -51,7 +51,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - Never use MLM, network marketing, passive income, guaranteed savings, cheapest rate, risk-free, or anything that reads as recruitment or a financial promise.
   - Don't promise outcomes that depend on carriers, customs or third parties.
 - **Brand spelling:** "KSWAYS", one word (legal name KSWAYS CO.,LTD., 사업자등록번호 196-81-01177).
-- **Open decision:** how the English subpages' language toggle should resolve until the Korean service pages exist, and which service page gets a Korean version first.
+- **Open decision:** which service page gets a Korean version next. Until a page has one, its language toggle goes to `/kr`.
 
 ## Brand Commitments
 

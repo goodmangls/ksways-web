@@ -4,6 +4,7 @@ import { BodyText } from './Typography';
 // 44px target; the negative margin keeps the text on the line of its row label.
 const linkClass = '-my-2.5 inline-flex min-h-11 items-center font-bold text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition hover:decoration-ink';
 const cellTextClass = 'ks-type-body text-sm leading-[1.6] [overflow-wrap:anywhere]';
+const largeCellTextClass = 'ks-type-body text-base leading-[1.6] text-pretty';
 const labelClass = 'text-xs font-bold text-subtle';
 
 function RichText({ content }: { content: PolicyCell }) {
@@ -26,15 +27,18 @@ function RichText({ content }: { content: PolicyCell }) {
 
 /**
  * A table from `md` up, one labelled block per row below that. The roles are written out because
- * changing `display` on table elements drops the table semantics in some browsers.
+ * changing `display` on table elements drops the table semantics in some browsers. `large` is body-md
+ * text for service pages; the policy keeps 14px because it is long reference text.
  */
-function StackingTable({ columns, rows, label }: PolicyTable & { label: string }) {
+export function StackingTable({ columns, rows, label, large = false }: Omit<PolicyTable, 'type'> & { label: string; large?: boolean }) {
+  const textClass = large ? largeCellTextClass : cellTextClass;
+  const headClass = large ? 'text-lg font-extrabold text-ink first:w-[18%] first:text-sm first:font-bold first:text-subtle' : labelClass;
   return (
-    <table role="table" aria-label={label} className="mt-5 block w-full border-t border-ink md:table md:border-collapse">
+    <table role="table" aria-label={label} className={`mt-5 block w-full border-t border-ink md:table md:border-collapse ${large ? 'md:table-fixed' : ''}`}>
       <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group">
         <tr role="row" className="md:table-row">
           {columns.map((column) => (
-            <th key={column} role="columnheader" scope="col" className={`${labelClass} py-3 pr-5 text-left align-bottom last:pr-0`}>{column}</th>
+            <th key={column} role="columnheader" scope="col" className={`${headClass} py-3 pr-5 text-left align-bottom last:pr-0`}>{column}</th>
           ))}
         </tr>
       </thead>
@@ -43,12 +47,12 @@ function StackingTable({ columns, rows, label }: PolicyTable & { label: string }
           <tr key={rowIndex} role="row" className="block border-b border-hairline py-4 md:table-row md:py-0">
             {row.map((cell, index) =>
               index === 0 ? (
-                <th key={index} role="rowheader" scope="row" className={`${cellTextClass} block text-left font-extrabold text-ink md:table-cell md:min-w-28 md:py-4 md:pr-5 md:align-top`}>
+                <th key={index} role="rowheader" scope="row" className={`${textClass} block text-left font-extrabold text-ink md:table-cell md:min-w-28 md:py-4 md:pr-5 md:align-top`}>
                   <RichText content={cell} />
                 </th>
               ) : (
-                <td key={index} role="cell" className={`${cellTextClass} mt-3 block text-ink/76 md:mt-0 md:table-cell md:py-4 md:pr-5 md:align-top md:last:pr-0`}>
-                  <span aria-hidden="true" className={`${labelClass} block md:hidden`}>{columns[index]}</span>
+                <td key={index} role="cell" className={`${textClass} ${large ? 'mt-4' : 'mt-3'} block text-ink/76 md:mt-0 md:table-cell md:py-4 md:pr-5 md:align-top md:last:pr-0`}>
+                  <span aria-hidden="true" className={`${large ? 'mb-0.5 text-sm font-bold text-ink' : labelClass} block md:hidden`}>{columns[index]}</span>
                   <RichText content={cell} />
                 </td>
               ),

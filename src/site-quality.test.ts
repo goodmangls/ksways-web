@@ -6,6 +6,7 @@ import sitemap from '@/app/sitemap';
 import { homeSeo, shareImage } from '@/lib/seo';
 import { guidePages } from '@/lib/guide-pages';
 import { servicePages } from '@/lib/service-pages';
+import { koreanServicePages } from '@/lib/service-pages.kr';
 import { homeContent } from '@/lib/content';
 
 /** Every file under `dirs` whose path matches `pattern`, recursively. */
@@ -244,7 +245,7 @@ describe('site quality hardening', () => {
     expect(urls).toContain('https://ksways.co/network/korea-agent-network');
     expect(urls.some((url) => url.includes('/services/'))).toBe(true);
     expect(urls).toContain('https://ksways.co/kr/quote');
-    expect(entries.length).toBe(6 + servicePages.length + guidePages.length);
+    expect(entries.length).toBe(6 + servicePages.length + koreanServicePages.length + guidePages.length);
 
     const home = entries.find((entry) => entry.url === 'https://ksways.co');
     expect(home?.priority).toBe(1);

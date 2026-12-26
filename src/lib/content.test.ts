@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { homeContent } from './content';
+import { koreanTwinPath } from './i18n';
 
 describe('KSWAYS bilingual homepage content', () => {
   it('keeps English as the default public message', () => {
@@ -133,7 +134,7 @@ describe('KSWAYS bilingual homepage content', () => {
     expect(homeContent.kr.contact.body).toContain('Google Meet / Cal.com');
     expect(homeContent.kr.contact.schedule).toBe('상담 일정 잡기');
     expect(homeContent.kr.operating.services.find((service) => service.title === '항공 운송')?.href).toBe('/services/air-freight-korea');
-    expect(homeContent.kr.operating.services.find((service) => service.title === 'FCL 해상 운송')?.href).toBe('/services/ocean-freight-korea');
+    expect(homeContent.kr.operating.services.find((service) => service.title === 'FCL 해상 운송')?.href).toBe('/kr/services/ocean-freight-korea');
     expect(homeContent.kr.operating.services.find((service) => service.title === '특수 화물')?.href).toBe('/services/special-cargo-korea');
     // EXW 단독 카드는 '특정 조건 전문' 으로 읽혀 인코텀즈 허브로 바꿨다(2026-11-13)
     expect(homeContent.kr.operating.services.find((service) => service.title === '인코텀즈·픽업')?.href).toBe('/services/incoterms-korea');
@@ -174,8 +175,10 @@ describe('KSWAYS bilingual homepage content', () => {
       expect(services.filter((service) => service.tier === 'core').map((service) => service.key)).toEqual(['fcl', 'lcl', 'air']);
       expect(services.filter((service) => service.tier === 'more').map((service) => service.key)).toEqual(['special', 'incoterms', 'bridgelogis']);
     }
-    // Both locales link each card to the same page: the home page adds no new service URLs.
-    expect(homeContent.kr.operating.services.map((service) => service.href)).toEqual(homeContent.en.operating.services.map((service) => service.href));
+    // Both locales link each card to the same page, in Korean where that page has a Korean twin.
+    expect(homeContent.kr.operating.services.map((service) => service.href)).toEqual(homeContent.en.operating.services.map((service) => koreanTwinPath(service.href) ?? service.href));
+    const footerServices = (locale: 'en' | 'kr') => homeContent[locale].footer.columns[1].links.map((link) => link.href);
+    expect(footerServices('kr')).toEqual(footerServices('en').map((href) => koreanTwinPath(href) ?? href));
   });
 
   it('opens the hero with the brief’s gateway line and short service tags', () => {

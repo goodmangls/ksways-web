@@ -5,6 +5,7 @@ import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { guidePagePath, guidePages } from './guide-pages';
 import { servicePagePath, servicePages } from './service-pages';
+import { koreanServicePagePath, koreanServicePages } from './service-pages.kr';
 import { homeContent } from './content';
 import {
   articleJsonLd,
@@ -222,6 +223,7 @@ describe('KSWAYS technical SEO plumbing', () => {
       '/services/exw-pickup-korea',
       '/services/incoterms-korea',
       '/network/korea-agent-network',
+      '/kr/services/ocean-freight-korea',
       '/guides/appoint-korea-origin-forwarder',
       '/guides/lcl-nominated-consolidator-korea',
       '/guides/ship-korean-cosmetics-overseas',
@@ -259,11 +261,28 @@ describe('KSWAYS technical SEO plumbing', () => {
       expect(robots().rules).toEqual({ userAgent: '*', allow: '/' });
     });
 
-    it('gives every service page a self-canonical and no hreflang, since none has a Korean twin yet', () => {
+    it('gives every service page a self-canonical, and hreflang only where a Korean twin exists', () => {
       for (const page of servicePages) {
-        expect(page.meta.alternates?.canonical).toBe(servicePagePath(page.slug));
-        expect(page.meta.alternates?.languages).toBeUndefined();
+        const path = servicePagePath(page.slug);
+        expect(page.meta.alternates?.canonical).toBe(path);
+        const korean = koreanServicePages.find((twin) => koreanServicePagePath(twin.slug) === `/kr${path}`);
+        expect(page.meta.alternates?.languages, path).toEqual(
+          korean ? { en: path, 'ko-KR': `/kr${path}`, 'x-default': path } : undefined,
+        );
         expect(page.meta.openGraph?.url).toBe(`${siteUrl}${servicePagePath(page.slug)}`);
+      }
+    });
+
+    it('pairs every Korean service page with its English page, both ways', () => {
+      expect(koreanServicePages.map((page) => page.slug)).toEqual(['ocean-freight-korea']);
+      for (const page of koreanServicePages) {
+        const path = koreanServicePagePath(page.slug);
+        expect(page.meta.alternates?.canonical).toBe(path);
+        expect(page.meta.openGraph?.url).toBe(`${siteUrl}${path}`);
+        const english = servicePages.find((twin) => `/kr${servicePagePath(twin.slug)}` === path)!;
+        expect(page.meta.alternates?.languages).toEqual(english.meta.alternates?.languages);
+        expect(page.meta.alternates?.languages).toBeDefined();
+        expect(sitemap().find((entry) => entry.url === `${siteUrl}${path}`)?.lastModified).toBe(page.contentUpdated);
       }
     });
 
