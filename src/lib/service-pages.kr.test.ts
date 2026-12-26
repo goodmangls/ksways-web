@@ -34,6 +34,10 @@ describe('Korean service page copy', () => {
   it('limits overseas door delivery to corporate consignees wherever it is offered', () => {
     const door = [ocean.responsibility.note, ocean.scope.items.find((item) => item.title === '해외 문전 배송')!.condition, ocean.faqs.find((faq) => faq.question.includes('개인'))!.answer];
     door.forEach((text) => expect(text).toContain('수하인이 법인인 화물만 맡습니다'));
+    // Search results and link previews show the description without the page around it.
+    for (const text of [ocean.meta.description, ocean.meta.openGraph?.description, ocean.meta.twitter?.description]) {
+      expect(text).toContain('해외 문전 배송(법인 수하인)');
+    }
   });
 
   it('covers all eleven Incoterms 2020 rules once each, in the same order as the hub', () => {

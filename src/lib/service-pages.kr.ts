@@ -34,7 +34,7 @@ export type KoreanServicePageData = {
 const oceanEnglishPath = '/services/ocean-freight-korea';
 const oceanPath = koreanTwinPath(oceanEnglishPath)!;
 const oceanTitle = '해상 수출 운송 — FCL·LCL 포워딩 | KSWAYS';
-const oceanDescription = 'FCL·LCL 부킹, 공장 픽업, 컨테이너 적입, 통관 조율, 해외 문전 배송까지. 수출 화주가 할 일과 KSWAYS가 할 일을 단계별로 안내합니다.';
+const oceanDescription = 'FCL·LCL 부킹, 공장 픽업, 컨테이너 적입, 통관 조율, 해외 문전 배송(법인 수하인)까지. 수출 화주가 할 일과 KSWAYS가 할 일을 단계별로 안내합니다.';
 
 /** One sentence for the scope section and the FAQ, so the two can never say different things. */
 const cargoInsuranceOffer = '적하보험 가입을 안내하고 연결해 드립니다.';
