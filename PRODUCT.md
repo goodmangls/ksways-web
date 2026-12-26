@@ -65,7 +65,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - WCA Inter Global membership.
   - MarcoPoloLine Group (MPL) full membership, since 2026-12-18.
   - MPL Payment Protection Plan (PPP) participation (mandatory for full members), stated as a fact on `/network/korea-agent-network`.
-  - EAN Networks membership, tier EAN Global, since 2026 (year only; the dashboard shows 2026-02-01 to 2027-02-01).
+  - EAN Networks membership, tier EAN Global, since 2026 (year only). Transferred from Goodman GLS to KSWAYS in December 2026; the current period, carried over from Goodman GLS, runs to 2027-02-01. Never state February 2026 as KSWAYS's join date.
   - WCAworld WQS and PartnerPay participation.
   - "30+ years" of combined industry experience across airline cargo, express, shipping lines and forwarding.
   - The hero photo is an Unsplash image whose attribution is still being fixed.

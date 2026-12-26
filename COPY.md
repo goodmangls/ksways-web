@@ -387,7 +387,7 @@ KSWAYS is an **EAN Global** member of EAN Networks, since 2026. EAN Networks is 
 
 - **Order**: WCA, MPL, EAN (`WCA, MPL and EAN`, `WCA·MPL·EAN`).
 - **Names**: write `EAN Networks` on first use in body text, then `EAN`. The tier is `EAN Global`.
-- **Dates**: year only, `since 2026` (user decision 2026-12-26). The membership period on the dashboard ends 2027-02-01; revisit the copy if it is not renewed.
+- **Dates**: year only, `since 2026` (user decision 2026-12-26). The membership was transferred from Goodman GLS to KSWAYS in December 2026; the dashboard's 2026-02-01 start is Goodman GLS's term, not KSWAYS's join date. The current period ends 2027-02-01; revisit the copy if it is not renewed.
 - **Don't**:
   - Claim EAN Exclusive benefits (financial protection, exclusivity, VIP events) for the EAN Global tier.
   - Copy EAN's marketing counts (`90+ countries`, `200+ members`, `500+ offices`) as KSWAYS claims.

@@ -1,1 +1,1 @@
-📸 test: refresh visual baselines for EAN copy and shorten the EN hero eyebrow
+📝 docs: record the EAN membership transfer from Goodman GLS
