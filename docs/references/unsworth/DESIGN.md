@@ -2,6 +2,13 @@
 
 Reference only · 24 November 2026 (KST) · No change to the live site
 
+> **Status on 26 December 2026.** The text below describes the site as it was on 24 November. Where it differs from root [DESIGN.md](../../../DESIGN.md) or [PRODUCT.md](../../../PRODUCT.md), those files win. Changed since then:
+>
+> - Section 4, steps 1 and 2 (hero message, service grouping) shipped in #110.
+> - Light is now the default theme, with a dark option (#106). The dark base is no longer the whole site.
+> - The quote pages can send the request straight to KS WAYS, next to the visitor's own email app (#115).
+> - KS WAYS is also a member of MarcoPoloLine Group (MPL) since 18 December 2026. WCA stays first (#102).
+
 [Unsworth homepage](https://www.unsworth.uk/) · [Air freight](https://www.unsworth.uk/services/air-freight) · [Freight management](https://www.unsworth.uk/solutions/freight-management) · [Knowledge Hub](https://www.unsworth.uk/resources/knowledge-hub) · [Case studies](https://www.unsworth.uk/resources/case-studies) · [Contact](https://www.unsworth.uk/contact)
 
 Compared with the [current KS WAYS homepage](https://ksways.co/), [DESIGN.md](../../../DESIGN.md) and [COPY.md](../../../COPY.md). Observations are based on the public page text, a rendered 1920px desktop full-page capture and the opening sections of a rendered 390px mobile capture. Third-party captures, artwork, copy and assets are not bundled. Animation timing, hover behavior and mobile menu interaction were not evaluated.
