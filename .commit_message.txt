@@ -1,1 +1,1 @@
-🏷️ feat: write the brand as KSWAYS, one word, across the site
+✨ feat: add EAN Networks (EAN Global) membership to site copy, SEO and network page

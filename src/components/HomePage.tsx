@@ -285,7 +285,7 @@ export function HomePage({ locale, copy }: Props) {
             <BodyText measure="narrow" className="mt-5">
               {locale === 'kr'
                 ? '견적과 파트너십 문의 전에 필요한 핵심 정보를 짧고 명확하게 정리했습니다.'
-                : 'Clear answers for ocean freight, air freight, and WCA and MPL partner enquiries.'}
+                : 'Clear answers for ocean freight, air freight, and WCA, MPL and EAN partner enquiries.'}
             </BodyText>
           </div>
           <div className="border-t border-ink">

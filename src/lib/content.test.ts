@@ -19,7 +19,7 @@ describe('KSWAYS bilingual homepage content', () => {
     expect(homeContent.en.operating.services.find((service) => service.title === 'Incoterms & Pickup')?.body).toMatch(/EXW.*FCA.*FOB.*DAP.*DDP/);
     expect(homeContent.en.operating.services.find((service) => service.title === 'BridgeLogis')?.href).toBe('https://bridgelogis.com');
     expect(homeContent.en.footer.tagline).toContain('global ocean and air logistics');
-    expect(homeContent.en.footer.credentials.map((item) => item.label)).toEqual(['WCA · MPL Member', 'Ocean strength', 'Industry Experience']);
+    expect(homeContent.en.footer.credentials.map((item) => item.label)).toEqual(['WCA · MPL · EAN Member', 'Ocean strength', 'Industry Experience']);
     expect(homeContent.en.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.en.footer.businessRegistration).toBe('Business Registration No. 196-81-01177');
     expect(homeContent.en.footer.address).toEqual(['RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu', 'Seoul 07566, Republic of Korea']);
@@ -138,7 +138,7 @@ describe('KSWAYS bilingual homepage content', () => {
     // EXW 단독 카드는 '특정 조건 전문' 으로 읽혀 인코텀즈 허브로 바꿨다(2026-11-13)
     expect(homeContent.kr.operating.services.find((service) => service.title === '인코텀즈·픽업')?.href).toBe('/services/incoterms-korea');
     expect(homeContent.kr.footer.tagline).toContain('글로벌 해상·항공 물류회사');
-    expect(homeContent.kr.footer.credentials.map((item) => item.label)).toEqual(['WCA·MPL 회원사', '해운 강점', '업계 경력']);
+    expect(homeContent.kr.footer.credentials.map((item) => item.label)).toEqual(['WCA·MPL·EAN 회원사', '해운 강점', '업계 경력']);
     expect(homeContent.kr.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.kr.footer.businessRegistration).toBe('사업자등록번호 196-81-01177');
     expect(homeContent.kr.footer.address).toEqual(['(07566) 서울특별시 강서구 화곡로68길 82, 강서IT밸리 909호']);
@@ -183,7 +183,7 @@ describe('KSWAYS bilingual homepage content', () => {
     expect(homeContent.kr.hero.subline).toBe('한국을 거점으로 세계를 연결하는 해상·항공 물류 파트너.');
     for (const locale of ['en', 'kr'] as const) {
       expect(homeContent[locale].hero.tags).toHaveLength(4);
-      expect(homeContent[locale].hero.tags.join(' ')).toMatch(/FCL · LCL.*WCA · MPL/);
+      expect(homeContent[locale].hero.tags.join(' ')).toMatch(/FCL · LCL.*WCA · MPL · EAN/);
       // The intro was compressed: one sentence, not the old 40-word paragraph.
       expect(homeContent[locale].hero.lead.split(/[.。]\s/).length).toBe(1);
     }

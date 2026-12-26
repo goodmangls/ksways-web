@@ -629,7 +629,7 @@ export const servicePages: ServicePage[] = [
     contentUpdated: '2026-12-26',
     meta: {
       title: 'Korea Logistics Agent Network — Partner with KSWAYS',
-      description: 'Partner with KSWAYS for Korea-origin ocean and air cargo support on global lanes through WCA and MPL network cooperation and 30+ years of airline, shipping line, and forwarding experience.',
+      description: 'Partner with KSWAYS for Korea-origin ocean and air cargo support on global lanes through WCA, MPL and EAN network cooperation and 30+ years of airline, shipping line, and forwarding experience.',
       alternates: { canonical: '/network/korea-agent-network' },
       openGraph: {
         title: 'Korea Logistics Agent Network — Partner with KSWAYS',
@@ -648,7 +648,7 @@ export const servicePages: ServicePage[] = [
     },
     eyebrow: 'Korea Agent Network',
     title: 'Korea logistics support for global partners',
-    lead: 'KSWAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA and MarcoPoloLine Group (MPL) network cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+    lead: 'KSWAYS gives global freight forwarders a trusted Korea-based forwarding company for Korea-origin ocean and air cargo, with WCA, MarcoPoloLine Group (MPL) and EAN Networks cooperation and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     trustCards: [
       {
         label: 'Global access',
@@ -662,7 +662,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         label: 'Trust base',
-        value: 'WCA · MPL + 30+ years',
+        value: 'WCA · MPL · EAN + 30+ years',
         body: 'Carrier-side and global forwarding experience supports reliable, partner-safe handoff instead of anonymous local handling.',
       },
     ],
@@ -679,6 +679,10 @@ export const servicePages: ServicePage[] = [
       {
         title: 'For MarcoPoloLine Group members',
         body: 'Since December 2026, KSWAYS has been a member of the MarcoPoloLine Group (MPL), a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. MPL members can appoint KSWAYS as their Korea origin agent for ocean, air, and special cargo. As a full member, KSWAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms. Enquiries can be sent to info@ksways.co.',
+      },
+      {
+        title: 'For EAN Networks members',
+        body: 'Since 2026, KSWAYS has been an EAN Global member of EAN Networks, an independent freight forwarding network founded in 2017 and based in Casablanca, Morocco. EAN members can appoint KSWAYS as their Korea origin agent for ocean, air, and special cargo, and can reach us through the EAN members directory or at info@ksways.co.',
       },
     ],
     memberTools: {
