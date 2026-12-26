@@ -109,7 +109,7 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/lib/seo.test.ts`(구조화 데이터) · `docs/seo/` | Organization `@id` 하나(en·kr 공용)·로고 절대 URL·서울 주소(registered office)·부산지점(`department`, 우편번호 48058)은 푸터와 동일 · `foundingDate` 2018-03-19 · `sameAs` 는 확인 전 금지 · Service provider·Article publisher 는 `@id` 참조 · BreadcrumbList 는 모든 항목에 URL(가이드는 Home › 가이드) · RFQ 로그 템플릿·퍼널 이벤트 명세에 개인정보·견적 항목 금지. robots 는 변경 안 함(`docs/seo/ai-crawler-policy.md`), 퍼널 이벤트는 요금제 확인 전 미구현 |
 | `src/lib/guide-pages.test.ts`(가이드) · `ServiceLandingPage.render.test.tsx` | 가이드는 `/guides/` · 첫 문장에 답 · Service JSON-LD 없음(FAQPage 만) · 영문 FAQ 질문은 홈·서비스·가이드 통틀어 한 페이지에만 · 서비스 페이지에서 최소 1곳 링크 · 견적 프리셋 없음 · 화장품 경험·국가별 규정·UN 번호 금지, DG 분류는 SDS·운송사 기준 |
 | `src/lib/service-pages.test.ts`(EXW·Incoterms) | EXW FAQ 원문 고정 · "KSWAYS 가 통관한다/신고한다/보장" 금지(조율만) · 가격·`at cost` 금지 · Incoterms EXW vs FCA 는 비교만, 권유 금지 |
-| `src/lib/service-pages.kr.test.ts` · `src/components/KoreanServicePage.render.test.tsx` · `e2e/korean-service.spec.ts` | 국문 서비스 페이지(`/kr/services/*`): 운임·소요일·물량·노선 숫자 금지, `보장`·`최저가` 금지 · 통관은 조율·연결만 · 적하보험은 "가입을 안내하고 연결" 한 문장만(대행 금지) · 해외 문전 배송은 법인 수하인만 · 인코텀즈 11개 한 번씩 · 홈 FAQ 와 질문 중복 금지 · 국문 짝이 없는 서비스는 `/kr/services/…` 404 · 320~1440px 에서 분담표가 넘치지 않음 |
+| `src/lib/service-pages.kr.test.ts` · `src/components/KoreanServicePage.render.test.tsx` · `e2e/korean-service.spec.ts` | 국문 서비스 페이지(`/kr/services/*`): 운임·소요일·물량·노선 숫자 금지, `보장`·`최저가` 금지 · 통관은 조율·연결만 · 적하보험은 "가입을 안내하고 연결" 한 문장만(대행 금지) · 해외 문전 배송은 법인 수하인만 · 인코텀즈는 해상 11개, 항공은 전용 규칙 4개를 뺀 7개 · 항공 특수 화물은 건별 확인, 위험물 신고서는 화주 책임 · 항공 포장은 수배(직접 포장 금지) · 홈·항공·해상 FAQ 질문 중복 금지 · 국문 짝이 없는 서비스는 `/kr/services/…` 404 · 320~1440px 에서 표와 칸이 넘치지 않음 |
 
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
 

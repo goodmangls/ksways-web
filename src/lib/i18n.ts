@@ -36,6 +36,7 @@ export const privacyPolicyLink: Record<Locale, { label: string; href: string }> 
  * sitemap read this map, so a new Korean page is announced everywhere or nowhere.
  */
 const koreanTwins: Record<string, string> = {
+  '/services/air-freight-korea': '/kr/services/air-freight-korea',
   '/services/ocean-freight-korea': '/kr/services/ocean-freight-korea',
 };
 

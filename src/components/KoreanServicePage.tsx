@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { homeContent } from '@/lib/content';
 import { bookingUrl, breadcrumbJsonLd, contactEmail, faqJsonLd, serviceJsonLd, siteUrl } from '@/lib/seo';
 import { koreanServicePagePath, type KoreanServicePageData } from '@/lib/service-pages.kr';
@@ -71,31 +72,56 @@ function SectionIntro({ id, title, body }: { id: string; title: string; body: st
   );
 }
 
-function Responsibility({ data }: { data: KoreanServicePageData['responsibility'] }) {
+/** Paper and raised bands alternate; which one a section gets depends on its place on the page. */
+type Tone = 'plain' | 'raised';
+
+function Band({ id, tone, first = false, children }: { id: string; tone: Tone; first?: boolean; children: ReactNode }) {
   return (
-    <section aria-labelledby="responsibility-heading" className={`${frame} ${sectionSpace}`}>
+    <section aria-labelledby={id} className={`${first ? '' : 'border-t border-hairline'} ${tone === 'raised' ? 'bg-raised' : ''}`}>
+      <div className={`${frame} ${sectionSpace}`}>{children}</div>
+    </section>
+  );
+}
+
+function Schedule({ data }: { data: NonNullable<KoreanServicePageData['schedule']> }) {
+  return (
+    <Band id="schedule-heading" tone="raised" first>
+      <SectionIntro id="schedule-heading" title={data.title} body={data.body} />
+      <ul className="mt-10 grid border-t border-ink md:grid-cols-2 md:gap-x-16 lg:mt-12">
+        {data.items.map((item) => (
+          <li key={item.title} className="border-b border-hairline py-7">
+            <CardHeading>{item.title}</CardHeading>
+            <BodyText size="md" measure="default" className="mt-2.5 text-pretty">{item.body}</BodyText>
+          </li>
+        ))}
+      </ul>
+    </Band>
+  );
+}
+
+function Responsibility({ data, first }: { data: KoreanServicePageData['responsibility']; first: boolean }) {
+  return (
+    <Band id="responsibility-heading" tone="plain" first={first}>
       <SectionIntro id="responsibility-heading" title={data.title} body={data.body} />
       <div className="mt-10 lg:mt-12"><ResponsibilityTable steps={data.steps} labelledBy="responsibility-heading" /></div>
       <BodyText size="md" measure="default" className="mt-8">{data.note}</BodyText>
-    </section>
+    </Band>
   );
 }
 
-function Comparison({ data }: { data: KoreanServicePageData['comparison'] }) {
+function TableSection({ id, data, tone }: { id: string; data: KoreanServicePageData['comparison']; tone: Tone }) {
   return (
-    <section aria-labelledby="comparison-heading" className="border-t border-hairline bg-raised">
-      <div className={`${frame} ${sectionSpace}`}>
-        <SectionIntro id="comparison-heading" title={data.title} body={data.body} />
-        <div className="mt-10"><StackingTable large label={data.title} columns={data.columns} rows={data.rows} /></div>
-      </div>
-    </section>
+    <Band id={id} tone={tone}>
+      <SectionIntro id={id} title={data.title} body={data.body} />
+      <div className="mt-10"><StackingTable large label={data.title} columns={data.columns} rows={data.rows} /></div>
+    </Band>
   );
 }
 
-function Scope({ data }: { data: KoreanServicePageData['scope'] }) {
+function Scope({ data, tone }: { data: KoreanServicePageData['scope']; tone: Tone }) {
   return (
-    <section aria-labelledby="scope-heading" className="border-t border-hairline">
-      <div className={`${frame} ${sectionSpace} grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
+    <Band id="scope-heading" tone={tone}>
+      <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
         <SectionHeading id="scope-heading" size="md">{data.title}</SectionHeading>
         <ul className="border-t border-ink">
           {data.items.map((item) => (
@@ -107,30 +133,52 @@ function Scope({ data }: { data: KoreanServicePageData['scope'] }) {
           ))}
         </ul>
       </div>
-    </section>
+    </Band>
   );
 }
 
-function Incoterms({ data }: { data: KoreanServicePageData['incoterms'] }) {
+function Incoterms({ data, tone }: { data: KoreanServicePageData['incoterms']; tone: Tone }) {
   return (
-    <section aria-labelledby="incoterms-heading" className="border-t border-hairline bg-raised">
-      <div className={`${frame} ${sectionSpace}`}>
-        <SectionIntro id="incoterms-heading" title={data.title} body={data.body} />
-        <ul className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
-          {data.groups.map((group) => (
-            <li key={group.title} className="border-t-2 border-ink pt-6">
-              <CardHeading>{group.title}</CardHeading>
-              <p className="mt-3 font-mono text-lg font-semibold tracking-[.04em] text-ink">{group.codes.join(' · ')}</p>
-              <BodyText size="md" className="mt-3">{group.body}</BodyText>
-            </li>
-          ))}
-        </ul>
-        <Link href={data.href} hrefLang="en" className="mt-10 inline-flex min-h-11 items-center gap-2 font-extrabold text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition hover:decoration-ink">
-          {data.linkLabel} (영문)
-          <ArrowIcon />
-        </Link>
-      </div>
-    </section>
+    <Band id="incoterms-heading" tone={tone}>
+      <SectionIntro id="incoterms-heading" title={data.title} body={data.body} />
+      <ul className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-12">
+        {data.groups.map((group) => (
+          <li key={group.title} className="border-t-2 border-ink pt-6">
+            <CardHeading>{group.title}</CardHeading>
+            <p className="mt-3 font-mono text-lg font-semibold tracking-[.04em] text-ink">{group.codes.join(' · ')}</p>
+            <BodyText size="md" className="mt-3">{group.body}</BodyText>
+          </li>
+        ))}
+      </ul>
+      <Link href={data.href} hrefLang="en" className="mt-10 inline-flex min-h-11 items-center gap-2 font-extrabold text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition hover:decoration-ink">
+        {data.linkLabel} (영문)
+        <ArrowIcon />
+      </Link>
+    </Band>
+  );
+}
+
+/** Air: can it make the date, then who does what. Ocean: who does what, then which container. */
+function MiddleSections({ page }: { page: KoreanServicePageData }) {
+  if (page.schedule && page.specialCargo) {
+    return (
+      <>
+        <Schedule data={page.schedule} />
+        <Responsibility data={page.responsibility} first={false} />
+        <Scope data={page.scope} tone="raised" />
+        <TableSection id="special-cargo-heading" data={page.specialCargo} tone="plain" />
+        <TableSection id="comparison-heading" data={page.comparison} tone="raised" />
+        <Incoterms data={page.incoterms} tone="plain" />
+      </>
+    );
+  }
+  return (
+    <>
+      <Responsibility data={page.responsibility} first />
+      <TableSection id="comparison-heading" data={page.comparison} tone="raised" />
+      <Scope data={page.scope} tone="plain" />
+      <Incoterms data={page.incoterms} tone="raised" />
+    </>
   );
 }
 
@@ -191,10 +239,7 @@ export function KoreanServicePage({ page }: { page: KoreanServicePageData }) {
       <JsonLd id={`breadcrumb-jsonld-${page.slug}`} data={breadcrumbJsonLd(trail)} />
       <JsonLd id={`service-faq-jsonld-${page.slug}`} data={faqJsonLd(page.faqs)} />
       <Hero page={page} />
-      <Responsibility data={page.responsibility} />
-      <Comparison data={page.comparison} />
-      <Scope data={page.scope} />
-      <Incoterms data={page.incoterms} />
+      <MiddleSections page={page} />
       <Checklist data={page.checklist} />
       <Faq title={page.faqTitle} faqs={page.faqs} />
       <SiteFooter footer={footer} />

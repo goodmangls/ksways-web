@@ -30,6 +30,8 @@ test('only the pages with a real Korean twin carry hreflang, with matching langu
     '/kr/quote': pair('/quote', '/kr/quote'),
     '/privacy': pair('/privacy', '/kr/privacy'),
     '/kr/privacy': pair('/privacy', '/kr/privacy'),
+    '/services/air-freight-korea': pair('/services/air-freight-korea', '/kr/services/air-freight-korea'),
+    '/kr/services/air-freight-korea': pair('/services/air-freight-korea', '/kr/services/air-freight-korea'),
     '/services/ocean-freight-korea': pair('/services/ocean-freight-korea', '/kr/services/ocean-freight-korea'),
     '/kr/services/ocean-freight-korea': pair('/services/ocean-freight-korea', '/kr/services/ocean-freight-korea'),
   };

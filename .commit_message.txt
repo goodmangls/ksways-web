@@ -1,1 +1,1 @@
-✨ feat: add the Korean ocean export page with a shipper/KSWAYS responsibility table
+✨ feat: add the Korean air export page for shippers with a deadline

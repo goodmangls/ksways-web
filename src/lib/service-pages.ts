@@ -90,7 +90,7 @@ export const servicePages: ServicePage[] = [
     meta: {
       title: 'Air Freight Korea — KSWAYS Global Logistics',
       description: 'KSWAYS supports Korea-connected air freight with global coverage review, time-sensitive delivery planning, specialized handling checks, customs-document coordination, and transparent shipment follow-up.',
-      alternates: { canonical: '/services/air-freight-korea' },
+      alternates: { canonical: '/services/air-freight-korea', languages: twinLanguages('/services/air-freight-korea') },
       openGraph: {
         title: 'Air Freight Korea — KSWAYS Global Logistics',
         description: 'Korea-connected air freight with global coverage review, urgent cargo planning, specialized handling checks, and transparent updates.',

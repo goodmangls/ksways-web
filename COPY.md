@@ -103,6 +103,7 @@ Current homepage should become the trust and conversion hub. Future SEO pages sh
 - `/kr` — Korean homepage.
 - `/services/air-freight-korea` — Air freight from/to Korea.
 - `/services/ocean-freight-korea` — Ocean freight from/to Korea.
+- `/kr/services/air-freight-korea` — 항공 수출 운송, for Korean exporters with a deadline (§7.1a).
 - `/kr/services/ocean-freight-korea` — 해상 수출 운송, for Korean exporters (§7.2a).
 - `/services/exw-pickup-korea` — EXW pickup and local handling in Korea.
 - `/services/incoterms-korea` — Shipping from Korea under any Incoterms® 2020 rule (hub; links to the EXW page).
@@ -620,6 +621,17 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 - `Information needed for an air freight quote`
 - `How KSWAYS coordinates air cargo`
 - `Common air freight questions`
+
+### 7.1a 항공 수출 운송 (`/kr/services/air-freight-korea`, 2026-12-26)
+
+Live text: `src/lib/service-pages.kr.ts`. Written for export staff at Korean companies whose cargo has a deadline. It is not a translation of §7.1. The shared rules of §7.2a (customs, insurance, corporate consignees, the `Never` list) apply here too.
+
+- **The page answers:** can this cargo fly in time, and how far does KSWAYS take it. The four things that decide the schedule come first, the responsibility table second.
+- **No promise of a flight:** say `확인`, `검토`. Never say a deadline will be met. Do not offer hand-carry or same-day flights (owner decision).
+- **Packing:** KSWAYS arranges it (`수배`). Never say KSWAYS packs the cargo itself.
+- **Special cargo:** DG, lithium batteries, temperature-controlled, high-value and oversized cargo are checked case by case with the carrier. Classification and the DG declaration are the shipper's responsibility.
+- **BridgeLogis:** the courier for documents, samples and small parcels, `국제 특송(Door to Door Courier Express)`. Do not state whether it takes DG or private consignees.
+- **Incoterms:** the seven rules for any mode. FAS, FOB, CFR and CIF are named only as sea and inland waterway rules.
 
 ### 7.2 Ocean Freight Korea
 

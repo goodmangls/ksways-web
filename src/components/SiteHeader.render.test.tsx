@@ -59,12 +59,16 @@ describe('SiteHeader', () => {
   it('sends the language toggle to the Korean twin where one exists, and to /kr elsewhere', () => {
     render(<ServiceLandingPage page={getServicePage('ocean-freight-korea')!} basePath="services" />);
     expectFullHeader('/', '/kr/services/ocean-freight-korea');
+    cleanup();
+
+    render(<ServiceLandingPage page={getServicePage('special-cargo-korea')!} basePath="services" />);
+    expectFullHeader('/');
   });
 
   it('is the header on service, network and quote pages', () => {
     const air = getServicePage('air-freight-korea')!;
     render(<ServiceLandingPage page={air} basePath="services" />);
-    expect(within(expectFullHeader('/')).getByRole('link', { name: NAV.quote })).toHaveAttribute('href', '/quote');
+    expect(within(expectFullHeader('/', '/kr/services/air-freight-korea')).getByRole('link', { name: NAV.quote })).toHaveAttribute('href', '/quote');
     cleanup();
 
     render(<ServiceLandingPage page={getServicePage('korea-agent-network')!} basePath="network" />);
