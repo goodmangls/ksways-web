@@ -1,1 +1,1 @@
-🔖 feat: add the KS favicon and home screen icon
+📍 fix: add the Busan branch postal code and Korean address wording, shorten the quote privacy note

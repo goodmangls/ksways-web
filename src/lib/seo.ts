@@ -192,11 +192,12 @@ export const registeredOffice = {
   addressCountry: 'KR',
 } as const;
 
-/** Busan branch as shown in the site footer (owner confirmed 2026-12-25). No postal code until the owner gives one. */
+/** Busan branch as shown in the site footer (owner confirmed 2026-12-25, postal code 2026-12-26). */
 export const busanBranchAddress = {
   '@type': 'PostalAddress',
   streetAddress: '#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu',
   addressLocality: 'Busan',
+  postalCode: '48058',
   addressCountry: 'KR',
 } as const;
 

@@ -88,7 +88,7 @@ export type HomeCopy = {
     companyName: string;
     businessRegistration: string;
     address: string;
-    /** Busan branch (owner confirmed 2026-12-25). No postal code until the owner gives one. */
+    /** Busan branch (owner confirmed 2026-12-25; postal code and Korean wording 2026-12-26). */
     branch: { label: string; lines: string[] };
     email: string;
     phone: string;
@@ -192,7 +192,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: 'Business Registration No. 196-81-01177',
       address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
-      branch: { label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan, Republic of Korea'] },
+      branch: { label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan 48058, Republic of Korea'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -321,7 +321,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: '사업자등록번호 196-81-01177',
       address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
-      branch: { label: '부산지점', lines: ['부산시 해운대구 센텀중앙로 97, A동 1606호'] },
+      branch: { label: '부산지점', lines: ['(48058) 부산광역시 해운대구 센텀중앙로 97 (재송동, 센텀스카이비즈) A동1606호'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
