@@ -133,7 +133,7 @@ describe('KSWAYS bilingual homepage content', () => {
     expect(homeContent.kr.contact.fax).toBe('Fax +82 2 6961 5765');
     expect(homeContent.kr.contact.body).toContain('Google Meet / Cal.com');
     expect(homeContent.kr.contact.schedule).toBe('상담 일정 잡기');
-    expect(homeContent.kr.operating.services.find((service) => service.title === '항공 운송')?.href).toBe('/services/air-freight-korea');
+    expect(homeContent.kr.operating.services.find((service) => service.title === '항공 운송')?.href).toBe('/kr/services/air-freight-korea');
     expect(homeContent.kr.operating.services.find((service) => service.title === 'FCL 해상 운송')?.href).toBe('/kr/services/ocean-freight-korea');
     expect(homeContent.kr.operating.services.find((service) => service.title === '특수 화물')?.href).toBe('/services/special-cargo-korea');
     // EXW 단독 카드는 '특정 조건 전문' 으로 읽혀 인코텀즈 허브로 바꿨다(2026-11-13)

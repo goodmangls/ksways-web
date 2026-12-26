@@ -223,6 +223,7 @@ describe('KSWAYS technical SEO plumbing', () => {
       '/services/exw-pickup-korea',
       '/services/incoterms-korea',
       '/network/korea-agent-network',
+      '/kr/services/air-freight-korea',
       '/kr/services/ocean-freight-korea',
       '/guides/appoint-korea-origin-forwarder',
       '/guides/lcl-nominated-consolidator-korea',
@@ -274,7 +275,7 @@ describe('KSWAYS technical SEO plumbing', () => {
     });
 
     it('pairs every Korean service page with its English page, both ways', () => {
-      expect(koreanServicePages.map((page) => page.slug)).toEqual(['ocean-freight-korea']);
+      expect(koreanServicePages.map((page) => page.slug)).toEqual(['air-freight-korea', 'ocean-freight-korea']);
       for (const page of koreanServicePages) {
         const path = koreanServicePagePath(page.slug);
         expect(page.meta.alternates?.canonical).toBe(path);

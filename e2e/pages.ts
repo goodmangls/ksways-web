@@ -14,6 +14,7 @@ export const SMOKE_PAGES: ReadonlyArray<{ path: string; lang: string }> = [
   { path: '/services/special-cargo-korea', lang: 'en' },
   { path: '/services/exw-pickup-korea', lang: 'en' },
   { path: '/services/incoterms-korea', lang: 'en' },
+  { path: '/kr/services/air-freight-korea', lang: 'ko-KR' },
   { path: '/kr/services/ocean-freight-korea', lang: 'ko-KR' },
   { path: '/guides/appoint-korea-origin-forwarder', lang: 'en' },
   { path: '/guides/lcl-nominated-consolidator-korea', lang: 'en' },
