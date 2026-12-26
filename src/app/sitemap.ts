@@ -12,6 +12,8 @@ const staticRoutes: Array<{ route: string; contentUpdated?: string }> = [
   { route: '/kr', contentUpdated: '2026-12-26' },
   { route: '/quote', contentUpdated: '2026-12-26' },
   { route: '/kr/quote', contentUpdated: '2026-12-26' },
+  { route: '/privacy', contentUpdated: '2026-12-26' },
+  { route: '/kr/privacy', contentUpdated: '2026-12-26' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

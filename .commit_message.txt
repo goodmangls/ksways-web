@@ -1,1 +1,1 @@
-📝 docs: record the EAN membership transfer from Goodman GLS
+🔒 feat: add the privacy policy pages in English and Korean and link them from every footer

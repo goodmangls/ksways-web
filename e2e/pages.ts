@@ -6,6 +6,8 @@ export const SMOKE_PAGES: ReadonlyArray<{ path: string; lang: string }> = [
   { path: '/kr', lang: 'ko-KR' },
   { path: '/quote', lang: 'en' },
   { path: '/kr/quote', lang: 'ko-KR' },
+  { path: '/privacy', lang: 'en' },
+  { path: '/kr/privacy', lang: 'ko-KR' },
   { path: '/network/korea-agent-network', lang: 'en' },
   { path: '/services/air-freight-korea', lang: 'en' },
   { path: '/services/ocean-freight-korea', lang: 'en' },

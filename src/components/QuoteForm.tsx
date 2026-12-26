@@ -25,6 +25,7 @@ import {
   type QuoteLocale,
   type QuoteSectionProgress,
 } from '@/lib/quote-form';
+import { privacyPolicyLink } from '@/lib/i18n';
 import { getQuoteFormUi, quoteDirectUi, quoteFormUi, type QuoteFormUi } from '@/lib/quote-form-ui';
 import { bookingUrl as defaultBookingUrl, contactEmail } from '@/lib/seo';
 import { QuoteField } from './QuoteField';
@@ -74,6 +75,17 @@ function readStoredDraft(): QuoteFormValues {
     // 저장소를 막은 브라우저에서는 복원 없이 빈 폼으로 시작한다.
     return {};
   }
+}
+
+/** Opens in a new tab: a request opened with ?service= is not restored from the saved draft on the way back. */
+function PrivacyLink({ locale, className }: { locale: QuoteLocale; className: string }) {
+  const { label, href } = privacyPolicyLink[locale];
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center gap-1.5 text-xs font-bold underline underline-offset-4 ${className}`}>
+      {label}
+      <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
+    </a>
+  );
 }
 
 type QuoteFormProps = {
@@ -360,7 +372,12 @@ export function QuoteForm({
             >
               {primaryLabel}
             </button>
-            {directSend ? <p className="mt-3 text-xs font-semibold leading-relaxed text-ink/66">{ui.noServer(contactEmail)}</p> : null}
+            {directSend ? (
+              <>
+                <p className="mt-3 text-xs font-semibold leading-relaxed text-ink/66">{ui.noServer(contactEmail)}</p>
+                <PrivacyLink locale={locale} className="text-accent-text" />
+              </>
+            ) : null}
           </div>
           {directSend ? (
             <div aria-hidden="true" className="sr-only">
@@ -412,6 +429,7 @@ export function QuoteForm({
           <p className="mt-4 text-xs font-semibold leading-relaxed text-white/66">
             {ui.noServer(contactEmail)}
           </p>
+          <PrivacyLink locale={locale} className="text-accent-soft" />
           {bookingUrl ? (
             <a
               href={bookingUrl}

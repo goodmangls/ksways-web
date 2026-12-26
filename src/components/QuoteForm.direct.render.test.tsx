@@ -41,6 +41,16 @@ describe('QuoteForm sending straight from the page', () => {
     expect(container.textContent).not.toMatch(/Resend/);
   });
 
+  it.each([['en', 'Privacy Policy', '/privacy'], ['kr', '개인정보 처리방침', '/kr/privacy']] as const)('links the policy beside both send buttons without leaving the form (%s)', (locale, name, href) => {
+    show(locale);
+    const links = screen.getAllByRole('link', { name });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+  });
+
   it('sends the typed values, confirms, and clears the saved draft', async () => {
     show();
     fill();

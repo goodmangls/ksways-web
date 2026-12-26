@@ -1,4 +1,4 @@
-import type { Locale } from './i18n';
+import { privacyPolicyLink, type Locale } from './i18n';
 
 /** Network marks the hero proof strip can show. Rendered by `NetworkBadge`. */
 export type NetworkMarkVariant = 'inter-global' | 'mpl';
@@ -99,6 +99,8 @@ export type HomeCopy = {
     marks: { wcaWorld: string; mpl: string };
     columns: Array<{ title: string; links: Array<{ label: string; href: string }> }>;
     legal: string;
+    /** Privacy policy in the page language. Drawn apart from the other links (guideline Article 20). */
+    privacy: { label: string; href: string };
   };
 };
 
@@ -232,6 +234,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         },
       ],
       legal: 'Global ocean freight, air freight, and WCA, MPL and EAN partner cooperation.',
+      privacy: privacyPolicyLink.en,
     },
   },
   kr: {
@@ -361,6 +364,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         },
       ],
       legal: '글로벌 해상 운송, 항공 운송, WCA·MPL·EAN 파트너 협력을 지원합니다.',
+      privacy: privacyPolicyLink.kr,
     },
   },
 };

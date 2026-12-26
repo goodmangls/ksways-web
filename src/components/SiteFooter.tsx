@@ -107,6 +107,7 @@ export function SiteFooter({ footer }: { footer: FooterCopy }) {
             <a href={`mailto:${footer.email}`} className="inline-flex min-h-11 items-center font-bold text-ink/78 transition hover:text-accent-text lg:justify-end">{footer.email}</a>
             <a href={phoneHref} className="inline-flex min-h-11 items-center font-bold text-ink/78 transition hover:text-accent-text lg:justify-end">{footer.phone}</a>
             <span className="inline-flex min-h-11 items-center font-bold text-ink/78 lg:justify-end">{footer.fax}</span>
+            <Link href={footer.privacy.href} className="inline-flex min-h-11 items-center font-black text-accent-text underline underline-offset-4 transition hover:text-ink lg:justify-end">{footer.privacy.label}</Link>
             <span className="basis-full text-ink/66">© {new Date().getFullYear()} KSWAYS. All rights reserved.</span>
           </div>
         </div>

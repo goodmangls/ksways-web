@@ -28,6 +28,8 @@ test('only the pages with a real Korean twin carry hreflang, with matching langu
     '/kr': pair('/', '/kr'),
     '/quote': pair('/quote', '/kr/quote'),
     '/kr/quote': pair('/quote', '/kr/quote'),
+    '/privacy': pair('/privacy', '/kr/privacy'),
+    '/kr/privacy': pair('/privacy', '/kr/privacy'),
   };
   for (const { path } of SMOKE_PAGES) {
     const html = await (await request.get(path)).text();

@@ -54,7 +54,7 @@ npm run dev          # 개발 서버
 npm run lint         # ESLint
 npm run type-check   # tsc --noEmit
 npm run test:run     # vitest (2026-12-23 기준 29파일·261건)
-npm run build        # 프로덕션 빌드 (정적 13페이지)
+npm run build        # 프로덕션 빌드 (정적 15페이지)
 npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 ```
 
@@ -68,7 +68,7 @@ npm run test:e2e     # Playwright 견적 플로우 + 페이지 스모크
 
 `e2e/visual.spec.ts-snapshots/` 의 기준선은 CI `visual` 잡과 **같은 Docker 이미지**에서만 만든다 — `npm run test:visual:update:docker`. 로컬(Docker 없이)에서 `--update-snapshots` 를 돌리지 말 것.
 
-- 꼬리말·헤더처럼 모든 페이지에 나오는 부분을 바꾸면 16장 전부 바뀌는 게 정상이다. 커밋 전에 새 이미지를 열어 의도한 변경인지 확인한다.
+- 꼬리말·헤더처럼 모든 페이지에 나오는 부분을 바꾸면 35장 전부 바뀌는 게 정상이다. 커밋 전에 새 이미지를 열어 의도한 변경인지 확인한다.
 - `docker info` 가 응답 없이 멈추면 Docker Desktop 엔진이 멈춘 것이다. 재시작하면 풀린다(다른 프로젝트 컨테이너도 멈추니 사용자 확인 후).
 - 비교 실행에서 `Timeout 5000ms exceeded` 로 한 건만 실패하고 diff 이미지가 없으면 렌더 지연이다. 그 항목만 `-g '<이름>' --repeat-each 3` 으로 재확인한다.
 
@@ -101,10 +101,11 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/lib/content.test.ts` | 꼬리말 자격 라벨(`WCA · MPL Member` / `WCA·MPL 회원사` 등) · 꼬리말 섹션 링크는 맨 앵커(`#company`) 금지, 언어별 홈 앵커(`/#company`, `/kr#company`) · 국문 견적 링크 `/kr/quote` · 국문에 `Industry Experience`·`핸드오프` 혼용 금지 |
 | `src/lib/quote-form.kr.test.ts` · `src/components/QuoteForm.kr.render.test.tsx` | 국문 견적서: 필드 구조·옵션 값은 영문과 동일(라벨만 번역) · 조건 로직은 영어 정식값으로 동작 · 국문 이메일 골격·줄 수 동일 · 일반적인 국문 요청이 mailto 한도(1800자) 아래 · `sessionStorage` 초안 복원 |
 | `src/lib/quote-send.test.ts` · `src/app/api/quote/route.test.ts` · `src/components/QuoteForm.direct.render.test.tsx` · `e2e/quote-send.spec.ts` | "견적 요청 보내기": `RESEND_API_KEY` 없으면 화면·API 모두 꺼짐 · 수신인은 `info@ksways.co` 고정, 고객은 Reply-To · 폼이 만들 수 없는 값 거부 · 재시도해도 한 번만 발송 · 고객 입력값을 로그에 남기지 않음 · `Email / phone` 줄 형식 유지(견적 대장이 읽음) |
+| `src/lib/privacy-policy.test.ts` · `src/components/PrivacyPolicyPage.render.test.tsx` · `e2e/privacy.spec.ts` | 개인정보 처리방침(`/privacy`·`/kr/privacy`): 문구는 사용자 승인본이라 임의 수정 금지, 국문·영문 동시 수정 · 12개 조항·표·목록 구조가 두 언어에서 같음 · 검토용 메모 유출 금지 · 회사 연락처는 `seo.ts` 와 같음 · 꼬리말 링크는 정확히 「개인정보 처리방침」, 강조색으로 구분(표준지침 제20조) · 320px 에서 표가 넘치지 않음 · 외부 서비스·견적서 항목·쿠키를 바꾸면 처리방침도 바꿔야 함(README) |
 | `e2e/favicon.spec.ts` | 모든 페이지에 파비콘(48·192px)과 아이폰 홈 화면 아이콘(180px) 링크 · 실제 이미지 응답 · `/favicon.ico`. 파일은 `src/app` 바로 아래에 둔다 — `(en)`·`(kr)` 한쪽으로 옮기면 다른 언어에서 사라짐 |
 | `e2e/locale-links.spec.ts` | 국문 홈 견적 CTA → `/kr/quote` · 상세 페이지 꼬리말 → 홈 앵커 · 견적서 언어 전환 시 입력 유지 · `?service=` 로 오면 초안 복원 안 함 |
 | `e2e/cal-floating.spec.ts` | Cal.com 떠 있는 버튼: 홈 히어로·문의 섹션·견적서에서 숨김, 실제로 눌림, 키보드 포커스를 가리지 않음. 예약 URL 이 없는 빌드(CI)는 위젯을 싣지 않음만 확인 — 설정 경로는 스펙 머리말대로 로컬/Docker 에서 돌린다 |
-| `src/lib/seo.test.ts`(색인 회귀 가드) · `e2e/seo.spec.ts` | 사이트맵 URL 목록 고정(삭제·변경은 301/308 설계 필요) · lastmod 는 빌드 시각이 아니라 손으로 관리하는 콘텐츠 수정일(`ServicePage.contentUpdated`·`sitemap.ts` 정적 경로) — 문구가 실제로 바뀔 때만 올린다 · 모든 페이지 self-canonical·200 · hreflang 은 국문 짝이 있는 홈·견적서만, 상세 페이지엔 없음 · EXW 페이지 핵심 문구·FAQ·CTA·JSON-LD 가 JS 없이 첫 HTML 에 있음 |
+| `src/lib/seo.test.ts`(색인 회귀 가드) · `e2e/seo.spec.ts` | 사이트맵 URL 목록 고정(삭제·변경은 301/308 설계 필요) · lastmod 는 빌드 시각이 아니라 손으로 관리하는 콘텐츠 수정일(`ServicePage.contentUpdated`·`sitemap.ts` 정적 경로) — 문구가 실제로 바뀔 때만 올린다 · 모든 페이지 self-canonical·200 · hreflang 은 국문 짝이 있는 홈·견적서·개인정보 처리방침만, 상세 페이지엔 없음 · EXW 페이지 핵심 문구·FAQ·CTA·JSON-LD 가 JS 없이 첫 HTML 에 있음 |
 | `src/lib/seo.test.ts`(구조화 데이터) · `docs/seo/` | Organization `@id` 하나(en·kr 공용)·로고 절대 URL·서울 주소(registered office)·부산지점(`department`, 우편번호 48058)은 푸터와 동일 · `foundingDate` 2018-03-19 · `sameAs` 는 확인 전 금지 · Service provider·Article publisher 는 `@id` 참조 · BreadcrumbList 는 모든 항목에 URL(가이드는 Home › 가이드) · RFQ 로그 템플릿·퍼널 이벤트 명세에 개인정보·견적 항목 금지. robots 는 변경 안 함(`docs/seo/ai-crawler-policy.md`), 퍼널 이벤트는 요금제 확인 전 미구현 |
 | `src/lib/guide-pages.test.ts`(가이드) · `ServiceLandingPage.render.test.tsx` | 가이드는 `/guides/` · 첫 문장에 답 · Service JSON-LD 없음(FAQPage 만) · 영문 FAQ 질문은 홈·서비스·가이드 통틀어 한 페이지에만 · 서비스 페이지에서 최소 1곳 링크 · 견적 프리셋 없음 · 화장품 경험·국가별 규정·UN 번호 금지, DG 분류는 SDS·운송사 기준 |
 | `src/lib/service-pages.test.ts`(EXW·Incoterms) | EXW FAQ 원문 고정 · "KSWAYS 가 통관한다/신고한다/보장" 금지(조율만) · 가격·`at cost` 금지 · Incoterms EXW vs FCA 는 비교만, 권유 금지 |

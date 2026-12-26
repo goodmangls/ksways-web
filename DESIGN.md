@@ -246,7 +246,7 @@ The core impression is **dark control-tower confidence + warm bronze route intel
 Public naming must stay exact:
 
 - Use **KSWAYS** for the brand.
-- Use **KSWAYS CO.,LTD.** for the legal company name, exactly as registered (사업자등록번호 196-81-01177, supplied 2026-11-01). It appears only where a legal entity is named: the footer entity line, the About section sentence that names the company, and Organization JSON-LD `name`/`legalName`. Everywhere else the brand is **KSWAYS**.
+- Use **KSWAYS CO.,LTD.** for the legal company name, exactly as registered (사업자등록번호 196-81-01177, supplied 2026-11-01). It appears only where a legal entity is named: the footer entity line, the About section sentence that names the company, the privacy policy, and Organization JSON-LD `name`/`legalName`. Everywhere else the brand is **KSWAYS**.
 - Preserve `ksways.co` and `info@ksways.co` as machine/domain identifiers.
 - Do not split the brand into two words in visible copy, alt text, metadata, or navigation.
 
@@ -574,7 +574,7 @@ The readability reference for controls (quote form): a visible boundary, a legib
 
 - Use a dark, rounded CTA block near the end of the page. It is a fixed dark island: navy in both themes.
 - Contact copy should encourage structured cargo details, partner introductions, or Google Meet/Cal.com consultation through `info@ksways.co`.
-- The floating Cal.com "Book a consultation" button must never cover a primary action or proof content. It is hidden on `/quote` and `/kr/quote` (`<main data-cal-hidden>`, which already carry a booking link) and while any `[data-cal-hide-zone]` is on screen (home hero with its proof strip, and the contact section). `scroll-padding-bottom: 96px` keeps keyboard focus clear of it (WCAG 2.4.11). Guarded by `e2e/cal-floating.spec.ts`.
+- The floating Cal.com "Book a consultation" button must never cover a primary action or proof content. It is hidden on `/quote` and `/kr/quote` (`<main data-cal-hidden>`, which already carry a booking link), on the privacy policy pages and while any `[data-cal-hide-zone]` is on screen (home hero with its proof strip, and the contact section). `scroll-padding-bottom: 96px` keeps keyboard focus clear of it (WCAG 2.4.11). Guarded by `e2e/cal-floating.spec.ts`.
 - Buttons must stack full-width on mobile and remain at least `52px` high.
 
 ### Footer

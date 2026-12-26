@@ -9,12 +9,13 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
 - /quote — structured freight quote request form
 - `/api/quote` — receives "Send request" from both quote forms and emails it to `info@ksways.co` (`src/lib/quote-send.ts`). Off (503) without `RESEND_API_KEY`
 - `/kr/quote` — the same quote form in Korean; the email draft is written in Korean. Both share `src/components/QuotePage.tsx` and one form/email logic (`src/lib/quote-form.ts`, Korean text in `quote-form.kr.ts`)
+- `/privacy`, `/kr/privacy` — Privacy policy, effective 1 January 2027, linked from every footer and from the quote form. Text: `src/lib/privacy-policy.en.ts` and `.kr.ts`
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
 - `/guides/appoint-korea-origin-forwarder`, `/guides/lcl-nominated-consolidator-korea`, `/guides/ship-korean-cosmetics-overseas` — Guides (`src/lib/guide-pages.ts`, copy rules COPY.md §7.5)
 - `docs/seo/` — AI crawler policy review, AEO scorecard, RFQ log template, monthly KPI template (internal, not served)
 - `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) and EAN Networks member sections
 - `/robots.txt`, `/sitemap.xml`
-- The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). English service pages have no Korean version yet, so their toggle goes to `/kr`.
+- The language toggle maps `/` ↔ `/kr`, `/quote` ↔ `/kr/quote` and `/privacy` ↔ `/kr/privacy`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). English service pages have no Korean version yet, so their toggle goes to `/kr`.
 - Footer section links always point at the locale home (`/#company`, `/kr#company`), so they work from subpages too.
 
 ## Brand and content
@@ -28,6 +29,12 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
   - `PRODUCT.md` — audience, positioning, claims we may and may not make (no exclusive-agency claims; MPL PPP is never presented as a guarantee).
   - `COPY.md` — copy guide and approved EN/KR wording, including the MPL section.
 
+## Changing the privacy policy
+
+1. The text is owner-approved. Change it only on the owner's instruction, in English and Korean together. Section 12 promises that visitors see a change and its effective date before it applies, and that earlier versions stay readable: publish the old text as its own page when the first revision goes out.
+2. Change the policy when the facts change: a new outside service that receives personal data (sections 5 and 6), a new quote or booking field (section 1), a new cookie or browser storage entry (section 7), a new retention period or privacy officer.
+3. Update `effectiveDate` in `src/lib/privacy-policy.ts` and `contentUpdated` for both routes in `src/app/sitemap.ts`.
+
 ## Configuration
 
 | Variable | Purpose |
@@ -38,7 +45,7 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
 
 ### Turning on "Send request"
 
-1. Confirm the privacy wording under the button (`quoteDirectUi` → `noServer` in `src/lib/quote-form-ui.ts`): purpose and how to ask for deletion. The page does not name Resend (owner decision 2026-12-26).
+1. Confirm the privacy wording under the button (`quoteDirectUi` → `noServer` in `src/lib/quote-form-ui.ts`): purpose and how to ask for deletion. The page does not name Resend (owner decision 2026-12-26); the privacy policy it links to does.
 2. In Resend, add the domain `ksways.co` and copy its DNS records to the domain's DNS. They sit on `send.` and `resend._domainkey.`, so Google Workspace mail is not affected. Leave Resend's inbound mail off.
 3. Create an API key with sending access only, and add it to Vercel as `RESEND_API_KEY` for Preview first. Redeploy.
 4. Send a test from the preview page. Check that it arrives at `info@ksways.co`, that Reply goes to the customer's address, and that the quote ledger records it as `웹 견적서`.
