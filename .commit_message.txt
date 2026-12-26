@@ -1,1 +1,1 @@
-⬆️ vitest 5 짝 맞춤 — @vitest/coverage-v8 5.1.0·@types/node 24(런타임 Node 24 와 일치)
+🧪 test: give the quote form interaction tests a 30s limit

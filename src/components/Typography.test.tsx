@@ -195,12 +195,12 @@ describe('Typography components', () => {
     const { container } = render(
       <>
         <BodyText measure="default">Paragraph</BodyText>
-        <BodyText as="span" size="md" tone="onDark">Inline</BodyText>
+        <BodyText as="span" size="md" tone="inverse">Inline</BodyText>
       </>,
     );
     const [paragraph, inline] = [container.querySelector('p'), container.querySelector('span')];
     expect(paragraph?.className).toContain('ks-measure max-w-[34em]');
-    expect(paragraph?.className).toContain(bodyTextVariants.lg.onLight);
-    expect(inline?.className).toContain(bodyTextVariants.md.onDark);
+    expect(paragraph?.className).toContain(bodyTextVariants.lg.themed);
+    expect(inline?.className).toContain(bodyTextVariants.md.inverse);
   });
 });

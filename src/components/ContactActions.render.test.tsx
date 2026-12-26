@@ -29,10 +29,10 @@ describe('ContactActions render', () => {
   });
 
   it('uses the external scheduler with safe rel when a schedule URL exists', () => {
-    render(<ContactActions {...baseProps} scheduleUrl="https://calendly.com/ksways/intro" />);
+    render(<ContactActions {...baseProps} scheduleUrl="https://cal.com/ksways/intro" />);
 
     const schedule = screen.getByRole('link', { name: /Schedule a call/ });
-    expect(schedule).toHaveAttribute('href', 'https://calendly.com/ksways/intro');
+    expect(schedule).toHaveAttribute('href', 'https://cal.com/ksways/intro');
     expect(schedule).toHaveAttribute('target', '_blank');
     expect(schedule).toHaveAttribute('rel', 'noopener noreferrer');
   });

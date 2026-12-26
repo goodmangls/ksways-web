@@ -24,8 +24,6 @@ for (const width of [375, 1440]) {
             }
           }).observe({ type: 'layout-shift', buffered: true });
         });
-        // Intercom 위젯은 비동기로 붙는 서드파티라 측정에서 뺀다
-        await page.route(/intercom/, (route) => route.abort());
         await page.goto(path);
         await page.waitForLoadState('load');
         await page.waitForTimeout(1500);

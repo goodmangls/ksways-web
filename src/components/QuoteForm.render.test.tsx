@@ -5,6 +5,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { contactEmail } from '@/lib/seo';
 import { QuoteForm } from './QuoteForm';
 
+// The default booking URL comes from NEXT_PUBLIC_KSWAYS_BOOKING_URL at import time. Pin it to unset
+// so these tests do not depend on a developer's local env.
+vi.mock('@/lib/seo', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/lib/seo')>()), bookingUrl: undefined }));
+
 const REQUIRED_VALUES: Record<string, string> = {
   companyName: 'Acme Trading',
   contactName: 'Jane Lee',
@@ -33,7 +37,9 @@ function getUrlParam(href: string, key: string): string | null {
   return new URL(href).searchParams.get(key);
 }
 
-describe('QuoteForm interactions', () => {
+// These tests type into the full form one key at a time, which passes the 5s default on a busy machine.
+// A timed-out test also keeps typing into the next one, so one timeout shows up as unrelated failures.
+describe('QuoteForm interactions', { timeout: 30_000 }, () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
@@ -340,3 +346,24 @@ describe('QuoteForm interactions', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
+
+describe('QuoteForm consultation booking link', () => {
+  afterEach(cleanup);
+
+  it('offers the Cal.com booking page in the handoff panel when a booking URL is set', () => {
+    render(<QuoteForm bookingUrl="https://cal.com/ksways/30min" />);
+
+    const aside = screen.getByRole('complementary');
+    const link = within(aside).getByRole('link', { name: /Book a consultation/i });
+    expect(link).toHaveAttribute('href', 'https://cal.com/ksways/30min');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('shows no booking link while no booking URL is configured', () => {
+    render(<QuoteForm />);
+
+    expect(screen.queryByRole('link', { name: /Book a consultation/i })).toBeNull();
+  });
+});
+

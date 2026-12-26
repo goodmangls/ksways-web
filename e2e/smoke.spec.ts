@@ -22,7 +22,8 @@ for (const { path, lang } of SMOKE_PAGES) {
     await expect(page.getByRole('main')).toBeVisible();
 
     // 늦게 도착하는 에러(하이드레이션·지연 로드)까지 수집한다.
-    // networkidle 은 Intercom 웹소켓 상시 연결 때문에 영원히 오지 않는다 — 유한 settle 로 대체.
+    // Time-boxed settle. networkidle never fired while the chat widget held a websocket open, and any
+    // future long-lived connection would hang the test again, so keep a bounded wait.
     await page.waitForTimeout(1_000);
     expect(consoleErrors, `console errors on ${path}`).toEqual([]);
   });
