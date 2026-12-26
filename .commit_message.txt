@@ -1,1 +1,1 @@
-✨ feat: add EAN Networks (EAN Global) membership to site copy, SEO and network page
+📸 test: refresh visual baselines for EAN copy and shorten the EN hero eyebrow

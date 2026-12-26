@@ -395,7 +395,7 @@ KSWAYS is an **EAN Global** member of EAN Networks, since 2026. EAN Networks is 
 
 | Place | EN | KR |
 |---|---|---|
-| Hero eyebrow | `Global ocean and air logistics. WCA, MPL and EAN network member.` | `글로벌 해상·항공 물류. WCA·MPL·EAN 네트워크 회원사.` |
+| Hero eyebrow | `Global ocean and air logistics. WCA, MPL and EAN member.` | `글로벌 해상·항공 물류. WCA·MPL·EAN 네트워크 회원사.` |
 | Footer credential | `WCA · MPL · EAN Member` | `WCA·MPL·EAN 회원사` |
 | Network page section | `For EAN Networks members` — `Since 2026, KSWAYS has been an EAN Global member of EAN Networks, …` | — |
 

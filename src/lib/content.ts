@@ -119,7 +119,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       skipToContent: 'Skip to content',
     },
     hero: {
-      eyebrow: 'Global ocean and air logistics. WCA, MPL and EAN network member.',
+      eyebrow: 'Global ocean and air logistics. WCA, MPL and EAN member.',
       headline: 'The smart way to global logistics',
       subline: 'Your Korea Gateway for Ocean & Air Freight.',
       lead: 'A trusted global forwarding company in Korea for global freight forwarders, working with WCA, MarcoPoloLine Group (MPL) and EAN Networks partners on global routes.',
