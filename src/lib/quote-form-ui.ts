@@ -145,7 +145,7 @@ export const quoteDirectUi = {
       asideBody: (email: string) =>
         `Complete the required basics and send. We reply to the email address you enter. This form takes no files, so email packing lists, MSDS, photos, or drawings to ${email}.`,
       noServer: (email: string) =>
-        `We use these details to prepare and answer your quote. They reach ${email} through Resend, an email service based in the United States. To have them deleted, email ${email}.`,
+        `We use these details to prepare and answer your quote. To have them deleted, email ${email}.`,
       attachmentsTitle: 'Files worth emailing',
     },
     sendRequest: 'Send request',
@@ -170,7 +170,7 @@ export const quoteDirectUi = {
       asideBody: (email: string) =>
         `필수 항목을 채우고 보내시면 입력하신 이메일로 답장드립니다. 이 양식에는 파일을 첨부할 수 없으니 패킹리스트, MSDS, 사진, 도면은 ${email} 로 보내 주세요.`,
       noServer: (email: string) =>
-        `입력하신 정보는 견적 작성과 답변에 사용하며, 미국의 이메일 발송 서비스 Resend 를 거쳐 ${email} 로 전달됩니다. 삭제를 원하시면 ${email} 로 알려 주세요.`,
+        `입력하신 정보는 견적 작성과 답변에 사용합니다. 삭제를 원하시면 ${email} 로 알려 주세요.`,
       attachmentsTitle: '이메일로 보내면 좋은 자료',
     },
     sendRequest: '견적 요청 보내기',

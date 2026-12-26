@@ -38,7 +38,7 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 ### Turning on "Send request"
 
-1. Confirm the privacy wording under the button (`quoteDirectUi` → `noServer` in `src/lib/quote-form-ui.ts`): purpose, Resend in the United States, how to ask for deletion.
+1. Confirm the privacy wording under the button (`quoteDirectUi` → `noServer` in `src/lib/quote-form-ui.ts`): purpose and how to ask for deletion. The page does not name Resend (owner decision 2026-12-26).
 2. In Resend, add the domain `ksways.co` and copy its DNS records to the domain's DNS. They sit on `send.` and `resend._domainkey.`, so Google Workspace mail is not affected. Leave Resend's inbound mail off.
 3. Create an API key with sending access only, and add it to Vercel as `RESEND_API_KEY` for Preview first. Redeploy.
 4. Send a test from the preview page. Check that it arrives at `info@ksways.co`, that Reply goes to the customer's address, and that the quote ledger records it as `웹 견적서`.

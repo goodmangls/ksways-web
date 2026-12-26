@@ -36,7 +36,9 @@ describe('QuoteForm sending straight from the page', () => {
   it.each(['en', 'kr'] as const)('never says that nothing is sent, and explains how the details are used (%s)', (locale) => {
     const { container } = show(locale);
     expect(container.textContent).not.toMatch(/Nothing is (sent|submitted)|서버로 아무것도|자동으로 전송되는 내용은 없/);
-    expect(container.textContent).toMatch(/Resend/);
+    expect(container.textContent).toMatch(locale === 'en' ? /We use these details to prepare and answer your quote\. To have them deleted, email info@ksways\.co\./ : /입력하신 정보는 견적 작성과 답변에 사용합니다\. 삭제를 원하시면 info@ksways\.co 로 알려 주세요\./);
+    // Owner decision 2026-12-26: the page does not name the mail service.
+    expect(container.textContent).not.toMatch(/Resend/);
   });
 
   it('sends the typed values, confirms, and clears the saved draft', async () => {
