@@ -46,7 +46,8 @@ describe('KSWAYS global logistics footer', () => {
     expect(footerSource).toContain('basis-full text-ink/66');
   });
 
-  it('mounts the shared footer on home, service/network, and quote pages', () => {
+  it('mounts the shared footer on home, service/network, quote, and privacy pages', () => {
+    expect(readFileSync(join(process.cwd(), 'src/components/PrivacyPolicyPage.tsx'), 'utf8')).toContain('<SiteFooter footer={home.footer} />');
     expect(homePageSource).toContain('<SiteFooter footer={copy.footer} />');
     expect(servicePageSource).toContain('<SiteFooter footer={homeContent.en.footer} />');
     expect(quotePageSource).toContain('<SiteFooter footer={home.footer} />');

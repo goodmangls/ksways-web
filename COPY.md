@@ -990,6 +990,11 @@ Recommended services:
 - A single-line placeholder must fit a 320px-wide field: 36 characters at most. Anything longer goes in the helper line under the field, written as one short instruction (`Include the country code for phone numbers.`, `For OOG cargo, give the overall L x W x H.`).
 - Enforced by `src/lib/quote-form.test.ts` and `e2e/placeholder-fit.spec.ts`.
 
+### Privacy policy (2026-12-26)
+
+- `/privacy` and `/kr/privacy` carry the owner-approved text (`src/lib/privacy-policy.en.ts`, `.kr.ts`). It is a legal notice, not marketing copy: do not polish it. The Korean version prevails.
+- Link labels: `Privacy Policy` / `개인정보 처리방침` (exact name required by the Korean guideline).
+
 ### Interface labels
 
 - Skip link, the first tab stop on every page: `Skip to content` / `본문으로 건너뛰기`.

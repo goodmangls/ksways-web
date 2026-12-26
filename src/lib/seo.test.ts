@@ -214,6 +214,8 @@ describe('KSWAYS technical SEO plumbing', () => {
       '/kr',
       '/quote',
       '/kr/quote',
+      '/privacy',
+      '/kr/privacy',
       '/services/air-freight-korea',
       '/services/ocean-freight-korea',
       '/services/special-cargo-korea',
