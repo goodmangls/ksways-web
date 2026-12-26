@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { WcaMemberTool } from './content';
+import { twinLanguages } from './i18n';
 import { shareImage } from './seo';
 
 export type IncotermTerm = {
@@ -178,7 +179,7 @@ export const servicePages: ServicePage[] = [
     meta: {
       title: 'Ocean Freight Korea — FCL and LCL Logistics by KSWAYS',
       description: 'KSWAYS supports Korea-connected ocean freight, including FCL, LCL, container loading review, carrier coordination, and overseas partner handoff.',
-      alternates: { canonical: '/services/ocean-freight-korea' },
+      alternates: { canonical: '/services/ocean-freight-korea', languages: twinLanguages('/services/ocean-freight-korea') },
       openGraph: {
         title: 'Ocean Freight Korea — FCL and LCL Logistics by KSWAYS',
         description: 'Global FCL and LCL ocean freight coordination with KSWAYS sea freight strength.',

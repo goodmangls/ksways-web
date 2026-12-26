@@ -1,1 +1,1 @@
-📝 docs: refresh PRODUCT.md after the guides, privacy policy and Korean service page decision
+✨ feat: add the Korean ocean export page with a shipper/KSWAYS responsibility table

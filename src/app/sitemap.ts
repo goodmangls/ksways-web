@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { guidePagePath, guidePages } from '@/lib/guide-pages';
 import { servicePagePath, servicePages } from '@/lib/service-pages';
+import { koreanServicePagePath, koreanServicePages } from '@/lib/service-pages.kr';
 import { siteUrl } from '@/lib/seo';
 
 // lastmod is the date the visible copy last changed, maintained by hand next to the content.
@@ -18,9 +19,10 @@ const staticRoutes: Array<{ route: string; contentUpdated?: string }> = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const serviceRoutes = servicePages.map((page) => ({ route: servicePagePath(page.slug), contentUpdated: page.contentUpdated }));
+  const koreanServiceRoutes = koreanServicePages.map((page) => ({ route: koreanServicePagePath(page.slug), contentUpdated: page.contentUpdated }));
   const guideRoutes = guidePages.map((page) => ({ route: guidePagePath(page.slug), contentUpdated: page.contentUpdated }));
 
-  return [...staticRoutes, ...serviceRoutes, ...guideRoutes].map(({ route, contentUpdated }) => ({
+  return [...staticRoutes, ...serviceRoutes, ...koreanServiceRoutes, ...guideRoutes].map(({ route, contentUpdated }) => ({
     url: `${siteUrl}${route === '/' ? '' : route}`,
     ...(contentUpdated ? { lastModified: contentUpdated } : {}),
     changeFrequency: route === '/' || route === '/kr' ? 'weekly' : 'monthly',

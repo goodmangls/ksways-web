@@ -56,6 +56,11 @@ describe('SiteHeader', () => {
     expect(within(banner).getAllByRole('link', { name: 'Toggle language' })[0].className).toContain('max-[359px]:hidden');
   });
 
+  it('sends the language toggle to the Korean twin where one exists, and to /kr elsewhere', () => {
+    render(<ServiceLandingPage page={getServicePage('ocean-freight-korea')!} basePath="services" />);
+    expectFullHeader('/', '/kr/services/ocean-freight-korea');
+  });
+
   it('is the header on service, network and quote pages', () => {
     const air = getServicePage('air-freight-korea')!;
     render(<ServiceLandingPage page={air} basePath="services" />);

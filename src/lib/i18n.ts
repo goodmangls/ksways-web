@@ -30,3 +30,21 @@ export const privacyPolicyLink: Record<Locale, { label: string; href: string }> 
   en: { label: 'Privacy Policy', href: '/privacy' },
   kr: { label: '개인정보 처리방침', href: '/kr/privacy' },
 };
+
+/**
+ * English service pages that also exist in Korean. The language toggle, both pages' hreflang and the
+ * sitemap read this map, so a new Korean page is announced everywhere or nowhere.
+ */
+const koreanTwins: Record<string, string> = {
+  '/services/ocean-freight-korea': '/kr/services/ocean-freight-korea',
+};
+
+export function koreanTwinPath(englishPath: string): string | undefined {
+  return koreanTwins[englishPath];
+}
+
+/** hreflang map for a paired page, or undefined: a page must not claim a translation that does not exist. */
+export function twinLanguages(englishPath: string): Record<string, string> | undefined {
+  const korean = koreanTwinPath(englishPath);
+  return korean ? { en: englishPath, 'ko-KR': korean, 'x-default': englishPath } : undefined;
+}

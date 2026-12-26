@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { incotermTerms, type IncotermTerm, type ServicePage } from '@/lib/service-pages';
 import { homeContent } from '@/lib/content';
+import { koreanTwinPath } from '@/lib/i18n';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd, siteUrl } from '@/lib/seo';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -171,7 +172,7 @@ export function ServiceLandingPage({ page, basePath }: { page: ServicePage; base
       />
 
       <section aria-labelledby="service-heading" className="bg-band text-ink">
-        <SiteHeader nav={homeContent.en.nav} homeHref="/" toggleHref="/kr" quoteHref={quoteHref} />
+        <SiteHeader nav={homeContent.en.nav} homeHref="/" toggleHref={koreanTwinPath(`/${basePath}/${page.slug}`) ?? '/kr'} quoteHref={quoteHref} />
 
         <div id="content" className="mx-auto max-w-[1280px] px-6 pb-16 pt-10 sm:px-10 lg:px-14 lg:pb-20 lg:pt-16">
           <nav aria-label="Breadcrumb">

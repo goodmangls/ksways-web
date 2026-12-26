@@ -34,6 +34,7 @@ const TARGETS: ReadonlyArray<{ path: string; name: string }> = [
   { path: '/quote', name: 'quote' },
   { path: '/kr/quote', name: 'quote-kr' },
   { path: '/services/air-freight-korea', name: 'service-air' },
+  { path: '/kr/services/ocean-freight-korea', name: 'service-ocean-kr' },
 ];
 
 // 1x1 회색 PNG. 히어로 이미지 자리를 결정론적으로 채운다.

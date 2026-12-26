@@ -11,11 +11,12 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
 - `/kr/quote` — the same quote form in Korean; the email draft is written in Korean. Both share `src/components/QuotePage.tsx` and one form/email logic (`src/lib/quote-form.ts`, Korean text in `quote-form.kr.ts`)
 - `/privacy`, `/kr/privacy` — Privacy policy, effective 1 January 2027, linked from every footer and from the quote form. Text: `src/lib/privacy-policy.en.ts` and `.kr.ts`
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
+- `/kr/services/ocean-freight-korea` — Ocean export page for Korean shippers (`src/lib/service-pages.kr.ts`, copy rules COPY.md §7.2a). Its own text, not a translation of the English page. To add another Korean service page, add its data there and its pair to `koreanTwins` in `src/lib/i18n.ts`; the route, toggle, hreflang and sitemap follow
 - `/guides/appoint-korea-origin-forwarder`, `/guides/lcl-nominated-consolidator-korea`, `/guides/ship-korean-cosmetics-overseas` — Guides (`src/lib/guide-pages.ts`, copy rules COPY.md §7.5)
 - `docs/seo/` — AI crawler policy review, AEO scorecard, RFQ log template, monthly KPI template (internal, not served)
 - `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) and EAN Networks member sections
 - `/robots.txt`, `/sitemap.xml`
-- The language toggle maps `/` ↔ `/kr`, `/quote` ↔ `/kr/quote` and `/privacy` ↔ `/kr/privacy`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). English service pages have no Korean version yet, so their toggle goes to `/kr`.
+- The language toggle maps `/` ↔ `/kr`, `/quote` ↔ `/kr/quote`, `/privacy` ↔ `/kr/privacy` and `/services/ocean-freight-korea` ↔ `/kr/services/ocean-freight-korea`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). The other English subpages have no Korean version yet, so their toggle goes to `/kr`.
 - Footer section links always point at the locale home (`/#company`, `/kr#company`), so they work from subpages too.
 
 ## Brand and content
@@ -75,7 +76,7 @@ Visual baselines in `e2e/visual.spec.ts-snapshots/` must be generated in the sam
 - ESLint and `tsc --noEmit`: passed
 - Production build: passed (17 static pages)
 - E2E (Docker, CI-equivalent, no booking URL): 169 passed, 4 skipped (the configured Cal.com cases; with the booking URL, `cal-floating` + `theme`: 11 passed, 1 skipped)
-- Visual regression: 35 screenshots plus 2 placeholder-fit checks. Light theme: EN/KR home, EN/KR quote and air freight at 320, 390×700, 768, 1024 and 1440 px. Dark theme: the same five pages at 390×700 and 1440 px
+- Visual regression: 42 screenshots plus 2 placeholder-fit checks. Light theme: EN/KR home, EN/KR quote, air freight and the Korean ocean page at 320, 390×700, 768, 1024 and 1440 px. Dark theme: the same six pages at 390×700 and 1440 px
 
 ## Light and dark theme
 

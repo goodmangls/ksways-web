@@ -103,6 +103,7 @@ Current homepage should become the trust and conversion hub. Future SEO pages sh
 - `/kr` — Korean homepage.
 - `/services/air-freight-korea` — Air freight from/to Korea.
 - `/services/ocean-freight-korea` — Ocean freight from/to Korea.
+- `/kr/services/ocean-freight-korea` — 해상 수출 운송, for Korean exporters (§7.2a).
 - `/services/exw-pickup-korea` — EXW pickup and local handling in Korea.
 - `/services/incoterms-korea` — Shipping from Korea under any Incoterms® 2020 rule (hub; links to the EXW page).
 - `/services/cross-border-logistics-korea` — Cross-border and e-commerce logistics.
@@ -648,6 +649,17 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 - `Container suitability and cargo dimensions`
 - `EXW pickup and loading review`
 - `Ocean freight quote checklist`
+
+### 7.2a 해상 수출 운송 (`/kr/services/ocean-freight-korea`, 2026-12-26)
+
+Live text: `src/lib/service-pages.kr.ts`. Written for export staff at Korean manufacturers and trading companies who already know FCL, LCL and Incoterms. It is not a translation of §7.2, which speaks to overseas buyers and forwarders.
+
+- **The page answers:** how far KSWAYS takes the job, and what the shipper prepares. The responsibility table carries the answer; every later section explains a condition of it.
+- **Customs:** the shipper's own customs broker files, or KSWAYS introduces a partner broker. Say `조율`, `연결`. Never say KSWAYS files or clears.
+- **Cargo insurance:** one sentence only, `적하보험 가입을 안내하고 연결해 드립니다.` Never `가입 대행`: soliciting insurance needs a licence.
+- **Overseas door delivery:** corporate consignees only, stated wherever it is offered.
+- **Never:** rates, transit days, volumes, client names, trade lanes, `보장`, `최저가`.
+- **Incoterms:** all eleven rules in three groups by who books the main carriage. The contract decides the rule; do not recommend one.
 
 ### 7.3 EXW Pickup Korea
 
