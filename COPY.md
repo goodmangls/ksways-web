@@ -455,7 +455,7 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 #### Body
 
-`Start with the right path: send structured cargo details, introduce your company for partner cooperation, or request a Zoom / Cal.com consultation through info@ksways.co.`
+`Start with the right path: send structured cargo details, introduce your company for partner cooperation, or request a Google Meet / Cal.com consultation through info@ksways.co.`
 
 #### CTA labels
 
@@ -471,7 +471,7 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 - Quote CTA: open a pre-filled email to `info@ksways.co`.
 - Partner CTA: open a pre-filled partnership email to `info@ksways.co`.
-- Schedule CTA: use `NEXT_PUBLIC_KSWAYS_BOOKING_URL` when an official booking link is configured; otherwise open a pre-filled Zoom / Cal.com meeting-request email to `info@ksways.co`.
+- Schedule CTA: use `NEXT_PUBLIC_KSWAYS_BOOKING_URL` when an official booking link is configured; otherwise open a pre-filled Google Meet / Cal.com meeting-request email to `info@ksways.co`.
 - Do not load a public live-chat widget by default; keep the conversion path focused on email, partner details, and scheduled consultation requests.
 
 ---
@@ -553,7 +553,7 @@ KS WAYS focuses on Korea-origin ocean and air freight to worldwide destinations,
 
 ### Q10. How can I contact KS WAYS?
 
-For quotation, partnership, or consultation enquiries, contact KS WAYS through the official group email `info@ksways.co`. The website CTA can also request a Zoom / Cal.com consultation slot.
+For quotation, partnership, or consultation enquiries, contact KS WAYS through the official group email `info@ksways.co`. The website CTA can also request a Google Meet / Cal.com consultation slot.
 
 ### Q11. Can WCAworld members send RFQs to KS WAYS through WQS?
 

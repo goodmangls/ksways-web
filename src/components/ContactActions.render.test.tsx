@@ -37,6 +37,16 @@ describe('ContactActions render', () => {
     expect(schedule).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it.each(['en', 'kr'] as const)('offers Google Meet or Cal.com, never Zoom (%s)', (locale) => {
+    // Owner decision 2026-12-26: KS WAYS holds consultations on Google Meet or Cal.com.
+    const { container } = render(<ContactActions {...baseProps} locale={locale} />);
+    const hrefs = screen.getAllByRole('link').map((link) => decodeURIComponent(link.getAttribute('href') ?? ''));
+    const everything = [container.textContent ?? '', ...hrefs].join('\n');
+
+    expect(everything).not.toMatch(/zoom/i);
+    expect(everything).toContain('Google Meet / Cal.com');
+  });
+
   it('draws the card arrow as an icon, not a 12px text glyph', () => {
     // Design review F-012: "→" in text-xs read as a stray character.
     const { container } = render(<ContactActions {...baseProps} />);

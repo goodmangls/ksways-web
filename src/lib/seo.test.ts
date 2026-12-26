@@ -139,9 +139,10 @@ describe('KS WAYS technical SEO plumbing', () => {
       }
       // The address in the schema must be the one the footer shows.
       const { streetAddress, addressLocality, postalCode } = registeredOffice;
-      expect(homeContent.en.footer.address).toBe(`${streetAddress}, ${addressLocality} ${postalCode}, Republic of Korea`);
+      expect(homeContent.en.footer.address).toEqual([streetAddress, `${addressLocality} ${postalCode}, Republic of Korea`]);
       expect(homeContent.en.footer.branch.lines).toEqual([busanBranchAddress.streetAddress, `${busanBranchAddress.addressLocality} ${busanBranchAddress.postalCode}, Republic of Korea`]);
-      // The Korean footer writes the same postal code in front of the Korean address.
+      // The Korean footer writes the same postal codes in front of the Korean addresses.
+      expect(homeContent.kr.footer.address[0]).toContain(`(${postalCode})`);
       expect(homeContent.kr.footer.branch.lines[0]).toContain(`(${busanBranchAddress.postalCode})`);
     });
 

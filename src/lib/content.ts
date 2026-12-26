@@ -87,7 +87,8 @@ export type HomeCopy = {
     tagline: string;
     companyName: string;
     businessRegistration: string;
-    address: string;
+    /** Seoul office, one entry per printed line (Korean wording owner confirmed 2026-12-26). */
+    address: string[];
     /** Busan branch (owner confirmed 2026-12-25; postal code and Korean wording 2026-12-26). */
     branch: { label: string; lines: string[] };
     email: string;
@@ -179,7 +180,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: 'Ready to move smarter?',
-      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Zoom / Cal.com consultation through info@ksways.co for a clear first review.',
+      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Google Meet / Cal.com consultation through info@ksways.co for a clear first review.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -191,7 +192,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA and MPL partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: 'Business Registration No. 196-81-01177',
-      address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
+      address: ['RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu', 'Seoul 07566, Republic of Korea'],
       branch: { label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan 48058, Republic of Korea'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
@@ -308,7 +309,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: '더 스마트하게 이동할 준비가 되셨나요?',
-      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Zoom / Cal.com 미팅 요청을 명확하게 접수합니다.',
+      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Google Meet / Cal.com 미팅 요청을 명확하게 접수합니다.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -320,7 +321,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       tagline: 'KS WAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: '사업자등록번호 196-81-01177',
-      address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
+      address: ['(07566) 서울특별시 강서구 화곡로68길 82, 강서IT밸리 909호'],
       branch: { label: '부산지점', lines: ['(48058) 부산광역시 해운대구 센텀중앙로 97 (재송동, 센텀스카이비즈) A동1606호'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',

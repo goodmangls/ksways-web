@@ -9,7 +9,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.en.contact.email).toBe('info@ksways.co');
     expect(homeContent.en.contact.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.en.contact.fax).toBe('Fax +82 2 6961 5765');
-    expect(homeContent.en.contact.body).toContain('Zoom / Cal.com');
+    expect(homeContent.en.contact.body).toContain('Google Meet / Cal.com');
     expect(homeContent.en.contact.schedule).toBe('Schedule consultation');
     expect(homeContent.en.operating.services.find((service) => service.title === 'Air Freight')?.href).toBe('/services/air-freight-korea');
     expect(homeContent.en.operating.services.find((service) => service.title === 'FCL Ocean Freight')?.href).toBe('/services/ocean-freight-korea');
@@ -22,7 +22,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.en.footer.credentials.map((item) => item.label)).toEqual(['WCA · MPL Member', 'Ocean strength', 'Industry Experience']);
     expect(homeContent.en.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.en.footer.businessRegistration).toBe('Business Registration No. 196-81-01177');
-    expect(homeContent.en.footer.address).toBe('RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea');
+    expect(homeContent.en.footer.address).toEqual(['RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu', 'Seoul 07566, Republic of Korea']);
     expect(homeContent.en.footer.branch).toEqual({ label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan 48058, Republic of Korea'] });
     expect(homeContent.en.footer.email).toBe('info@ksways.co');
     expect(homeContent.en.footer.phone).toBe('Tel. +82 2 6961 5778');
@@ -130,7 +130,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.kr.contact.email).toBe('info@ksways.co');
     expect(homeContent.kr.contact.phone).toBe('Tel. +82 2 6961 5778');
     expect(homeContent.kr.contact.fax).toBe('Fax +82 2 6961 5765');
-    expect(homeContent.kr.contact.body).toContain('Zoom / Cal.com');
+    expect(homeContent.kr.contact.body).toContain('Google Meet / Cal.com');
     expect(homeContent.kr.contact.schedule).toBe('상담 일정 잡기');
     expect(homeContent.kr.operating.services.find((service) => service.title === '항공 운송')?.href).toBe('/services/air-freight-korea');
     expect(homeContent.kr.operating.services.find((service) => service.title === 'FCL 해상 운송')?.href).toBe('/services/ocean-freight-korea');
@@ -141,7 +141,7 @@ describe('KS WAYS bilingual homepage content', () => {
     expect(homeContent.kr.footer.credentials.map((item) => item.label)).toEqual(['WCA·MPL 회원사', '해운 강점', '업계 경력']);
     expect(homeContent.kr.footer.companyName).toBe('KSWAYS CO.,LTD.');
     expect(homeContent.kr.footer.businessRegistration).toBe('사업자등록번호 196-81-01177');
-    expect(homeContent.kr.footer.address).toBe('RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea');
+    expect(homeContent.kr.footer.address).toEqual(['(07566) 서울특별시 강서구 화곡로68길 82, 강서IT밸리 909호']);
     expect(homeContent.kr.footer.branch).toEqual({ label: '부산지점', lines: ['(48058) 부산광역시 해운대구 센텀중앙로 97 (재송동, 센텀스카이비즈) A동1606호'] });
     expect(homeContent.kr.footer.email).toBe('info@ksways.co');
     expect(homeContent.kr.footer.phone).toBe('Tel. +82 2 6961 5778');

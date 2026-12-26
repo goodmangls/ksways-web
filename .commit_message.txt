@@ -1,1 +1,1 @@
-📍 fix: add the Busan branch postal code and Korean address wording, shorten the quote privacy note
+📍 fix: name Google Meet instead of Zoom and show the Seoul office address in Korean

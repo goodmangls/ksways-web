@@ -32,14 +32,12 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function FooterAddress({ address }: { address: string }) {
-  const countryLine = 'Seoul 07566, Republic of Korea';
-  const streetLine = address.replace(`, ${countryLine}`, '');
-
+function FooterAddress({ address }: { address: FooterCopy['address'] }) {
   return (
     <p className="ks-type-body mt-2 max-w-xl text-base leading-[1.6] text-ink/72">
-      <span className="block">{streetLine}</span>
-      <span className="block">{countryLine}</span>
+      {address.map((line) => (
+        <span key={line} className="block">{line}</span>
+      ))}
     </p>
   );
 }
