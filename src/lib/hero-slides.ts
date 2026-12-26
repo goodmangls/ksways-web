@@ -22,7 +22,7 @@ const photoUrl = (id: string) => `https://unsplash.com/photos/${id}?${referral}`
 const profileUrl = (handle: string) => `https://unsplash.com/@${handle}?${referral}`;
 
 /**
- * Hero photos, all shipped from public/assets/hero (KS WAYS Dropbox "Unsplash_Logistics", downscaled to 1600px).
+ * Hero photos, all shipped from public/assets/hero (KSWAYS Dropbox "Unsplash_Logistics", downscaled to 1600px).
  * Credits, licence and location were read from each photo's Unsplash page on 2026-12-24 — never derive them
  * from the file name. Alt text names a place only where the Unsplash page states it: the Busan photo says
  * Busan; the ramp photo was taken in Saigon, so its alt names no place. None of this implies an office there.
@@ -61,7 +61,7 @@ const heroSlides: readonly HeroSlide[] = [
     sourceUrl: photoUrl('tu64PVY0MTM'),
   },
   {
-    // Getty Images via Unsplash+ (KS WAYS Dropbox "WCA LOGO/Unsp", 원본 4896×3264 → 2048px).
+    // Getty Images via Unsplash+ (KSWAYS Dropbox "WCA LOGO/Unsp", 원본 4896×3264 → 2048px).
     // Unsplash+ licence: not an API download target, never hotlinked.
     id: 'BcJ2daQRfxU',
     src: '/assets/hero/courier-handoff.jpg',

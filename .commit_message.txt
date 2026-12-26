@@ -1,1 +1,1 @@
-📍 fix: name Google Meet instead of Zoom and show the Seoul office address in Korean
+🏷️ feat: write the brand as KSWAYS, one word, across the site

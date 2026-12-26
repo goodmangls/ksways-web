@@ -57,7 +57,7 @@ export function SiteFooter({ footer }: { footer: FooterCopy }) {
   const phoneHref = `tel:${footer.phone.replace(/[^+\d]/g, '')}`;
 
   return (
-    <footer aria-label="KS WAYS global logistics footer" className="relative overflow-hidden bg-band px-6 pb-8 pt-20 text-ink sm:px-10 lg:px-14">
+    <footer aria-label="KSWAYS global logistics footer" className="relative overflow-hidden bg-band px-6 pb-8 pt-20 text-ink sm:px-10 lg:px-14">
       <div className="absolute inset-0 bg-glow-footer" />
       <div className="relative z-10 mx-auto max-w-[1280px]">
         <div className="grid gap-10 border-b border-ink/10 pb-10 lg:grid-cols-[1.12fr_.88fr] lg:items-start">
@@ -107,7 +107,7 @@ export function SiteFooter({ footer }: { footer: FooterCopy }) {
             <a href={`mailto:${footer.email}`} className="inline-flex min-h-11 items-center font-bold text-ink/78 transition hover:text-accent-text lg:justify-end">{footer.email}</a>
             <a href={phoneHref} className="inline-flex min-h-11 items-center font-bold text-ink/78 transition hover:text-accent-text lg:justify-end">{footer.phone}</a>
             <span className="inline-flex min-h-11 items-center font-bold text-ink/78 lg:justify-end">{footer.fax}</span>
-            <span className="basis-full text-ink/66">© {new Date().getFullYear()} KS WAYS. All rights reserved.</span>
+            <span className="basis-full text-ink/66">© {new Date().getFullYear()} KSWAYS. All rights reserved.</span>
           </div>
         </div>
       </div>

@@ -65,7 +65,7 @@ function withReferralParams(url: string, appName: string) {
 export function normalizeUnsplashPhoto(photo: UnsplashApiPhoto, appName = UNSPLASH_APP_NAME): NormalizedUnsplashImage {
   return {
     id: photo.id,
-    alt: photo.alt_description || photo.description || 'KS WAYS logistics image',
+    alt: photo.alt_description || photo.description || 'KSWAYS logistics image',
     src: photo.urls.regular,
     smallSrc: photo.urls.small,
     width: photo.width,

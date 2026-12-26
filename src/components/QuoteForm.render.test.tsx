@@ -112,8 +112,8 @@ describe('QuoteForm interactions', { timeout: 30_000 }, () => {
     // 파라미터를 디코드해 subject 는 값 전체를, body 는 필수 필드 값 전수를 단언한다.
     const subject = getUrlParam(href, 'subject');
     const body = getUrlParam(href, 'body');
-    expect(subject).toBe('KS WAYS website quote request — Acme Trading');
-    expect(body).toContain('Dear KS WAYS team,');
+    expect(subject).toBe('KSWAYS website quote request — Acme Trading');
+    expect(body).toContain('Dear KSWAYS team,');
     for (const value of Object.values(REQUIRED_VALUES)) {
       expect(body, `mailto body should carry "${value}"`).toContain(value);
     }
@@ -181,7 +181,7 @@ describe('QuoteForm interactions', { timeout: 30_000 }, () => {
     await user.click(screen.getByRole('button', { name: /Copy request summary/i }));
 
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText.mock.calls[0][0]).toContain('Dear KS WAYS team,');
+    expect(writeText.mock.calls[0][0]).toContain('Dear KSWAYS team,');
     expect(await screen.findByText('Request summary copied.')).toBeInTheDocument();
   });
 

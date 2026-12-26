@@ -29,11 +29,11 @@ export const quoteFormUi = {
     missingFields: (fields: string) => `Please complete required fields: ${fields}.`,
     copied: 'Request summary copied.',
     copyFailed: (email: string) => `Copy failed. Please email ${email} directly.`,
-    formLabel: 'KS WAYS structured freight quote form',
+    formLabel: 'KSWAYS structured freight quote form',
     eyebrow: 'Quote details',
     heading: 'Prepare an air or ocean freight request.',
     intro:
-      'Choose the transport mode first. The form then keeps the most useful route, cargo, equipment, and special-handling fields visible for KS WAYS review. Nothing is sent automatically; you review the prepared email before sending.',
+      'Choose the transport mode first. The form then keeps the most useful route, cargo, equipment, and special-handling fields visible for KSWAYS review. Nothing is sent automatically; you review the prepared email before sending.',
     transportLegend: 'Transport mode *',
     dgNotice: 'DG cargo selected — please add UN No., DG class, and attach MSDS / DG declaration when the email draft opens.',
     review: 'Review',
@@ -90,7 +90,7 @@ export const quoteFormUi = {
     missingFields: (fields: string) => `필수 항목을 입력해 주세요: ${fields}.`,
     copied: '요청 내용을 복사했습니다.',
     copyFailed: (email: string) => `복사하지 못했습니다. ${email} 로 직접 메일을 보내 주세요.`,
-    formLabel: 'KS WAYS 견적 요청서',
+    formLabel: 'KSWAYS 견적 요청서',
     eyebrow: '견적 요청 내용',
     heading: '해상·항공 견적 요청서를 작성하세요.',
     intro:
@@ -137,7 +137,7 @@ export const quoteDirectUi = {
     heroBody: (email: string) => `Start with the transport mode, complete the key cargo facts, then send the request to ${email} from this page.`,
     ui: {
       intro:
-        'Choose the transport mode first. The form then keeps the most useful route, cargo, equipment, and special-handling fields visible for KS WAYS review. Your request leaves this page only when you press Send request.',
+        'Choose the transport mode first. The form then keeps the most useful route, cargo, equipment, and special-handling fields visible for KSWAYS review. Your request leaves this page only when you press Send request.',
       dgNotice: 'DG cargo selected — please add UN No. and DG class, and email us the MSDS / DG declaration separately.',
       fieldsLeft: (count: number) => `${count} required fields left before you can send.`,
       asideEyebrow: 'Send your request',
@@ -154,7 +154,7 @@ export const quoteDirectUi = {
     sendFailed: (email: string) =>
       `We could not confirm that your request was sent. Your entries are still here. Try again, or use “Choose email app” to write to ${email}.`,
     sentHeading: 'Your request has been sent.',
-    sentBody: (address: string) => `KS WAYS will reply to ${address}. We do not email you a copy, so copy the summary if you want a record.`,
+    sentBody: (address: string) => `KSWAYS will reply to ${address}. We do not email you a copy, so copy the summary if you want a record.`,
     sentFiles: (email: string) => `To add a packing list, MSDS, photos, or drawings, email them to ${email} with your company name in the subject.`,
     sendAnother: 'Start another request',
   },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-01T05:48:14.000Z",
-  "title": "Design System: KS WAYS Global Logistics",
+  "title": "Design System: KSWAYS Global Logistics",
   "extensions": {
     "colorMeta": {
       "primary": {
@@ -476,7 +476,7 @@
       "name": "Site Header",
       "kind": "nav",
       "description": "The one header every page carries: logo, four nav links (44px targets), language pill, contact pill, quote pill.",
-      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-logo\">KS WAYS</span><nav class=\"ds-nav-links\" aria-label=\"Primary navigation\"><a href=\"#\">Company</a><a href=\"#\">Services</a><a href=\"#\">Network</a><a href=\"#\">Solutions</a></nav><div class=\"ds-nav-actions\"><a class=\"ds-nav-lang\" href=\"#\">KR</a><a class=\"ds-nav-contact\" href=\"#\">Contact</a><a class=\"ds-nav-quote\" href=\"#\">Get a quote</a></div></header>",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-logo\">KSWAYS</span><nav class=\"ds-nav-links\" aria-label=\"Primary navigation\"><a href=\"#\">Company</a><a href=\"#\">Services</a><a href=\"#\">Network</a><a href=\"#\">Solutions</a></nav><div class=\"ds-nav-actions\"><a class=\"ds-nav-lang\" href=\"#\">KR</a><a class=\"ds-nav-contact\" href=\"#\">Contact</a><a class=\"ds-nav-quote\" href=\"#\">Get a quote</a></div></header>",
       "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:80px;padding:0 24px;background:var(--ks-navy,#001112);color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.ds-nav-logo{font-weight:900;letter-spacing:.04em}.ds-nav-links{display:flex;gap:32px;font-size:14px;font-weight:600}.ds-nav-links a{display:inline-flex;align-items:center;min-height:44px;color:rgba(255,255,255,.78);text-decoration:none;transition:color 150ms}.ds-nav-links a:hover{color:#fff}.ds-nav-actions{display:flex;align-items:center;gap:10px}.ds-nav-lang{display:grid;place-items:center;height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:700;text-decoration:none;transition:border-color 150ms}.ds-nav-lang:hover{border-color:rgba(255,255,255,.7)}.ds-nav-contact{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:14px;font-weight:700;text-decoration:none;transition:border-color 150ms,background-color 150ms}.ds-nav-contact:hover{border-color:#fff;background:rgba(255,255,255,.06)}.ds-nav-quote{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ks-accent,#b88a5a);color:var(--ks-navy,#001112);font-size:14px;font-weight:800;white-space:nowrap;text-decoration:none;transition:background-color 150ms}.ds-nav-quote:hover{background:var(--ks-accent-strong,#a5794d)}.ds-nav a:focus-visible{outline:3px solid var(--ks-accent-soft,#e7c99a);outline-offset:2px;box-shadow:0 0 0 2px var(--ks-navy,#001112)}"
     },
     {
@@ -541,16 +541,16 @@
     ],
     "dos": [
       "Do lead with global ocean and air logistics, WCA network, and ocean freight strength.",
-      "Do use the official KS WAYS logo assets instead of text placeholders.",
+      "Do use the official KSWAYS logo assets instead of text placeholders.",
       "Do keep CTAs clear: quote, partner enquiry, schedule consultation.",
       "Do verify mobile typography, CTA stacking, footer links, and proof cards at `390px` width.",
       "Do preserve high contrast between dark surfaces and white/gold text, and verify any accent pairing against the contrast table in **Colors** before shipping.",
-      "Do use `KS WAYS` with a space in public-facing brand copy.",
+      "Do write the brand as `KSWAYS`, one word, in public-facing copy.",
       "Do keep the public tone polished, concise, and partner-ready."
     ],
     "donts": [
-      "Do not describe KS WAYS primarily as a Korea-based local company.",
-      "Do not spell the visible brand as `KSWAYS`, `KSWays`, or `KS Ways` — `KS WAYS` is the only correct form. The one exemption is the registered legal name `KSWAYS CO.,LTD.` as an exact string. Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_BOOKING_URL` do not false-positive.",
+      "Do not describe KSWAYS primarily as a Korea-based local company.",
+      "Do not put a space in the brand or change its case (`KS WAYS`, `KS Ways`, `KSWays`) — `KSWAYS` is the only correct form (owner decision 2026-12-26). Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_BOOKING_URL` do not false-positive.",
       "Do not add arbitrary colors outside the navy/bronze/gold/steel/paper palette.",
       "Do not place white text on the bronze accent (`#B88A5A`); it measures 3.08:1 and fails WCAG AA.",
       "Do not change a palette value in one component only — the palette is asserted site-wide by `src/brand-palette.test.ts`.",

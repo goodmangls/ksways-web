@@ -25,7 +25,7 @@ function storeSubmissionId(id: string) {
 /** Posts the request to /api/quote. Pressing again while sending, or after a lost answer, never sends twice. */
 export function useQuoteSend(locale: QuoteLocale) {
   const [sending, setSending] = useState(false);
-  /** The address KS WAYS will reply to, once the server has confirmed the request. */
+  /** The address KSWAYS will reply to, once the server has confirmed the request. */
   const [sentTo, setSentTo] = useState<string | null>(null);
   const trapRef = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false);

@@ -1,4 +1,4 @@
-# KS WAYS Website Copy, SEO, and AEO Strategy
+# KSWAYS Website Copy, SEO, and AEO Strategy
 
 This document defines the professional public copy direction for `ksways.co` and provides a scalable content system for search engine optimization (SEO) and answer engine optimization (AEO).
 
@@ -7,7 +7,7 @@ It should be used as the source of truth for homepage copy, service-page expansi
 > **Positioning lock (2026-09-09)**
 >
 > 1. **Main offer**: Ocean and air logistics **from Korea to worldwide destinations** (ocean-led, air as core companion).
-> 2. **Business model**: Global forwarding through **WCA and MPL partner networking** — primary audience is overseas freight forwarders / WCA and MPL partners who appoint KS WAYS as Korea origin agent. MPL (MarcoPoloLine Group) membership started 2026-12-18; see "MPL membership" below.
+> 2. **Business model**: Global forwarding through **WCA and MPL partner networking** — primary audience is overseas freight forwarders / WCA and MPL partners who appoint KSWAYS as Korea origin agent. MPL (MarcoPoloLine Group) membership started 2026-12-18; see "MPL membership" below.
 > 3. **Do not claim China/Japan or NE Asia regional coverage — anywhere.** The business is Korea-origin ocean and air; regional-coverage language misstates it. Removed from the live site on 2026-09-17, and `content.test.ts` / `seo.test.ts` / `service-pages.test.ts` now fail the build if it returns. Keep Korea geography. Exporters/importers/brands remain secondary audiences.
 
 ---
@@ -16,17 +16,17 @@ It should be used as the source of truth for homepage copy, service-page expansi
 
 ### Core positioning
 
-KS WAYS is a Korea-origin ocean and air logistics company that moves cargo from Korea to worldwide destinations, with ocean freight as its core strength. Through WCA partner networking, KS WAYS serves as the Korea origin agent for overseas freight forwarders and WCA partners who need reliable local execution, routing, and shipment coordination out of Korea.
+KSWAYS is a Korea-origin ocean and air logistics company that moves cargo from Korea to worldwide destinations, with ocean freight as its core strength. Through WCA partner networking, KSWAYS serves as the Korea origin agent for overseas freight forwarders and WCA partners who need reliable local execution, routing, and shipment coordination out of Korea.
 
 ### One-line positioning
 
-**KS WAYS delivers ocean and air freight from Korea to worldwide destinations through WCA partner networking, serving overseas forwarders as their trusted Korea origin agent.**
+**KSWAYS delivers ocean and air freight from Korea to worldwide destinations through WCA partner networking, serving overseas forwarders as their trusted Korea origin agent.**
 
 ### Short positioning paragraph
 
-KS WAYS is a Korea-origin global logistics company providing ocean freight and air freight from Korea to worldwide destinations. Our primary role is Korea origin agent for overseas freight forwarders and WCA partners: we handle local pickup, carrier coordination, documentation, and shipment execution so partners can offer Korea-origin lanes with confidence. Ocean freight is our core strength, air freight is a core companion mode, and pickup under any Incoterms® rule (EXW, FCA, FOB, CIF, DAP, DDP), special cargo handling, and cross-border support round out our service capability. WCA partner networking drives our global reach.
+KSWAYS is a Korea-origin global logistics company providing ocean freight and air freight from Korea to worldwide destinations. Our primary role is Korea origin agent for overseas freight forwarders and WCA partners: we handle local pickup, carrier coordination, documentation, and shipment execution so partners can offer Korea-origin lanes with confidence. Ocean freight is our core strength, air freight is a core companion mode, and pickup under any Incoterms® rule (EXW, FCA, FOB, CIF, DAP, DDP), special cargo handling, and cross-border support round out our service capability. WCA partner networking drives our global reach.
 
-### What KS WAYS should sound like
+### What KSWAYS should sound like
 
 - Professional, direct, and calm.
 - Korea-origin, ocean-strong, and partner-network driven global forwarding.
@@ -74,11 +74,11 @@ KS WAYS is a Korea-origin global logistics company providing ocean freight and a
 
 ### SEO goal
 
-Build topical authority around Korea-origin ocean and air freight to worldwide destinations so KS WAYS can rank for commercial and informational searches from overseas freight forwarders, WCA partners, and secondarily from exporters, importers, and logistics partners looking for a Korea origin agent.
+Build topical authority around Korea-origin ocean and air freight to worldwide destinations so KSWAYS can rank for commercial and informational searches from overseas freight forwarders, WCA partners, and secondarily from exporters, importers, and logistics partners looking for a Korea origin agent.
 
 ### AEO goal
 
-Make KS WAYS easy for answer engines, AI search, and featured snippets to cite when users ask practical logistics questions such as:
+Make KSWAYS easy for answer engines, AI search, and featured snippets to cite when users ask practical logistics questions such as:
 
 - Who can handle freight forwarding from Korea?
 - How do I ship cargo from Korea to Europe?
@@ -89,7 +89,7 @@ Make KS WAYS easy for answer engines, AI search, and featured snippets to cite w
 
 ### Primary entity signals
 
-- Company: KS WAYS (brand) / KSWAYS CO.,LTD. (registered legal name, 사업자등록번호 196-81-01177).
+- Company: KSWAYS (brand) / KSWAYS CO.,LTD. (registered legal name, 사업자등록번호 196-81-01177).
 - Category: Global logistics company, freight forwarder, Korea origin agent.
 - Geography: Korea origin, worldwide destinations. (Do not name China / Japan / NE Asia as covered regions — see the positioning lock.)
 - Services: Ocean freight, air freight, cross-border logistics, project cargo support, WCA partner networking.
@@ -214,23 +214,23 @@ Future pillar page for Korea-origin ocean & air worldwide / WCA partners could l
 
 ### Meta title options
 
-1. `KS WAYS — Global Ocean & Air Logistics Company`
-2. `KS WAYS — Ocean-Led Freight Forwarding and Air Logistics`
-3. `KS WAYS — The Smart Way to Global Logistics`
+1. `KSWAYS — Global Ocean & Air Logistics Company`
+2. `KSWAYS — Ocean-Led Freight Forwarding and Air Logistics`
+3. `KSWAYS — The Smart Way to Global Logistics`
 
 Recommended default:
 
-`KS WAYS — Global Ocean & Air Logistics Company`
+`KSWAYS — Global Ocean & Air Logistics Company`
 
 ### Meta description options
 
-1. `KS WAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
-2. `Move global cargo with KS WAYS through ocean freight, air freight, cross-border logistics, local handling, and WCA-backed partner cooperation from Korea.`
-3. `KS WAYS helps overseas forwarders, WCA partners, exporters, and importers coordinate Korea-origin shipments with practical routing, clear communication, and reliable execution.`
+1. `KSWAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
+2. `Move global cargo with KSWAYS through ocean freight, air freight, cross-border logistics, local handling, and WCA-backed partner cooperation from Korea.`
+3. `KSWAYS helps overseas forwarders, WCA partners, exporters, and importers coordinate Korea-origin shipments with practical routing, clear communication, and reliable execution.`
 
 Recommended default:
 
-`KS WAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
+`KSWAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
 
 ### H1 options
 
@@ -248,11 +248,11 @@ SEO-recommended alternative: `Korea ocean and air freight to worldwide destinati
 
 Recommended:
 
-`KS WAYS moves ocean and air cargo from Korea to worldwide destinations through WCA partner networking. Overseas forwarders and WCA partners appoint us as their Korea origin agent for reliable local execution, routing, and shipment coordination.`
+`KSWAYS moves ocean and air cargo from Korea to worldwide destinations through WCA partner networking. Overseas forwarders and WCA partners appoint us as their Korea origin agent for reliable local execution, routing, and shipment coordination.`
 
 SEO-expanded alternative:
 
-`KS WAYS is a Korea-origin logistics company helping overseas freight forwarders, WCA partners, exporters, and importers coordinate ocean freight, air freight, and cross-border logistics from Korea to worldwide destinations with ocean freight as a core strength.`
+`KSWAYS is a Korea-origin logistics company helping overseas freight forwarders, WCA partners, exporters, and importers coordinate ocean freight, air freight, and cross-border logistics from Korea to worldwide destinations with ocean freight as a core strength.`
 
 ### Primary CTA
 
@@ -267,7 +267,7 @@ Recommended:
 ### Secondary CTA
 
 - `Explore Partner Network`
-- `Partner with KS WAYS`
+- `Partner with KSWAYS`
 - `Work with Our Korea Team`
 
 Recommended:
@@ -318,7 +318,7 @@ Recommended:
 
 #### Body
 
-`KS WAYS supports core freight modes and cross-border cargo flows with a clean operating rhythm: understand the shipment, select the route, coordinate the handoff, and keep partners informed.`
+`KSWAYS supports core freight modes and cross-border cargo flows with a clean operating rhythm: understand the shipment, select the route, coordinate the handoff, and keep partners informed.`
 
 #### Service cards
 
@@ -350,7 +350,7 @@ Recommended:
 
 #### Body
 
-`Overseas freight forwarders and WCA partners appoint KS WAYS as their Korea-side origin agent. We handle local execution — pickup, carrier coordination, documentation, and shipment follow-up — so partners can confidently serve Korea-origin lanes worldwide.`
+`Overseas freight forwarders and WCA partners appoint KSWAYS as their Korea-side origin agent. We handle local execution — pickup, carrier coordination, documentation, and shipment follow-up — so partners can confidently serve Korea-origin lanes worldwide.`
 
 #### Proof points
 
@@ -361,16 +361,16 @@ Recommended:
 
 #### MPL membership (MarcoPoloLine Group)
 
-KS WAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18. MPL is a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. Source review and decisions: `docs/01-plan/features/mpl-membership-content.md`.
+KSWAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18. MPL is a freight forwarding network founded in 2006 and headquartered in Genoa, Italy. Source review and decisions: `docs/01-plan/features/mpl-membership-content.md`.
 
 - **Order and weight**: name WCA first ("WCA and MPL", "WCA·MPL"), but show both networks with equal weight. Marks render at the same height (`NetworkBadge`).
 - **Names**: write `MarcoPoloLine Group (MPL)` on first use in body text, then `MPL`. Labels may use `MPL` alone.
 - **Dates**: never state a start date earlier than December 2026.
 - **Don't**:
   - Claim an exclusive MPL agency for Korea (MPL allows up to 5 members per country; another Korean member exists).
-  - Present the MPL Payment Protection Plan (PPP) as a guarantee or quote its amounts. KS WAYS is a full member, so PPP participation is mandatory and may be stated as a fact: `As a full member, KS WAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms.`
+  - Present the MPL Payment Protection Plan (PPP) as a guarantee or quote its amounts. KSWAYS is a full member, so PPP participation is mandatory and may be stated as a fact: `As a full member, KSWAYS takes part in the MPL Payment Protection Plan (PPP), which operates under MPL’s own terms.`
   - Copy MPL's office or country counts without a date; MPL's own pages disagree.
-  - Reuse MPL's marketing lines as KS WAYS claims.
+  - Reuse MPL's marketing lines as KSWAYS claims.
 
 | Place | EN | KR |
 |---|---|---|
@@ -378,12 +378,12 @@ KS WAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18
 | Network headline | `Partner networks behind every Korea-origin shipment.` | `한국발 화물을 잇는 글로벌 파트너 네트워크.` |
 | Footer credential | `WCA · MPL Member` — `Global partner networks` | `WCA·MPL 회원사` — `글로벌 파트너 네트워크` |
 | Hero lead (first body use, full name) | `… WCA and MarcoPoloLine Group (MPL) partner cooperation …` | `… WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율 …` |
-| Home SEO description (`homeSeo`) | `… and a WCA and MarcoPoloLine Group (MPL) member, …`; share preview `… as a WCA and MPL member.` | `KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 …`; share preview `… WCA·MPL 회원 해상·항공 물류회사 …` |
+| Home SEO description (`homeSeo`) | `… and a WCA and MarcoPoloLine Group (MPL) member, …`; share preview `… as a WCA and MPL member.` | `KSWAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 …`; share preview `… WCA·MPL 회원 해상·항공 물류회사 …` |
 | Footer mark alt text | `WCAworld member` · `MarcoPoloLine Group (MPL) member` | `WCAworld 회원사` · `MarcoPoloLine Group(MPL) 회원사` |
 
 #### WCAworld member tools (WQS · PartnerPay)
 
-KS WAYS works with WCAworld member partners through two WCAworld member benefits. Shown in the home network section (compact) and on `/network/korea-agent-network` (full section + FAQ).
+KSWAYS works with WCAworld member partners through two WCAworld member benefits. Shown in the home network section (compact) and on `/network/korea-agent-network` (full section + FAQ).
 
 **Source review** — wcaworld.com/Benefits, wcaworldquotationsystem.com, wcaworldpartnerpay.com (reviewed 2026-10-05):
 
@@ -393,11 +393,11 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 | Who can use it | WCAworld members (free member benefit) | Every WCAworld registered company, including affiliated networks (free member benefit) |
 | WCAworld's stated value | Specific RFQs → accurate quotes, fewer back-and-forth emails, member verification skipped, fewer payment-term problems; partners compared on value, not only price. iOS/Android "WQS" app | Manage payables and receivables in one place; WCAworld says it is fee-free and the members' payment method of choice |
 
-**How KS WAYS talks about them** — by what they *do* for the partner, never with WCAworld's own marketing claims:
+**How KSWAYS talks about them** — by what they *do* for the partner, never with WCAworld's own marketing claims:
 
-- ✅ "Send RFQs to KS WAYS through WCAworld's member-only quotation platform."
-- ✅ "Settle shipments with KS WAYS through WCAworld's member-to-member payment system."
-- ❌ "Save thousands of dollars", "without any fees", "free transfers", "cheapest" — these are WCAworld's claims about its own service, KS WAYS cannot guarantee them, and they fall under **Words to avoid** (guaranteed savings). Enforced in `ServiceLandingPage.render.test.tsx` and `HomePage.render.test.tsx`.
+- ✅ "Send RFQs to KSWAYS through WCAworld's member-only quotation platform."
+- ✅ "Settle shipments with KSWAYS through WCAworld's member-to-member payment system."
+- ❌ "Save thousands of dollars", "without any fees", "free transfers", "cheapest" — these are WCAworld's claims about its own service, KSWAYS cannot guarantee them, and they fall under **Words to avoid** (guaranteed savings). Enforced in `ServiceLandingPage.render.test.tsx` and `HomePage.render.test.tsx`.
 - ❌ Don't imply WQS replaces direct contact — `info@ksways.co` stays the default enquiry path.
 - Always write the full product names on first use: `WCAworld Quotation System`, `WCAworld PartnerPay`. `WQS` only after the full name.
 
@@ -406,16 +406,16 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 | | EN | KR |
 |---|---|---|
 | Heading | `Work with us through WCAworld` | `WCAworld 회원 도구로 협업하기` |
-| WQS | `Send RFQs to KS WAYS through WCAworld’s member-only quotation platform.` | `WCAworld 회원 전용 견적 플랫폼으로 KS WAYS에 RFQ를 보내실 수 있습니다.` |
-| PartnerPay | `Settle shipments with KS WAYS through WCAworld’s member-to-member payment system.` | `WCAworld 회원 간 결제 시스템으로 KS WAYS와 운송 정산을 처리합니다.` |
+| WQS | `Send RFQs to KSWAYS through WCAworld’s member-only quotation platform.` | `WCAworld 회원 전용 견적 플랫폼으로 KSWAYS에 RFQ를 보내실 수 있습니다.` |
+| PartnerPay | `Settle shipments with KSWAYS through WCAworld’s member-to-member payment system.` | `WCAworld 회원 간 결제 시스템으로 KSWAYS와 운송 정산을 처리합니다.` |
 
 **Partner network page — full section**
 
 - Kicker: `For WCAworld members`
 - Headline: `Quote and settle through WCAworld`
-- Body: `If your company is a WCAworld member, you can work with KS WAYS through the network’s own member tools: RFQs through the WCAworld Quotation System and shipment settlement through WCAworld PartnerPay.`
-- WQS: `WCAworld’s member-only platform for sending and receiving RFQs. A detailed RFQ — route, cargo, dimensions, Incoterms, and ready date — lets KS WAYS return an accurate quote with less back-and-forth.`
-- PartnerPay: `WCAworld’s company-to-company payment system for its members. Partners can pay and receive shipment settlements with KS WAYS through their PartnerPay account.`
+- Body: `If your company is a WCAworld member, you can work with KSWAYS through the network’s own member tools: RFQs through the WCAworld Quotation System and shipment settlement through WCAworld PartnerPay.`
+- WQS: `WCAworld’s member-only platform for sending and receiving RFQs. A detailed RFQ — route, cargo, dimensions, Incoterms, and ready date — lets KSWAYS return an accurate quote with less back-and-forth.`
+- PartnerPay: `WCAworld’s company-to-company payment system for its members. Partners can pay and receive shipment settlements with KSWAYS through their PartnerPay account.`
 
 **Seal assets** — official high-resolution sources (WQS 1917px from wcaworldquotationsystem.com, PartnerPay 400px from wcaworldpartnerpay.com), trimmed to 384px: `public/assets/wca-wqs-seal.png`, `public/assets/wca-partnerpay-seal.png`. The 150px / 200px files on the wcaworld.com benefit pages are too soft for retina. Never recolor or crop a seal.
 
@@ -431,7 +431,7 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 #### Body
 
-`From the first request to final delivery, KS WAYS keeps the process focused on the facts that matter: cargo readiness, route feasibility, cost, risk, and timing.`
+`From the first request to final delivery, KSWAYS keeps the process focused on the facts that matter: cargo readiness, route feasibility, cost, risk, and timing.`
 
 #### Steps
 
@@ -480,32 +480,32 @@ KS WAYS works with WCAworld member partners through two WCAworld member benefits
 
 ### Meta title options
 
-1. `KS WAYS — 글로벌 해상·항공 물류회사`
-2. `KS WAYS — 해상과 항공을 책임지는 글로벌 물류회사`
-3. `KS WAYS — 글로벌 물류를 위한 스마트한 길`
+1. `KSWAYS — 글로벌 해상·항공 물류회사`
+2. `KSWAYS — 해상과 항공을 책임지는 글로벌 물류회사`
+3. `KSWAYS — 글로벌 물류를 위한 스마트한 길`
 
 Recommended default:
 
-`KS WAYS — 글로벌 해상·항공 물류회사`
+`KSWAYS — 글로벌 해상·항공 물류회사`
 
 ### Meta description options
 
-1. `KS WAYS는 한국발 전세계 해상·항공 물류회사로, WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트 역할을 수행합니다.`
-2. `KS WAYS는 수출입 기업, 해외 포워더, WCA 파트너의 한국발 해상·항공 화물을 실무 중심으로 조율하는 글로벌 물류회사입니다.`
+1. `KSWAYS는 한국발 전세계 해상·항공 물류회사로, WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트 역할을 수행합니다.`
+2. `KSWAYS는 수출입 기업, 해외 포워더, WCA 파트너의 한국발 해상·항공 화물을 실무 중심으로 조율하는 글로벌 물류회사입니다.`
 
 Recommended default:
 
-`KS WAYS는 한국발 전세계 해상·항공 물류회사로, WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트 역할을 수행합니다.`
+`KSWAYS는 한국발 전세계 해상·항공 물류회사로, WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트 역할을 수행합니다.`
 
 ### Korean positioning paragraph
 
-`KS WAYS는 한국발 전세계 해상·항공 물류를 책임지는 글로벌 물류회사입니다. WCA 파트너 네트워킹을 기반으로 해외 포워더 및 WCA 파트너의 한국 오리진 에이전트로서, 현지 픽업·선사 조율·서류·선적 실행을 담당합니다. 해상물류가 핵심 강점이며, 항공물류·크로스보더·인코텀즈별 픽업(EXW·FCA·FOB·CIF·DAP·DDP)·프로젝트 화물 지원까지 실무 중심의 라우팅과 명확한 커뮤니케이션으로 운송 과정을 조율합니다.`
+`KSWAYS는 한국발 전세계 해상·항공 물류를 책임지는 글로벌 물류회사입니다. WCA 파트너 네트워킹을 기반으로 해외 포워더 및 WCA 파트너의 한국 오리진 에이전트로서, 현지 픽업·선사 조율·서류·선적 실행을 담당합니다. 해상물류가 핵심 강점이며, 항공물류·크로스보더·인코텀즈별 픽업(EXW·FCA·FOB·CIF·DAP·DDP)·프로젝트 화물 지원까지 실무 중심의 라우팅과 명확한 커뮤니케이션으로 운송 과정을 조율합니다.`
 
 ### Korean FAQ style answer
 
-**Q. KS WAYS는 어떤 회사인가요?**
+**Q. KSWAYS는 어떤 회사인가요?**
 
-`KS WAYS는 한국발 전세계 해상·항공 물류를 책임지는 글로벌 물류회사입니다. WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트로서, 해운 강점을 기반으로 실무 중심의 파트너 협력을 제공합니다.`
+`KSWAYS는 한국발 전세계 해상·항공 물류를 책임지는 글로벌 물류회사입니다. WCA 파트너 네트워킹을 통해 해외 포워더의 한국 오리진 에이전트로서, 해운 강점을 기반으로 실무 중심의 파트너 협력을 제공합니다.`
 
 ---
 
@@ -513,59 +513,59 @@ Recommended default:
 
 These questions should be used for future FAQ sections, structured data, and answer-engine snippets. Answers should stay factual, concise, and operational.
 
-### Q1. What does KS WAYS do?
+### Q1. What does KSWAYS do?
 
-KS WAYS is a Korea-origin ocean and air logistics company that moves cargo from Korea to worldwide destinations. Through WCA partner networking, KS WAYS serves as the Korea origin agent for overseas freight forwarders and WCA partners, with ocean freight as a core strength.
+KSWAYS is a Korea-origin ocean and air logistics company that moves cargo from Korea to worldwide destinations. Through WCA partner networking, KSWAYS serves as the Korea origin agent for overseas freight forwarders and WCA partners, with ocean freight as a core strength.
 
-### Q2. Is KS WAYS a freight forwarder in Korea?
+### Q2. Is KSWAYS a freight forwarder in Korea?
 
-Yes. KS WAYS is a WCA member logistics company providing Korea-origin ocean freight, air freight, and practical shipment coordination to worldwide destinations. Overseas forwarders and WCA partners appoint KS WAYS as their Korea origin agent.
+Yes. KSWAYS is a WCA member logistics company providing Korea-origin ocean freight, air freight, and practical shipment coordination to worldwide destinations. Overseas forwarders and WCA partners appoint KSWAYS as their Korea origin agent.
 
-### Q3. Can KS WAYS support shipments from Korea to Europe?
+### Q3. Can KSWAYS support shipments from Korea to Europe?
 
-KS WAYS can support Korea-connected shipments to Europe through air freight, ocean freight, and partner-coordinated routing. The best option depends on cargo details, Incoterms, ready date, destination, and schedule requirements.
+KSWAYS can support Korea-connected shipments to Europe through air freight, ocean freight, and partner-coordinated routing. The best option depends on cargo details, Incoterms, ready date, destination, and schedule requirements.
 
-### Q4. Can KS WAYS handle EXW pickup in Korea?
+### Q4. Can KSWAYS handle EXW pickup in Korea?
 
 > English: asked on `/services/exw-pickup-korea` only, not on the home page (2026-12-25). An English question appears on one page only.
 
-KS WAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.
+KSWAYS can review EXW pickup requirements in Korea, including shipper location, cargo dimensions, loading conditions, vehicle access, stuffing requirements, and local handling needs. Final feasibility depends on the cargo and pickup site conditions.
 
 ### Q5. What information is needed for a freight quote?
 
 A freight quote usually requires origin, destination, Incoterms, cargo description, dimensions, gross weight, package count, cargo ready date, service mode, pickup conditions, and any special handling requirements.
 
-### Q6. Does KS WAYS handle both air freight and ocean freight?
+### Q6. Does KSWAYS handle both air freight and ocean freight?
 
-Yes. KS WAYS supports air freight for urgent or high-value cargo and ocean freight for FCL or LCL shipments where container routing and cost efficiency are important.
+Yes. KSWAYS supports air freight for urgent or high-value cargo and ocean freight for FCL or LCL shipments where container routing and cost efficiency are important.
 
-### Q7. Does KS WAYS work with overseas logistics agents?
+### Q7. Does KSWAYS work with overseas logistics agents?
 
-Yes. KS WAYS serves as a Korea origin agent for overseas freight forwarders and WCA partners through WCA partner networking. We handle Korea-side origin execution — pickup, carrier coordination, documentation, and shipment follow-up — with responsive communication and clear operational handoffs.
+Yes. KSWAYS serves as a Korea origin agent for overseas freight forwarders and WCA partners through WCA partner networking. We handle Korea-side origin execution — pickup, carrier coordination, documentation, and shipment follow-up — with responsive communication and clear operational handoffs.
 
-### Q8. Can KS WAYS support special loading or container stuffing?
+### Q8. Can KSWAYS support special loading or container stuffing?
 
-KS WAYS can review special loading, pickup, and container stuffing requirements case by case. Required details include cargo size, weight, packaging, loading equipment availability, site access, and whether the shipper can assist with loading.
+KSWAYS can review special loading, pickup, and container stuffing requirements case by case. Required details include cargo size, weight, packaging, loading equipment availability, site access, and whether the shipper can assist with loading.
 
-### Q9. What makes KS WAYS different?
+### Q9. What makes KSWAYS different?
 
-KS WAYS focuses on Korea-origin ocean and air freight to worldwide destinations, clear partner communication, and accountable shipment coordination rather than generic rate forwarding. Through WCA partner networking, overseas forwarders appoint KS WAYS as their trusted Korea origin agent for reliable local execution and responsive cooperation.
+KSWAYS focuses on Korea-origin ocean and air freight to worldwide destinations, clear partner communication, and accountable shipment coordination rather than generic rate forwarding. Through WCA partner networking, overseas forwarders appoint KSWAYS as their trusted Korea origin agent for reliable local execution and responsive cooperation.
 
-### Q10. How can I contact KS WAYS?
+### Q10. How can I contact KSWAYS?
 
-For quotation, partnership, or consultation enquiries, contact KS WAYS through the official group email `info@ksways.co`. The website CTA can also request a Google Meet / Cal.com consultation slot.
+For quotation, partnership, or consultation enquiries, contact KSWAYS through the official group email `info@ksways.co`. The website CTA can also request a Google Meet / Cal.com consultation slot.
 
-### Q11. Can WCAworld members send RFQs to KS WAYS through WQS?
+### Q11. Can WCAworld members send RFQs to KSWAYS through WQS?
 
-Yes. WCAworld members can send RFQs to KS WAYS through the WCAworld Quotation System (WQS), WCAworld’s member-only quotation platform. Enquiries can also be sent to `info@ksways.co`.
+Yes. WCAworld members can send RFQs to KSWAYS through the WCAworld Quotation System (WQS), WCAworld’s member-only quotation platform. Enquiries can also be sent to `info@ksways.co`.
 
-### Q12. Does KS WAYS accept WCAworld PartnerPay?
+### Q12. Does KSWAYS accept WCAworld PartnerPay?
 
-Yes. KS WAYS can settle shipments with WCAworld member partners through WCAworld PartnerPay, the network’s company-to-company payment system.
+Yes. KSWAYS can settle shipments with WCAworld member partners through WCAworld PartnerPay, the network’s company-to-company payment system.
 
-### Q13. Does KS WAYS follow the WCAworld Code of Ethics?
+### Q13. Does KSWAYS follow the WCAworld Code of Ethics?
 
-Yes. As a WCA Inter Global member, KS WAYS follows the WCAworld Code of Ethics: prompt and precise quotes, written agreements, settlement in the quoted currency, extra charges at actual cost, no back-selling, lawful cargo only, and WCAworld dispute resolution when needed.
+Yes. As a WCA Inter Global member, KSWAYS follows the WCAworld Code of Ethics: prompt and precise quotes, written agreements, settlement in the quoted currency, extra charges at actual cost, no back-selling, lawful cargo only, and WCAworld dispute resolution when needed.
 
 Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
@@ -581,11 +581,11 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Meta title
 
-`Air Freight Korea — KS WAYS Global Logistics`
+`Air Freight Korea — KSWAYS Global Logistics`
 
 #### Meta description
 
-`KS WAYS supports Korea-origin air freight to worldwide destinations for urgent, high-value, and time-sensitive cargo with practical routing, partner coordination, and clear shipment follow-up.`
+`KSWAYS supports Korea-origin air freight to worldwide destinations for urgent, high-value, and time-sensitive cargo with practical routing, partner coordination, and clear shipment follow-up.`
 
 #### H1
 
@@ -593,13 +593,13 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Intro
 
-`When timing matters, air freight needs fast review, accurate cargo information, and clear coordination between shipper, carrier, airport, and destination partner. KS WAYS helps overseas forwarders, WCA partners, exporters, and importers move Korea-origin air cargo to worldwide destinations with practical routing and responsive coordination.`
+`When timing matters, air freight needs fast review, accurate cargo information, and clear coordination between shipper, carrier, airport, and destination partner. KSWAYS helps overseas forwarders, WCA partners, exporters, and importers move Korea-origin air cargo to worldwide destinations with practical routing and responsive coordination.`
 
 #### Key sections
 
 - `When to use air freight`
 - `Information needed for an air freight quote`
-- `How KS WAYS coordinates air cargo`
+- `How KSWAYS coordinates air cargo`
 - `Common air freight questions`
 
 ### 7.2 Ocean Freight Korea
@@ -610,11 +610,11 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Meta title
 
-`Ocean Freight Korea — FCL and LCL Logistics by KS WAYS`
+`Ocean Freight Korea — FCL and LCL Logistics by KSWAYS`
 
 #### Meta description
 
-`KS WAYS supports Korea-origin ocean freight to worldwide destinations, including FCL, LCL, container loading review, carrier coordination, and overseas partner handoff.`
+`KSWAYS supports Korea-origin ocean freight to worldwide destinations, including FCL, LCL, container loading review, carrier coordination, and overseas partner handoff.`
 
 #### H1
 
@@ -622,7 +622,7 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Intro
 
-`Ocean freight is often the right choice for larger, heavier, or less time-sensitive cargo from Korea. KS WAYS supports FCL and LCL shipment coordination from Korea to worldwide destinations, with attention to cargo dimensions, container suitability, loading requirements, destination needs, and schedule constraints. Overseas forwarders and WCA partners rely on us for Korea-side origin execution.`
+`Ocean freight is often the right choice for larger, heavier, or less time-sensitive cargo from Korea. KSWAYS supports FCL and LCL shipment coordination from Korea to worldwide destinations, with attention to cargo dimensions, container suitability, loading requirements, destination needs, and schedule constraints. Overseas forwarders and WCA partners rely on us for Korea-side origin execution.`
 
 #### Key sections
 
@@ -643,9 +643,9 @@ Q11–Q13 are live on `/network/korea-agent-network` and in its FAQ JSON-LD.
 
 #### Meta description
 
-`Appoint KS WAYS for EXW pickup in Korea: supplier pickup, export clearance coordination, and handover to your nominated consolidator.`
+`Appoint KSWAYS for EXW pickup in Korea: supplier pickup, export clearance coordination, and handover to your nominated consolidator.`
 
-Previous (until 2026-12-23): `KS WAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
+Previous (until 2026-12-23): `KSWAYS reviews EXW pickup in Korea, including cargo readiness, vehicle access, loading conditions, container stuffing, local handling, and export coordination.`
 
 #### H1
 
@@ -655,9 +655,9 @@ Previous (until 2026-12-23): `KS WAYS reviews EXW pickup in Korea, including car
 
 The first sentence is the direct answer to the buyer's question (it sits beside the H1 and opens the Service JSON-LD):
 
-`Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated.`
+`Overseas buyers can appoint KSWAYS as their Korea-side forwarder under EXW, including when a consolidator abroad is already nominated.`
 
-The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, *coordinates* Korean export clearance and *hands over* to the nominated consolidator or carrier, "subject to exporter documentation, cargo acceptance, and the agreed scope".
+The rest of the intro states the scope conditionally: KSWAYS *reviews* pickup, *coordinates* Korean export clearance and *hands over* to the nominated consolidator or carrier, "subject to exporter documentation, cargo acceptance, and the agreed scope".
 
 #### Key sections (2026-12-23, SEO/AEO brief §1)
 
@@ -666,18 +666,18 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 - `Already have an LCL booking?` — deliver to the consolidator's booking and CFS; never book the same cargo twice.
 - `Not booked yet?` — confirm the nominated party accepts the cargo, agree scope and cost before pickup.
 - `Export and import clearance are separate`
-- `What an EXW quote covers` — what a quote is made of: the KS WAYS service charge and third-party costs (trucking, export brokerage, CFS). Describe the parts only. No prices, and no claim about how KS WAYS bills them (itemised, at cost) until the owner confirms it.
+- `What an EXW quote covers` — what a quote is made of: the KSWAYS service charge and third-party costs (trucking, export brokerage, CFS). Describe the parts only. No prices, and no claim about how KSWAYS bills them (itemised, at cost) until the owner confirms it.
 - `How to avoid pickup delays`
 
 #### EXW claim rules
 
-- KS WAYS **coordinates** Korean export clearance. Don't write that KS WAYS files the declaration or clears the cargo itself: whether it files directly or through a customs broker is not yet confirmed by the owner.
+- KSWAYS **coordinates** Korean export clearance. Don't write that KSWAYS files the declaration or clears the cargo itself: whether it files directly or through a customs broker is not yet confirmed by the owner.
 - Under EXW the contract puts export clearance on the buyer's side, but the Korean export declaration still needs exporter information and documents from the supplier. Say that, and don't state Korean customs law beyond it.
 - The FAQ "Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?" and its answer are fixed wording from the brief. Pinned in `service-pages.test.ts`.
 - Don't cite a specific buyer enquiry, customer or booking on the page.
 - The page's quote CTA is `/quote?service=exw-pickup`: Incoterms EXW, mode left as "Not sure".
 
-#### Incoterms rules (source: WCAworld Incoterms® 2020 chart, Dropbox `KS WAYS/WCA_Incoterms2020.pdf`)
+#### Incoterms rules (source: WCAworld Incoterms® 2020 chart, Dropbox `KSWAYS/WCA_Incoterms2020.pdf`)
 
 - Cite **Incoterms® 2020** when the site explains a term. The 2010 chart (`WCA_Incoterms.pdf`) is superseded — do not copy from it. In particular, **DAT no longer exists**; 2020 replaced it with **DPU** (Delivered at Place Unloaded). Asserted in `ServiceLandingPage.render.test.tsx`.
 - 2020 has 11 terms. All modes: EXW, FCA, CPT, CIP, DAP, DPU, DDP. Sea and inland waterway only: FAS, FOB, CFR, CIF. Don't offer FOB/CFR/CIF as air-freight terms in examples. Use FCA instead.
@@ -693,7 +693,7 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 
 #### Meta title
 
-`Incoterms from Korea — EXW, FCA, FOB, CIF, DAP, DDP | KS WAYS`
+`Incoterms from Korea — EXW, FCA, FOB, CIF, DAP, DDP | KSWAYS`
 
 #### H1
 
@@ -702,7 +702,7 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 #### Structure
 
 - Lead: the term decides who books the main carriage, who clears export, and where risk passes. Name both sides: buyer-nominated (EXW, FCA, FOB) and seller-arranged (C and D rules).
-- Term grid: all 11 rules in E / F / C / D families (structure borrowed from the 2026-11-05 benchmark, Asia Shipping's Incoterms article, but on the 2020 rules, not their 2010 list). Each card has the code, name, mode (`All modes` / `Sea & inland waterway only`), and the delivery and risk point from the WCAworld 2020 chart. Each family states who books the main carriage and what KS WAYS does in Korea.
+- Term grid: all 11 rules in E / F / C / D families (structure borrowed from the 2026-11-05 benchmark, Asia Shipping's Incoterms article, but on the 2020 rules, not their 2010 list). Each card has the code, name, mode (`All modes` / `Sea & inland waterway only`), and the delivery and risk point from the WCAworld 2020 chart. Each family states who books the main carriage and what KSWAYS does in Korea.
 - EXW card links to `/services/exw-pickup-korea`; the EXW page links back under "Related".
 - DDP is always framed as a case-by-case review with destination partners, since the seller pays import duties and taxes. Asserted in `ServiceLandingPage.render.test.tsx`.
 - State what the term does not settle (price, payment, ownership) and that choosing a term is between buyer and seller.
@@ -717,11 +717,11 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 
 #### Meta title
 
-`Korea Logistics Agent Network — Partner with KS WAYS`
+`Korea Logistics Agent Network — Partner with KSWAYS`
 
 #### Meta description
 
-`Appoint KS WAYS as your Korea origin agent through WCA partner networking. We support overseas freight forwarders with Korea-origin ocean and air freight execution to worldwide destinations.`
+`Appoint KSWAYS as your Korea origin agent through WCA partner networking. We support overseas freight forwarders with Korea-origin ocean and air freight execution to worldwide destinations.`
 
 #### H1
 
@@ -729,7 +729,7 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 
 #### Intro
 
-`Overseas freight forwarders and WCA partners need a Korea-side origin agent who can respond quickly, handle local execution, and communicate clearly from enquiry to delivery. KS WAYS serves as your Korea origin agent through WCA partner networking, supporting ocean freight, air freight, cross-border shipments, and special handling from Korea to worldwide destinations.`
+`Overseas freight forwarders and WCA partners need a Korea-side origin agent who can respond quickly, handle local execution, and communicate clearly from enquiry to delivery. KSWAYS serves as your Korea origin agent through WCA partner networking, supporting ocean freight, air freight, cross-border shipments, and special handling from Korea to worldwide destinations.`
 
 #### Key sections
 
@@ -741,11 +741,11 @@ The rest of the intro states the scope conditionally: KS WAYS *reviews* pickup, 
 
 #### Partner cooperation principles
 
-Source: **WCAworld Code of Ethics** (effective 1 February 2024, 17 articles, binding on all WCA / Lognet Global / GAA / EGLN / IFC8 members). The page translates the articles a partner actually feels into KS WAYS's own voice. Articles about KS WAYS's obligations *to WCAworld* (keeping company details current, anti-spam compliance, branch-office liability, no refund on leaving) are not partner-facing and stay off the page.
+Source: **WCAworld Code of Ethics** (effective 1 February 2024, 17 articles, binding on all WCA / Lognet Global / GAA / EGLN / IFC8 members). The page translates the articles a partner actually feels into KSWAYS's own voice. Articles about KSWAYS's obligations *to WCAworld* (keeping company details current, anti-spam compliance, branch-office liability, no refund on leaving) are not partner-facing and stay off the page.
 
 - Kicker: `Partner cooperation principles`
 - Headline: `How we work with partners`
-- Intro: `As a WCA Inter Global member, KS WAYS follows the WCAworld Code of Ethics. In day-to-day cooperation, that means:`
+- Intro: `As a WCA Inter Global member, KSWAYS follows the WCAworld Code of Ethics. In day-to-day cooperation, that means:`
 
 | # | Title | Body | Code of Ethics |
 |---|---|---|---|
@@ -758,13 +758,13 @@ Source: **WCAworld Code of Ethics** (effective 1 February 2024, 17 articles, bin
 
 Rules:
 
-- Name the source ("follows the WCAworld Code of Ethics") — the principles are network obligations KS WAYS signed up to, not self-awarded virtues. Asserted in `ServiceLandingPage.render.test.tsx`.
+- Name the source ("follows the WCAworld Code of Ethics") — the principles are network obligations KSWAYS signed up to, not self-awarded virtues. Asserted in `ServiceLandingPage.render.test.tsx`.
 - Do not promise outcomes the Code does not give: no "guaranteed payment", no Gold Medallion claims beyond the approved enrolment wording below (Gold Medallion is a WCAworld programme with its own terms, Art. 13), no fixed response-time SLA ("reasonable time" is the Code's wording).
 - When the Code is amended (WCAworld announces changes one month ahead in its daily broadcast), re-check this table against the new text.
 
 #### Certificate of Membership — what the site may and may not use
 
-The WCA certificate confirms KS WAYS has complied with the conditions of membership for **WCA Inter Global** (certificate on file in Dropbox `KS WAYS/Certificate of Membership_WCA.pdf`).
+The WCA certificate confirms KSWAYS has complied with the conditions of membership for **WCA Inter Global** (certificate on file in Dropbox `KSWAYS/Certificate of Membership_WCA.pdf`).
 
 - ✅ Use: `WCA Inter Global member` — the certificate is the evidence behind this claim.
 - ❌ Do not publish the member ID, the validity date (`valid until …`), the signatories, or the certificate image. Same rule as the email-signature logo: an expiry date in public copy silently goes stale, and the ID is for partner verification on request. Asserted in `ServiceLandingPage.render.test.tsx` and `HomePage.render.test.tsx`.
@@ -773,16 +773,16 @@ The WCA certificate confirms KS WAYS has complied with the conditions of members
 
 #### WCAworld Benefits 2026 brochure — what the site may use
 
-Source: `KS WAYS/WCABenefits2026.pdf` (16 pages, WCAworld's own marketing). Most of it sells WCAworld membership *to forwarders*. KS WAYS's site talks to shippers and overseas agents, so the brochure is reference only.
+Source: `KSWAYS/WCABenefits2026.pdf` (16 pages, WCAworld's own marketing). Most of it sells WCAworld membership *to forwarders*. KSWAYS's site talks to shippers and overseas agents, so the brochure is reference only.
 
 - ✅ Already used: the WQS and PartnerPay descriptions match the **WCAworld member tools** copy above. The brochure repeats "save thousands" and "eliminates all cross-border banking fees". That wording stays banned for the reasons given there.
 - ✅ Usable fact if a network description is needed: WCA Inter Global is WCAworld's **general cargo network**, focused on connecting developed and developing economies. If a number is quoted, date it: "5,200+ member offices in 169 countries (WCAworld, 2026)". The same rule applies to WCAworld totals ("13,150+ offices in 197 countries"). These figures change every year, so do not put an undated number on the site.
-- ✅ Gold Medallion: KS WAYS **is enrolled**, confirmed by the owner on 2026-10-05. The network page states this once in the member-tools intro and once as a FAQ. Approved wording:
-  - Intro: `KS WAYS is also enrolled in WCAworld’s Gold Medallion Program, which protects transactions between enrolled members under the programme’s own terms.`
-  - FAQ: `Yes. KS WAYS is enrolled in the Gold Medallion Program, WCAworld’s financial protection programme for transactions between enrolled members. Claims are handled by WCAworld’s Gold Medallion team under the programme’s own terms.`
+- ✅ Gold Medallion: KSWAYS **is enrolled**, confirmed by the owner on 2026-10-05. The network page states this once in the member-tools intro and once as a FAQ. Approved wording:
+  - Intro: `KSWAYS is also enrolled in WCAworld’s Gold Medallion Program, which protects transactions between enrolled members under the programme’s own terms.`
+  - FAQ: `Yes. KSWAYS is enrolled in the Gold Medallion Program, WCAworld’s financial protection programme for transactions between enrolled members. Claims are handled by WCAworld’s Gold Medallion team under the programme’s own terms.`
   - Rules: always tie it to "the programme's own terms". No amounts (the brochure's US$3M pool and US$100k / US$50k caps change by year and are WCAworld's to state). No "guaranteed payment" and no "fully protected". Network page only, because shippers are not party to member-to-member transactions. All asserted in `ServiceLandingPage.render.test.tsx`.
   - If enrolment lapses, remove both lines in the same change.
-- ❌ Not relevant to KS WAYS's public site: WCA Pharma, Dangerous Goods, Projects and other specialty networks (KS WAYS is not a member of these), the UPS courier discount (USA/Thailand members only), All World Shipping, World Insurance Services, the Academy, FREIGHTOSCOPE, VOTI, and the networking events. Claiming any of these would imply a membership or service KS WAYS does not hold.
+- ❌ Not relevant to KSWAYS's public site: WCA Pharma, Dangerous Goods, Projects and other specialty networks (KSWAYS is not a member of these), the UPS courier discount (USA/Thailand members only), All World Shipping, World Insurance Services, the Academy, FREIGHTOSCOPE, VOTI, and the networking events. Claiming any of these would imply a membership or service KSWAYS does not hold.
 
 ### 7.5 Guides (`/guides/<slug>`, 2026-12-23)
 
@@ -796,12 +796,12 @@ Data: `src/lib/guide-pages.ts`. Guides reuse the service page layout but are art
 
 Rules:
 - One question per guide, answered in the first sentence of the lead (it sits beside the H1). Link to the service page that does the work instead of restating it. No FAQ question may repeat one asked on another page.
-- Same claim rules as the EXW page: KS WAYS coordinates export clearance, never "clears" or "files"; no prices, no "at cost", no guarantees; no country lists.
+- Same claim rules as the EXW page: KSWAYS coordinates export clearance, never "clears" or "files"; no prices, no "at cost", no guarantees; no country lists.
 - Incoterms: buyer contracts the main carriage under EXW, FCA, FAS, FOB; seller under CPT, CIP, CFR, CIF, DAP, DPU, DDP (Incoterms® 2020, as on the hub). Always flag FAS, FOB, CFR, CIF as "sea and inland waterway only" (never just "sea"), since the guides also cover air. Who moves cargo from supplier to CFS follows the rule too: the buyer's side under EXW, the seller under FCA to the CFS. Delivery points (as on the hub): FCA at the named place, and at the seller's premises the seller loads the collecting vehicle; FAS alongside the ship at the named port; FOB on board. Only EXW and FCA-at-premises leave an inland pickup to the buyer's side. A routing instruction always names the destination, because the named place under EXW or FCA is in Korea. Import clearance sits with the consignee except under DDP, where the seller arranges it.
-- Wording: "Incoterms rule" (as on the hub), never a bare "Incoterm". Capability is "KS WAYS can review", not "KS WAYS reviews", where no practice has been confirmed.
+- Wording: "Incoterms rule" (as on the hub), never a bare "Incoterm". Capability is "KSWAYS can review", not "KSWAYS reviews", where no practice has been confirmed.
 - Cosmetics: no experience or track-record claim until the owner confirms it. Battery devices are screened from the battery details the manufacturer provides, not only from an SDS. No destination-country regulation names (registration, notification schemes); say only that the destination sets them and the importer confirms them. DG classification always comes from each product's SDS (or battery details), never from the category; carrier acceptance is a separate check and never changes the classification, and no UN numbers are printed. SDS section 14 "Transport information" lists UN number, proper shipping name, class and, where one is assigned, packing group (OSHA HCS Appendix D, Table D.1, GHS format; non-mandatory under OSHA, hence "if section 14 is blank or unclear"). Air follows the IATA Dangerous Goods Regulations, sea the IMDG Code.
 - Every guide is linked from at least one service page `related` block (EXW → LCL and appoint guides, ocean → LCL guide, special cargo → cosmetics guide), so none is an orphan.
-- Owner TODO before adding experience or volume claims: cosmetics shipping history, and who files the Korean export declaration (exporter's broker or KS WAYS's).
+- Owner TODO before adding experience or volume claims: cosmetics shipping history, and who files the Korean export declaration (exporter's broker or KSWAYS's).
 
 ---
 
@@ -837,7 +837,7 @@ Outline:
 4. Vehicle, forklift, crane, and stuffing questions
 5. Photos and packing list requirements
 6. Common mistakes to avoid
-7. How KS WAYS reviews EXW enquiries
+7. How KSWAYS reviews EXW enquiries
 
 ### Pillar article 3
 
@@ -884,7 +884,7 @@ Source: `src/lib/seo.ts`, rendered by `HomePage.tsx` and `ServiceLandingPage.tsx
 | `/guides/*` | `Article` (author and publisher → Organization `@id`; `datePublished` = `published`, `dateModified` = `contentUpdated`), `BreadcrumbList` (Home › guide, since "Guides" has no page), `FAQPage` |
 
 Organization rules:
-- `name` and `legalName` are the registered `KSWAYS CO.,LTD.`; `alternateName` is `KSWAYS` (short form, owner decision 2026-12-24) and the brand `KS WAYS`. References from other pages (`provider`, `author`, `publisher`) use the same `name`. Visible copy still writes `KS WAYS`.
+- `name` and `legalName` are the registered `KSWAYS CO.,LTD.`; `alternateName` is the brand `KSWAYS` and the spelling used until 2026-12-26, `KS WAYS`, so search engines can match older mentions. References from other pages (`provider`, `author`, `publisher`) use the same `name`. Visible copy still writes `KSWAYS`.
 - `logo`: absolute `ksways-logo-color.png` (1127×407). `address`: the Seoul office exactly as in the footer (a test compares the two).
 - `memberOf`: WCA Inter Global and MarcoPoloLine Group, as stated on the site.
 - **Left out until the owner confirms them:** Busan address, `foundingDate`, `sameAs` profiles. A test fails if any of them appears.
@@ -900,10 +900,10 @@ Recommended fields:
 - `name`: `KSWAYS CO.,LTD.`
 - `legalName`: `KSWAYS CO.,LTD.`
 - `taxID`: `196-81-01177`
-- `alternateName`: `KS WAYS`
+- `alternateName`: `KSWAYS`
 - `url`: `https://ksways.co`
 - `email`: `info@ksways.co`
-- `description`: `KS WAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
+- `description`: `KSWAYS is a Korea-origin ocean and air logistics company moving cargo to worldwide destinations through WCA partner networking.`
 - `areaServed`: `Worldwide`
 - `knowsAbout`: `Freight forwarding, air freight, ocean freight, cross-border logistics, EXW pickup, Korea logistics, partner network`
 
@@ -911,10 +911,10 @@ Recommended fields:
 
 Use FAQ schema only for questions visibly shown on the page. Recommended initial questions:
 
-1. What does KS WAYS do?
-2. Is KS WAYS a freight forwarder in Korea?
+1. What does KSWAYS do?
+2. Is KSWAYS a freight forwarder in Korea?
 3. What information is needed for a freight quote?
-4. How can I contact KS WAYS?
+4. How can I contact KSWAYS?
 
 ### Service schema
 
@@ -937,8 +937,8 @@ Recommended services:
 
 1. Who is this page for?
 2. What shipment or logistics problem does it solve?
-3. What information does KS WAYS need from the visitor?
-4. What can KS WAYS realistically do?
+3. What information does KSWAYS need from the visitor?
+4. What can KSWAYS realistically do?
 5. What should the visitor do next?
 
 ### Every service page should include
@@ -960,7 +960,7 @@ Recommended services:
 
 ### Company name rules
 
-- The brand is **KS WAYS** in all visible copy, alt text, metadata and navigation.
+- The brand is **KSWAYS**, one word (owner decision 2026-12-26), in all visible copy, alt text, metadata and navigation.
 - The registered legal name **KSWAYS CO.,LTD.** appears only where a legal entity is named: the footer entity line, the company-section sentence that names the company, and Organization JSON-LD (`name`, `legalName`). Write it exactly. Never use `KS WAYS CO., LTD.`, `KSWays` or `KS Ways`.
 - The business registration number appears once per locale in the footer, under the entity line: `Business Registration No. 196-81-01177` / `사업자등록번호 196-81-01177`, and as `taxID` in JSON-LD.
 - `src/site-quality.test.ts` checks the spelling across the exported copy.
@@ -991,7 +991,7 @@ Recommended services:
 
 ### Phase 1: Homepage metadata and FAQ — done
 
-1. Update homepage metadata to position KS WAYS as a global ocean and air logistics company.
+1. Update homepage metadata to position KSWAYS as a global ocean and air logistics company.
 2. Add an FAQ section with 5 AEO-ready questions.
 3. Add JSON-LD Organization schema.
 4. Add FAQ schema only if FAQ is visible on the page.
@@ -1026,11 +1026,11 @@ Publish one pillar article per month, starting with:
 
 ## 12. Final Copy Principle
 
-KS WAYS should not compete by sounding like every freight forwarder.
+KSWAYS should not compete by sounding like every freight forwarder.
 
 The site should consistently communicate this message:
 
-**KS WAYS is the Korea origin partner for worldwide ocean and air cargo, combining freight execution from Korea, WCA partner networking, clear communication, and trusted cooperation for overseas forwarders.**
+**KSWAYS is the Korea origin partner for worldwide ocean and air cargo, combining freight execution from Korea, WCA partner networking, clear communication, and trusted cooperation for overseas forwarders.**
 
 ## Korean wording cleanup (2026-12-22)
 

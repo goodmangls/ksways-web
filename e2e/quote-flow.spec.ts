@@ -60,8 +60,8 @@ test.describe('quote email handoff flow', () => {
 
     const subject = getUrlParam(mailtoHref, 'subject');
     const body = getUrlParam(mailtoHref, 'body');
-    expect(subject).toBe('KS WAYS website quote request — Acme Trading');
-    expect(body).toContain('Dear KS WAYS team,');
+    expect(subject).toBe('KSWAYS website quote request — Acme Trading');
+    expect(body).toContain('Dear KSWAYS team,');
     for (const { value } of REQUIRED_FIELDS) {
       expect(body, `mailto body should carry "${value}"`).toContain(value);
     }
@@ -99,7 +99,7 @@ test.describe('quote email handoff flow', () => {
     await expect(dialog.getByText('Request summary copied.')).toBeVisible();
 
     const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText).toContain('Dear KS WAYS team,');
+    expect(clipboardText).toContain('Dear KSWAYS team,');
     expect(clipboardText).toContain('Acme Trading');
     expect(clipboardText).toContain('Busan, KRPUS');
   });

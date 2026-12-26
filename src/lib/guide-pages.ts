@@ -15,7 +15,7 @@ function guideMeta(slug: string, title: string, description: string, shareDescri
     title,
     description,
     alternates: { canonical: `/guides/${slug}` },
-    openGraph: { title, description: shareDescription, url, siteName: 'KS WAYS', type: 'article', images: [shareImage] },
+    openGraph: { title, description: shareDescription, url, siteName: 'KSWAYS', type: 'article', images: [shareImage] },
     twitter: { card: 'summary_large_image', title, description: shareDescription, images: [shareImage] },
   };
 }
@@ -23,17 +23,17 @@ function guideMeta(slug: string, title: string, description: string, shareDescri
 export const guidePages: GuidePage[] = [
   {
     slug: 'appoint-korea-origin-forwarder',
-    contentUpdated: '2026-12-25',
+    contentUpdated: '2026-12-26',
     published: '2026-12-23',
     meta: guideMeta(
       'appoint-korea-origin-forwarder',
-      'How to Appoint a Korea Origin Freight Forwarder — KS WAYS Guide',
+      'How to Appoint a Korea Origin Freight Forwarder — KSWAYS Guide',
       'How overseas buyers and forwarders appoint a freight forwarder at Korea origin: which Incoterms allow it, what to send, and what the origin side coordinates.',
       'Which Incoterms let a buyer appoint the Korea-side forwarder, what to send, and what the origin side coordinates.',
     ),
     eyebrow: 'Korea Origin Forwarder Guide',
     title: 'How to appoint a freight forwarder at Korea origin',
-    lead: 'To appoint a Korea origin forwarder, the party that contracts the main carriage sends the forwarder a routing instruction with the supplier’s contact, the cargo details, the Incoterms rule, and any nominated consolidator or carrier. Under EXW and FCA (and FAS or FOB, which are for sea and inland waterway only) that party is the buyer, directly or through its own forwarder abroad; under C and D terms the seller books the main carriage, so a change of forwarder has to be agreed with the seller. KS WAYS can act as the Korea origin forwarder for ocean and air cargo, subject to exporter documentation, cargo acceptance, and the agreed scope.',
+    lead: 'To appoint a Korea origin forwarder, the party that contracts the main carriage sends the forwarder a routing instruction with the supplier’s contact, the cargo details, the Incoterms rule, and any nominated consolidator or carrier. Under EXW and FCA (and FAS or FOB, which are for sea and inland waterway only) that party is the buyer, directly or through its own forwarder abroad; under C and D terms the seller books the main carriage, so a change of forwarder has to be agreed with the seller. KSWAYS can act as the Korea origin forwarder for ocean and air cargo, subject to exporter documentation, cargo acceptance, and the agreed scope.',
     sections: [
       {
         title: 'Check the Incoterms rule first',
@@ -82,7 +82,7 @@ export const guidePages: GuidePage[] = [
     related: [
       {
         label: 'EXW pickup in Korea',
-        body: 'Buying EXW? See how KS WAYS handles supplier pickup, local transport, and handover to your nominated consolidator.',
+        body: 'Buying EXW? See how KSWAYS handles supplier pickup, local transport, and handover to your nominated consolidator.',
         href: '/services/exw-pickup-korea',
       },
       {
@@ -92,7 +92,7 @@ export const guidePages: GuidePage[] = [
       },
       {
         label: 'For freight forwarders and network members',
-        body: 'Forwarders abroad, WCAworld members, and MarcoPoloLine Group members can appoint KS WAYS as their Korea origin agent.',
+        body: 'Forwarders abroad, WCAworld members, and MarcoPoloLine Group members can appoint KSWAYS as their Korea origin agent.',
         href: '/network/korea-agent-network',
       },
     ],
@@ -130,17 +130,17 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'lcl-nominated-consolidator-korea',
-    contentUpdated: '2026-12-25',
+    contentUpdated: '2026-12-26',
     published: '2026-12-23',
     meta: guideMeta(
       'lcl-nominated-consolidator-korea',
-      'LCL from Korea with a Nominated Consolidator — KS WAYS Guide',
+      'LCL from Korea with a Nominated Consolidator — KSWAYS Guide',
       'How LCL from Korea works when your consolidator is already nominated: CFS cut-off, matching the booking, packing for consolidation, and the origin pickup.',
       'CFS cut-off, matching the booking, and packing for consolidation when your LCL consolidator from Korea is already nominated.',
     ),
     eyebrow: 'LCL Consolidation Guide',
     title: 'LCL from Korea with a nominated consolidator',
-    lead: 'When your LCL cargo from Korea is booked with a consolidator you nominated, the origin task is to get the supplier’s cargo to that consolidator’s CFS (container freight station) before the receiving cut-off, with Korean export clearance completed by the exporter’s side and the cargo matching the booking. Where the Incoterms rule leaves that leg to the buyer, as EXW does, KS WAYS can collect from the supplier and deliver to the nominated CFS against your booking, subject to cargo acceptance and the scope agreed in advance; the shipper and supplier confirm the exporter and the declarant in Korea. If nothing is booked yet, KS WAYS can quote the LCL move itself.',
+    lead: 'When your LCL cargo from Korea is booked with a consolidator you nominated, the origin task is to get the supplier’s cargo to that consolidator’s CFS (container freight station) before the receiving cut-off, with Korean export clearance completed by the exporter’s side and the cargo matching the booking. Where the Incoterms rule leaves that leg to the buyer, as EXW does, KSWAYS can collect from the supplier and deliver to the nominated CFS against your booking, subject to cargo acceptance and the scope agreed in advance; the shipper and supplier confirm the exporter and the declarant in Korea. If nothing is booked yet, KSWAYS can quote the LCL move itself.',
     sections: [
       {
         title: 'How a nominated LCL booking works',
@@ -174,13 +174,13 @@ export const guidePages: GuidePage[] = [
       },
       {
         title: 'Not booked yet?',
-        body: 'If no consolidator is nominated, KS WAYS can quote LCL from Korea as a full ocean freight service, from supplier pickup to the destination port.',
+        body: 'If no consolidator is nominated, KSWAYS can quote LCL from Korea as a full ocean freight service, from supplier pickup to the destination port.',
       },
     ],
     related: [
       {
         label: 'EXW pickup in Korea',
-        body: 'Buying EXW with a consolidator already booked? See how KS WAYS hands the cargo over to that booking without booking it twice.',
+        body: 'Buying EXW with a consolidator already booked? See how KSWAYS hands the cargo over to that booking without booking it twice.',
         href: '/services/exw-pickup-korea',
       },
       {
@@ -226,7 +226,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'ship-korean-cosmetics-overseas',
-    contentUpdated: '2026-12-23',
+    contentUpdated: '2026-12-26',
     published: '2026-12-23',
     meta: guideMeta(
       'ship-korean-cosmetics-overseas',
@@ -236,7 +236,7 @@ export const guidePages: GuidePage[] = [
     ),
     eyebrow: 'Korean Cosmetics Shipping Guide',
     title: 'Shipping Korean cosmetics overseas',
-    lead: 'Before cosmetics leave Korea, three things need to be settled: the commercial documents, a dangerous goods screening of every product from its safety data sheet (SDS), and packing that suits the route. Whether a product is regulated for transport depends on its formula, not its category: products with flammable liquids, propellant gas, or lithium batteries can be dangerous goods, and air and ocean freight apply different rules. KS WAYS can review cosmetics shipments case by case before booking, subject to the product documents, carrier acceptance, and the agreed scope.',
+    lead: 'Before cosmetics leave Korea, three things need to be settled: the commercial documents, a dangerous goods screening of every product from its safety data sheet (SDS), and packing that suits the route. Whether a product is regulated for transport depends on its formula, not its category: products with flammable liquids, propellant gas, or lithium batteries can be dangerous goods, and air and ocean freight apply different rules. KSWAYS can review cosmetics shipments case by case before booking, subject to the product documents, carrier acceptance, and the agreed scope.',
     sections: [
       {
         title: 'Documents for a cosmetics shipment',
@@ -320,7 +320,7 @@ export const guidePages: GuidePage[] = [
       },
       {
         question: 'Can cosmetics go by ocean if air freight does not accept them?',
-        answer: 'Sometimes. Sea freight follows the IMDG Code rather than the IATA rules, and acceptance can differ by product and carrier. KS WAYS can review both routes from the product documents before recommending one.',
+        answer: 'Sometimes. Sea freight follows the IMDG Code rather than the IATA rules, and acceptance can differ by product and carrier. KSWAYS can review both routes from the product documents before recommending one.',
       },
       {
         question: 'Why is an SDS needed for products that are not hazardous?',

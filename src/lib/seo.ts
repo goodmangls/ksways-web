@@ -3,19 +3,19 @@ import type { Locale } from './i18n';
 
 export const siteUrl = 'https://ksways.co';
 // Registered legal entity and business registration number (사업자등록번호), as supplied
-// by KS WAYS on 2026-11-01. `brandName` stays the public-facing name.
+// by KSWAYS on 2026-11-01. `brandName` stays the public-facing name.
 export const companyName = 'KSWAYS CO.,LTD.';
 export const businessRegistrationNumber = '196-81-01177';
 
 /** Date the company was incorporated (owner confirmed 2026-12-25). Company age, not industry experience. */
 export const foundingDate = '2018-03-19';
-export const brandName = 'KS WAYS';
+/** Public-facing name, one word (owner decision 2026-12-26). */
+export const brandName = 'KSWAYS';
 /**
- * Short company name for structured data only (owner decision 2026-12-24): the Organization is named
- * by its registered entity, `KSWAYS CO.,LTD.`, with `KSWAYS` as the short form. Visible copy keeps
- * the brand spelling `KS WAYS`, which stays in alternateName so the two can be matched.
+ * How the brand was written until 2026-12-26. Structured data only, so search engines can match
+ * older mentions of the company. Never use it in visible copy.
  */
-export const companyShortName = 'KSWAYS';
+export const formerBrandSpelling = 'KS WAYS';
 export const contactEmail = 'info@ksways.co';
 export const contactTelephone = '+82 2 6961 5778';
 export const contactFax = '+82 2 6961 5765';
@@ -41,15 +41,15 @@ export const shareImage = {
   url: '/assets/ksways-logo-color.png',
   width: 1200,
   height: 630,
-  alt: 'KS WAYS global ocean and air logistics',
+  alt: 'KSWAYS global ocean and air logistics',
 };
 
 // (en)/(kr) 루트 레이아웃이 공유하는 기본 메타데이터. 페이지별 metadata 가 덮어쓴다.
 export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'KS WAYS — The Smart Way to Global Logistics',
+  title: 'KSWAYS — The Smart Way to Global Logistics',
   description:
-    'KS WAYS is a global ocean and air logistics company with sea freight strength and WCA and MPL member network cooperation.',
+    'KSWAYS is a global ocean and air logistics company with sea freight strength and WCA and MPL member network cooperation.',
   alternates: {
     canonical: '/',
     languages: {
@@ -59,7 +59,7 @@ export const rootMetadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'KS WAYS — The Smart Way to Global Logistics',
+    title: 'KSWAYS — The Smart Way to Global Logistics',
     description: 'Global ocean and air logistics with sea freight strength and WCA and MPL member network cooperation.',
     url: siteUrl,
     siteName: brandName,
@@ -69,8 +69,8 @@ export const rootMetadata: Metadata = {
 
 export const homeSeo: Record<Locale, Metadata> = {
   en: {
-    title: 'KS WAYS — Global Ocean & Air Logistics Company',
-    description: 'KS WAYS is a trusted global forwarding company for global freight forwarders and a WCA and MarcoPoloLine Group (MPL) member, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+    title: 'KSWAYS — Global Ocean & Air Logistics Company',
+    description: 'KSWAYS is a trusted global forwarding company for global freight forwarders and a WCA and MarcoPoloLine Group (MPL) member, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     alternates: {
       canonical: '/',
       languages: {
@@ -80,7 +80,7 @@ export const homeSeo: Record<Locale, Metadata> = {
       },
     },
     openGraph: {
-      title: 'KS WAYS — Global Ocean & Air Logistics Company',
+      title: 'KSWAYS — Global Ocean & Air Logistics Company',
       description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes as a WCA and MPL member.',
       url: siteUrl,
       siteName: brandName,
@@ -90,14 +90,14 @@ export const homeSeo: Record<Locale, Metadata> = {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'KS WAYS — Global Ocean & Air Logistics Company',
+      title: 'KSWAYS — Global Ocean & Air Logistics Company',
       description: 'Korea-based ocean and air logistics for global freight forwarders, connecting Korea to global lanes as a WCA and MPL member.',
       images: [shareImage],
     },
   },
   kr: {
-    title: 'KS WAYS — 글로벌 해상·항공 물류회사',
-    description: 'KS WAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.',
+    title: 'KSWAYS — 글로벌 해상·항공 물류회사',
+    description: 'KSWAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.',
     alternates: {
       canonical: '/kr',
       languages: {
@@ -107,7 +107,7 @@ export const homeSeo: Record<Locale, Metadata> = {
       },
     },
     openGraph: {
-      title: 'KS WAYS — 글로벌 해상·항공 물류회사',
+      title: 'KSWAYS — 글로벌 해상·항공 물류회사',
       description: '한국 거점에서 글로벌 화물을 연결하는 WCA·MPL 회원 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
       url: `${siteUrl}/kr`,
       siteName: brandName,
@@ -117,7 +117,7 @@ export const homeSeo: Record<Locale, Metadata> = {
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'KS WAYS — 글로벌 해상·항공 물류회사',
+      title: 'KSWAYS — 글로벌 해상·항공 물류회사',
       description: '한국 거점에서 글로벌 화물을 연결하는 WCA·MPL 회원 해상·항공 물류회사, 30년 이상 항공사·해운사·글로벌 포워딩 경험.',
       images: [shareImage],
     },
@@ -132,49 +132,49 @@ export type FaqItem = {
 export const homeFaqs: Record<Locale, FaqItem[]> = {
   en: [
     {
-      question: 'What does KS WAYS do?',
-      answer: 'KS WAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+      question: 'What does KSWAYS do?',
+      answer: 'KSWAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     },
     {
-      question: 'Is KS WAYS a WCA member logistics company?',
-      answer: 'Yes. KS WAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
+      question: 'Is KSWAYS a WCA member logistics company?',
+      answer: 'Yes. KSWAYS is a member of WCA and of the MarcoPoloLine Group (MPL), and works with global logistics partners for ocean freight, air freight, and practical shipment coordination.',
     },
     {
-      question: 'Which Incoterms does KS WAYS handle from Korea?',
-      answer: 'KS WAYS can review Korea-origin shipments under all eleven Incoterms® 2020 rules: EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP. Overseas buyers can nominate KS WAYS under EXW, FCA, or FOB; Korean exporters can book with KS WAYS under C and D rules. DDP is reviewed case by case with destination partners.',
+      question: 'Which Incoterms does KSWAYS handle from Korea?',
+      answer: 'KSWAYS can review Korea-origin shipments under all eleven Incoterms® 2020 rules: EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, and DDP. Overseas buyers can nominate KSWAYS under EXW, FCA, or FOB; Korean exporters can book with KSWAYS under C and D rules. DDP is reviewed case by case with destination partners.',
     },
     {
       question: 'What information is needed for a freight quote?',
       answer: 'A freight quote usually requires origin, destination, Incoterms, cargo description, dimensions, gross weight, package count, cargo ready date, service mode, pickup conditions, and any special handling requirements.',
     },
     {
-      question: 'How can I contact KS WAYS?',
-      answer: `For quotation or partnership enquiries, contact KS WAYS through the official group email: ${contactEmail}, call Tel. ${contactTelephone}, or use Fax ${contactFax}.`,
+      question: 'How can I contact KSWAYS?',
+      answer: `For quotation or partnership enquiries, contact KSWAYS through the official group email: ${contactEmail}, call Tel. ${contactTelephone}, or use Fax ${contactFax}.`,
     },
   ],
   kr: [
     {
-      question: 'KS WAYS는 어떤 회사인가요?',
-      answer: 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력을 기반으로 합니다.',
+      question: 'KSWAYS는 어떤 회사인가요?',
+      answer: 'KSWAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사입니다. 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력을 기반으로 합니다.',
     },
     {
-      question: 'KS WAYS는 WCA 회원 물류회사인가요?',
-      answer: '네. KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
+      question: 'KSWAYS는 WCA 회원 물류회사인가요?',
+      answer: '네. KSWAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사로서 해상 운송, 항공 운송, 실무 중심의 국제 화물 조율을 지원합니다.',
     },
     {
-      question: 'KS WAYS는 한국 EXW 픽업을 지원하나요?',
-      answer: 'KS WAYS는 한국 내 EXW 픽업 조건을 검토할 수 있습니다. 화주 위치, 화물 규격, 상차 조건, 차량 접근성, 적입 필요 여부, 현장 핸들링 조건에 따라 가능 여부와 방식이 달라집니다.',
+      question: 'KSWAYS는 한국 EXW 픽업을 지원하나요?',
+      answer: 'KSWAYS는 한국 내 EXW 픽업 조건을 검토할 수 있습니다. 화주 위치, 화물 규격, 상차 조건, 차량 접근성, 적입 필요 여부, 현장 핸들링 조건에 따라 가능 여부와 방식이 달라집니다.',
     },
     {
-      question: 'KS WAYS는 어떤 인코텀즈 조건으로 수출을 지원하나요?',
-      answer: 'KS WAYS는 Incoterms® 2020 규칙 11개 전부(EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, DDP)로 한국발 화물을 검토할 수 있습니다. EXW·FCA·FOB는 해외 바이어나 포워더가 KS WAYS를 지정하고, C·D 조건은 한국 수출자가 KS WAYS에 운송을 맡깁니다. DDP는 목적지 파트너와 함께 건별로 검토합니다.',
+      question: 'KSWAYS는 어떤 인코텀즈 조건으로 수출을 지원하나요?',
+      answer: 'KSWAYS는 Incoterms® 2020 규칙 11개 전부(EXW, FCA, FAS, FOB, CPT, CIP, CFR, CIF, DAP, DPU, DDP)로 한국발 화물을 검토할 수 있습니다. EXW·FCA·FOB는 해외 바이어나 포워더가 KSWAYS를 지정하고, C·D 조건은 한국 수출자가 KSWAYS에 운송을 맡깁니다. DDP는 목적지 파트너와 함께 건별로 검토합니다.',
     },
     {
       question: '운임 견적에는 어떤 정보가 필요한가요?',
       answer: '운임 견적에는 출발지, 도착지, Incoterms, 화물명, 규격, 총중량, 포장 수량, 화물 준비일, 운송 모드, 픽업 조건, 특수 취급 필요 여부가 필요합니다.',
     },
     {
-      question: 'KS WAYS에 어떻게 문의할 수 있나요?',
+      question: 'KSWAYS에 어떻게 문의할 수 있나요?',
       answer: `견적 또는 파트너십 문의는 공식 그룹 이메일 ${contactEmail}, 대표 전화 Tel. ${contactTelephone}, Fax ${contactFax}로 연락해 주시면 됩니다.`,
     },
   ],
@@ -223,7 +223,7 @@ export function organizationJsonLd(locale: Locale) {
     '@id': organizationId,
     name: companyName,
     legalName: companyName,
-    alternateName: [companyShortName, brandName],
+    alternateName: [brandName, formerBrandSpelling],
     taxID: businessRegistrationNumber,
     foundingDate,
     url: siteUrl,
@@ -242,8 +242,8 @@ export function organizationJsonLd(locale: Locale) {
     ],
     description:
       locale === 'kr'
-        ? 'KS WAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.'
-        : 'KS WAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
+        ? 'KSWAYS는 한국을 거점으로 글로벌 노선을 연결하는 해상·항공 물류회사로, 항공화물·특송 물류·해운사 운영·글로벌 포워딩 전반의 30년 이상의 업계 경력을 기반으로 합니다.'
+        : 'KSWAYS is a trusted global forwarding company for global freight forwarders, operating as a Korea gateway to global routes with ocean-led execution and 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding.',
     areaServed: 'Worldwide',
     knowsAbout: [
       'Freight forwarding',

@@ -1,6 +1,6 @@
-# KS WAYS Web
+# KSWAYS Web
 
-KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and path-based bilingual routing (English default, Korean at `/kr`). Production: `ksways.co`.
+KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and path-based bilingual routing (English default, Korean at `/kr`). Production: `ksways.co`.
 
 ## Routes
 
@@ -20,8 +20,8 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 ## Brand and content
 
 - Family look from Goodman GLS: deep navy, large editorial headline, logistics control-tower card, proof panels.
-- KS WAYS accent identity: Route Bronze (`#B88A5A`) for actions, Warm Gold (`#E7C99A`) for highlights on dark surfaces. The earlier Electric Teal/Cyan identity is retired; `src/brand-palette.test.ts` fails if it returns. Components use palette tokens (`bg-navy`, `text-accent-ink`), never hex.
-- Partner networks: KS WAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); on navy all marks use solid-white versions (`public/assets/*-white.svg`), like the reverse KS WAYS logo, and each mark links to its network's official site in a new tab.
+- KSWAYS accent identity: Route Bronze (`#B88A5A`) for actions, Warm Gold (`#E7C99A`) for highlights on dark surfaces. The earlier Electric Teal/Cyan identity is retired; `src/brand-palette.test.ts` fails if it returns. Components use palette tokens (`bg-navy`, `text-accent-ink`), never hex.
+- Partner networks: KSWAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); on navy all marks use solid-white versions (`public/assets/*-white.svg`), like the reverse KSWAYS logo, and each mark links to its network's official site in a new tab.
 - Public terminology avoids “Network Marketing”; it uses Partner Network / Agent Network / referral-based logistics cooperation.
 - Source-of-truth documents:
   - `DESIGN.md` — visual tokens, component rules, network marks, mobile touch targets.
@@ -34,7 +34,7 @@ KS WAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 |---|---|
 | `NEXT_PUBLIC_KSWAYS_BOOKING_URL` | Cal.com booking link used by the "book a call" pop-up. Set in Vercel; rebuild after changing it. The floating button hides on the quote forms (they carry their own booking link) and while the home hero or contact section is on screen. CI builds without it; `e2e/cal-floating.spec.ts` covers both cases (see the spec header for running the configured case). |
 | `RESEND_API_KEY` | Secret, server only. Turns on "Send request" on `/quote` and `/kr/quote`. The pages are static, so redeploy after adding or removing it. Without it the forms offer the email app only. |
-| `QUOTE_FROM_EMAIL` | Optional sender, default `KS WAYS Website <quote@ksways.co>`. Must be on a domain verified in Resend. |
+| `QUOTE_FROM_EMAIL` | Optional sender, default `KSWAYS Website <quote@ksways.co>`. Must be on a domain verified in Resend. |
 
 ### Turning on "Send request"
 

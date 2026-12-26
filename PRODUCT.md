@@ -8,28 +8,28 @@ web
 
 ## Users
 
-- **Primary: overseas freight forwarders and WCA and MPL partners** who need a Korea origin agent. They usually arrive having already seen KS WAYS on WCAworld or in the MarcoPoloLine Group (MPL) member list, or from search, and are checking whether this is a partner they can hand Korea-origin cargo to. Their job is to appoint a dependable Korea-side agent and then quote their own customers with confidence.
+- **Primary: overseas freight forwarders and WCA and MPL partners** who need a Korea origin agent. They usually arrive having already seen KSWAYS on WCAworld or in the MarcoPoloLine Group (MPL) member list, or from search, and are checking whether this is a partner they can hand Korea-origin cargo to. Their job is to appoint a dependable Korea-side agent and then quote their own customers with confidence.
 - **Secondary: Korean exporters, importers, manufacturers and brands** shipping from Korea to worldwide destinations. `/kr` is for them (confirmed 2026-10-31).
 
 ## Product Purpose
 
-ksways.co is the public site of KSWAYS CO.,LTD. (brand: KS WAYS), a Korea-origin ocean and air logistics company. It exists to win **partner appointments**: an overseas forwarder decides to make KS WAYS its Korea origin agent and makes contact by email (`info@ksways.co`), WCAworld WQS or a consultation call. Quote requests through `/quote` matter, but they come after that relationship (confirmed 2026-10-31).
+ksways.co is the public site of KSWAYS CO.,LTD. (brand: KSWAYS), a Korea-origin ocean and air logistics company. It exists to win **partner appointments**: an overseas forwarder decides to make KSWAYS its Korea origin agent and makes contact by email (`info@ksways.co`), WCAworld WQS or a consultation call. Quote requests through `/quote` matter, but they come after that relationship (confirmed 2026-10-31).
 
-Success means a forwarder leaves understanding three things: what KS WAYS executes on the Korea side, that it is a real WCA and MPL member with industry depth, and how to start working together.
+Success means a forwarder leaves understanding three things: what KSWAYS executes on the Korea side, that it is a real WCA and MPL member with industry depth, and how to start working together.
 
 ## Positioning
 
 Locked in COPY.md, 2026-09-09:
 
 1. **Offer:** ocean and air freight **from Korea to worldwide destinations**. Ocean-led, with air as the core companion mode. Pickup under any Incoterms® 2020 rule (EXW, FCA, FOB, CIF, DAP, DDP and the rest), special cargo and cross-border support round it out.
-2. **Model:** global forwarding through **WCA and MPL partner networking**. KS WAYS joined the MarcoPoloLine Group (MPL) as a full member on 2026-12-18. WCA is always named first; both networks get equal visual weight. KS WAYS is the Korea origin agent, not a marketplace or a rate shop.
+2. **Model:** global forwarding through **WCA and MPL partner networking**. KSWAYS joined the MarcoPoloLine Group (MPL) as a full member on 2026-12-18. WCA is always named first; both networks get equal visual weight. KSWAYS is the Korea origin agent, not a marketplace or a rate shop.
 3. **Never claim China, Japan or Northeast Asia regional coverage.** This is enforced by `content.test.ts`, `seo.test.ts` and `service-pages.test.ts`.
 
 What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier coordination, documentation, handoff) by a team with 30+ years across airline cargo, express, shipping-line operations and forwarding, reachable through WCAworld's member tools.
 
 ## Operating Context
 
-- Partners compare agents through the WCAworld directory, the WQS (member-only RFQ) and PartnerPay (member-to-member settlement). The site has to agree with how KS WAYS looks there.
+- Partners compare agents through the WCAworld directory, the WQS (member-only RFQ) and PartnerPay (member-to-member settlement). The site has to agree with how KSWAYS looks there.
 - Contact paths:
   - `info@ksways.co`.
   - `/quote`, a structured form with two ways out. The visitor's own email app (`mailto:`) is always there. When `RESEND_API_KEY` is set, a "Send request" button also emails the request to `info@ksways.co` from the page. Nothing is stored on the site either way, and the sidebar summarises what has been entered.
@@ -46,14 +46,14 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - Prefer: Korea origin, worldwide destinations, WCA partner networking, Korea origin agent, shipment coordination, clear handoff.
   - Never use MLM, network marketing, passive income, guaranteed savings, cheapest rate, risk-free, or anything that reads as recruitment or a financial promise.
   - Don't promise outcomes that depend on carriers, customs or third parties.
-- **Brand spelling:** "KS WAYS" (legal name KSWAYS CO.,LTD., 사업자등록번호 196-81-01177).
+- **Brand spelling:** "KSWAYS", one word (legal name KSWAYS CO.,LTD., 사업자등록번호 196-81-01177).
 - **Open decision:** whether Korean service pages get built, and how the English subpages' language toggle should resolve until they do.
 
 ## Brand Commitments
 
-- Voice: professional, direct, calm, and practical rather than exaggerated. KS WAYS is the Korea-side partner forwarders rely on.
+- Voice: professional, direct, calm, and practical rather than exaggerated. KSWAYS is the Korea-side partner forwarders rely on.
 - Assets in `public/assets/`:
-  - KS WAYS logos: `ksways-logo-color.png` and `ksways-logo-reverse.png`.
+  - KSWAYS logos: `ksways-logo-color.png` and `ksways-logo-reverse.png`.
   - WCA marks: `wcaworld-logo.svg`, `wca-inter-global-badge.svg` (colour masters), their `*-white.svg` versions used on navy, `wca-wqs-seal.png` and `wca-partnerpay-seal.png`.
   - MPL mark: `mpl-logo.svg`, converted from MPL's `logoMPL2024.pdf`. On navy the site uses `mpl-logo-white.svg`, a solid-white version made from it (`NetworkBadge`, 2026-12-19). MPL's logo usage rules are still pending.
 - DESIGN.md is the visual authority. PRODUCT.md records no visual decisions.
@@ -86,7 +86,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
 2. **Show the Korea-side mechanism.** Pickup, documentation, carrier coordination and handoff should be concrete, not slogans. One specific fact beats a repeated badge.
 3. **Say each proof once, where it does its job.** Membership and years of experience are credentials, not filler for every section.
 4. **Never overclaim.** No regional coverage outside Korea-origin, no guaranteed outcomes, no invented evidence.
-5. **Make contact easy everywhere.** The way to appoint or contact KS WAYS, and the switch to Korean, should be reachable from every page.
+5. **Make contact easy everywhere.** The way to appoint or contact KSWAYS, and the switch to Korean, should be reachable from every page.
 
 ## Accessibility & Inclusion
 

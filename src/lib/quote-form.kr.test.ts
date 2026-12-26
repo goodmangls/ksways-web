@@ -60,7 +60,7 @@ describe('Korean quote form (/kr/quote)', () => {
   it('writes the email draft in Korean with the same section skeleton and field order', () => {
     const kr = buildQuoteEmailText(TYPICAL_KR_REQUEST, 'kr');
     const en = buildQuoteEmailText(TYPICAL_KR_REQUEST);
-    expect(kr.split('\n')[0]).toBe('KS WAYS 담당자님께,');
+    expect(kr.split('\n')[0]).toBe('KSWAYS 담당자님께,');
     for (const title of ['[회사 / 담당자]', '[운송 방식 / 구간]', '[화물]', '[해상 / 장비]', '[위험물 / 특수 취급]']) {
       expect(kr).toContain(title);
     }
@@ -71,7 +71,7 @@ describe('Korean quote form (/kr/quote)', () => {
     expect(kr.split('\n')).toHaveLength(en.split('\n').length);
 
     const subject = new URL(buildQuoteMailto(TYPICAL_KR_REQUEST, 'kr')).searchParams.get('subject');
-    expect(subject).toBe('KS WAYS 웹사이트 견적 요청 — 에이스무역');
+    expect(subject).toBe('KSWAYS 웹사이트 견적 요청 — 에이스무역');
   });
 
   it('keeps a typical request started from the EXW page under the mailto length limit in both languages', () => {

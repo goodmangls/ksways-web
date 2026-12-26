@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getServicePage } from './service-pages';
 
-describe('KS WAYS service and network page content', () => {
-  it('upgrades the air freight page with ACE-inspired capability categories in KS WAYS voice', () => {
+describe('KSWAYS service and network page content', () => {
+  it('upgrades the air freight page with ACE-inspired capability categories in KSWAYS voice', () => {
     const page = getServicePage('air-freight-korea');
     expect(page).toBeDefined();
 
@@ -74,12 +74,12 @@ describe('KS WAYS service and network page content', () => {
     const titles = page.sections.map((section) => section.title);
     expect(titles).toEqual(expect.arrayContaining(['Appointing a forwarder in Korea', 'Already have an LCL booking?', 'Not booked yet?', 'Export and import clearance are separate', 'What an EXW quote covers']));
     // The direct answer comes first: splitLead puts the first sentence beside the H1 and the Service JSON-LD uses the lead.
-    expect(page.lead.split(/(?<=\.)\s+/)[0]).toMatch(/^Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW/);
+    expect(page.lead.split(/(?<=\.)\s+/)[0]).toMatch(/^Overseas buyers can appoint KSWAYS as their Korea-side forwarder under EXW/);
 
     // The buyer's question and the agreed answer, word for word (SEO/AEO brief 2026-12-23).
     expect(page.faqs[0]).toEqual({
       question: 'Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?',
-      answer: 'Yes. KS WAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
+      answer: 'Yes. KSWAYS can review supplier pickup, local transport and handover to your nominated consolidator, subject to cargo acceptance and the scope agreed in advance. The shipper and supplier confirm the exporter and the declarant in Korea and prepare the export documents.',
     });
     expect(page.sections.find((section) => section.title === 'Already have an LCL booking?')?.body).toContain('do not make a second booking');
     expect(page.checklist).toEqual(expect.arrayContaining(['Commercial invoice', 'Packing list', 'Exporter (supplier) details for the export declaration', 'Consolidator booking number and CFS details, if booked']));
@@ -87,8 +87,8 @@ describe('KS WAYS service and network page content', () => {
     expect(page.related?.map((link) => link.href)).toContain('/services/incoterms-korea');
 
     const visibleCopy = JSON.stringify(page);
-    // KS WAYS coordinates export clearance; it is not stated that KS WAYS itself files or clears (owner to confirm).
-    expect(visibleCopy).not.toMatch(/KS WAYS (clears|files|guarantees)/i);
+    // KSWAYS coordinates export clearance; it is not stated that KSWAYS itself files or clears (owner to confirm).
+    expect(visibleCopy).not.toMatch(/KSWAYS (clears|files|guarantees)/i);
     expect(visibleCopy).not.toMatch(/guarantee|cheapest|risk-free|lowest rate/i);
     // Fee split is described, but no price and no 'at cost' billing claim, which the owner has not confirmed.
     expect(visibleCopy).not.toMatch(/[$₩€]|USD|KRW|at cost/i);

@@ -17,7 +17,7 @@ export type ServicePhoto = {
 const referral = 'utm_source=ksways&utm_medium=referral';
 
 /**
- * Service card photos, shipped from public/assets/services (KS WAYS Dropbox "Unsplash_Logistics", 960px wide).
+ * Service card photos, shipped from public/assets/services (KSWAYS Dropbox "Unsplash_Logistics", 960px wide).
  * All free Unsplash License photos. Credits were read from each photo's Unsplash page on 2026-12-24 (Air: 2026-12-25).
  * Alt text describes only what is in the frame: no place names, no carrier or brand names.
  */

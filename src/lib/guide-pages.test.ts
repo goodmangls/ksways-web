@@ -34,7 +34,7 @@ describe('guide pages', () => {
   it('keeps to the claim rules: coordination not filing, no prices, no guarantees, no country lists', () => {
     for (const page of guidePages) {
       const copy = visible(page);
-      expect(copy, page.slug).not.toMatch(/KS WAYS (clears|files|guarantees)/i);
+      expect(copy, page.slug).not.toMatch(/KSWAYS (clears|files|guarantees)/i);
       expect(copy, page.slug).not.toMatch(/guarantee|cheapest|risk-free|lowest rate/i);
       expect(copy, page.slug).not.toMatch(/[$₩€]|USD|KRW|at cost/i);
       expect(copy, page.slug).not.toMatch(/China|Japan|United States|European Union|\bEU\b|\bFDA\b|CPNP|MoCRA/);
@@ -64,8 +64,8 @@ describe('guide pages', () => {
     const copy = visible(getGuidePage('ship-korean-cosmetics-overseas')!);
     expect(copy).not.toMatch(/experience|track record|years of|we have shipped|trusted by|brands we/i);
     expect(copy).toMatch(/can review cosmetics shipments case by case before booking/);
-    // Present tense ("KS WAYS reviews …") reads as an established practice; keep it to "can".
-    expect(copy).not.toMatch(/KS WAYS (reviews|ships|handles)\b/);
+    // Present tense ("KSWAYS reviews …") reads as an established practice; keep it to "can".
+    expect(copy).not.toMatch(/KSWAYS (reviews|ships|handles)\b/);
   });
 
   it('takes dangerous goods classification from the SDS and the carrier, never from the product category', () => {

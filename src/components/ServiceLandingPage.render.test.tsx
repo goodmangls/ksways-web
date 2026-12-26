@@ -32,7 +32,7 @@ describe('ServiceLandingPage render', () => {
 
     const section = screen.getByRole('heading', { name: network.principles!.title }).closest('section')!;
     expect(section.querySelectorAll('ol > li')).toHaveLength(network.principles!.items.length);
-    // 근거 문서 명시 — 원칙은 KS WAYS 의 자의적 약속이 아니라 WCAworld 윤리강령에서 온 것
+    // 근거 문서 명시 — 원칙은 KSWAYS 의 자의적 약속이 아니라 WCAworld 윤리강령에서 온 것
     expect(section.textContent).toContain('WCAworld Code of Ethics');
     // 인증서의 회원 ID·만료일은 이메일 서명 전용 정보와 같은 취급 — 사이트 미노출
     expect(document.body.textContent).not.toMatch(/96376|2027/);
@@ -130,7 +130,7 @@ describe('ServiceLandingPage render', () => {
     const goldCopy = [network.memberTools!.body, ...network.faqs.flatMap((f) => [f.question, f.answer])].filter((t) => /Gold Medallion/.test(t));
     expect(goldCopy.length).toBeGreaterThan(0);
     goldCopy.forEach((text) => {
-      // 보장 한도·청구 결과는 WCAworld 약관이 정한다 — KS WAYS 가 금액이나 지급을 약속하지 않는다
+      // 보장 한도·청구 결과는 WCAworld 약관이 정한다 — KSWAYS 가 금액이나 지급을 약속하지 않는다
       expect(text).toMatch(/programme’s own terms|Gold Medallion Program\?$/);
       expect(text).not.toMatch(/guarantee|US\$|\$\d|100,000|3,000,000|fully (covered|protected)/i);
     });
@@ -141,7 +141,7 @@ describe('ServiceLandingPage render', () => {
 
   it('describes WCAworld tools by what they do, never with savings claims', () => {
     // COPY.md "Words to avoid": guaranteed savings. WCAworld 자체 홍보 문구("saves thousands",
-    // "without any fees")는 KS WAYS 가 보증할 수 없는 주장이라 가져오지 않는다.
+    // "without any fees")는 KSWAYS 가 보증할 수 없는 주장이라 가져오지 않는다.
     const toolCopy = servicePages.flatMap((page) => (page.memberTools ? [page.memberTools.body, ...page.memberTools.items.map((i) => i.body)] : []));
     expect(toolCopy.length).toBeGreaterThan(0);
     toolCopy.forEach((text) => expect(text).not.toMatch(/sav(e|es|ing)|fee|free|cheap|guarantee/i));

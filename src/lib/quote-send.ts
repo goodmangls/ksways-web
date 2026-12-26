@@ -21,7 +21,7 @@ export type QuoteSendConfig = { apiKey: string; from: string };
 
 const RESEND_URL = 'https://api.resend.com/emails';
 const RESEND_TIMEOUT_MS = 10_000;
-const DEFAULT_FROM = 'KS WAYS Website <quote@ksways.co>';
+const DEFAULT_FROM = 'KSWAYS Website <quote@ksways.co>';
 const SUBMISSION_ID = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 
 const noteFields = new Set<string>(quoteFormFields.filter((field) => field.type === 'textarea').map((field) => field.name));

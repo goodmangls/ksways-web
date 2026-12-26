@@ -84,14 +84,14 @@ export const krTransportModes: Record<string, { label: string; helper: string }>
   Air: { label: '항공', helper: '긴급 / 위험물 / 온도 민감' },
   Express: { label: '특송', helper: '쿠리어 방식의 긴급 화물' },
   Multimodal: { label: '복합운송', helper: '해상 + 항공·육상·철도 연계' },
-  'Not sure': { label: '잘 모르겠음', helper: 'KS WAYS 가 추천합니다' },
+  'Not sure': { label: '잘 모르겠음', helper: 'KSWAYS 가 추천합니다' },
 };
 
 export const krEmail = {
   // 한글은 mailto 에서 글자당 약 9자로 인코딩된다. 고정 문구를 짧게 둬 길이 한도(1800자)를 아낀다.
-  greeting: 'KS WAYS 담당자님께,',
+  greeting: 'KSWAYS 담당자님께,',
   intro: '웹사이트 견적 요청입니다.',
-  subjectPrefix: 'KS WAYS 웹사이트 견적 요청',
+  subjectPrefix: 'KSWAYS 웹사이트 견적 요청',
   fallbackCompany: '웹사이트 문의',
   sectionTitles: ['[회사 / 담당자]', '[운송 방식 / 구간]', '[화물]', '[해상 / 장비]', '[위험물 / 특수 취급]'],
   fieldLabels: {

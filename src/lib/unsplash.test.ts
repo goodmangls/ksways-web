@@ -102,7 +102,7 @@ describe('Unsplash brand image pool policy', () => {
     ).toBe('Secondary description text');
 
     expect(normalizeUnsplashPhoto(makePhoto({ alt_description: null, description: null })).alt).toBe(
-      'KS WAYS logistics image',
+      'KSWAYS logistics image',
     );
   });
 });

@@ -1,6 +1,6 @@
 # AGENTS.md — ksways-web
 
-KS WAYS 이중언어 Next.js 16 사이트. 영어 기본 + `/kr` 라우트. prod = `ksways.co`. 라우트·환경변수·명령 요약은 `README.md`.
+KSWAYS 이중언어 Next.js 16 사이트. 영어 기본 + `/kr` 라우트. prod = `ksways.co`. 라우트·환경변수·명령 요약은 `README.md`.
 
 이 파일은 에이전트 중립 규약이다. Claude Code · Codex · Cursor · Gemini CLI · opencode 가 모두 읽는다.
 
@@ -107,13 +107,13 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 | `src/lib/seo.test.ts`(색인 회귀 가드) · `e2e/seo.spec.ts` | 사이트맵 URL 목록 고정(삭제·변경은 301/308 설계 필요) · lastmod 는 빌드 시각이 아니라 손으로 관리하는 콘텐츠 수정일(`ServicePage.contentUpdated`·`sitemap.ts` 정적 경로) — 문구가 실제로 바뀔 때만 올린다 · 모든 페이지 self-canonical·200 · hreflang 은 국문 짝이 있는 홈·견적서만, 상세 페이지엔 없음 · EXW 페이지 핵심 문구·FAQ·CTA·JSON-LD 가 JS 없이 첫 HTML 에 있음 |
 | `src/lib/seo.test.ts`(구조화 데이터) · `docs/seo/` | Organization `@id` 하나(en·kr 공용)·로고 절대 URL·서울 주소(registered office)·부산지점(`department`, 우편번호 48058)은 푸터와 동일 · `foundingDate` 2018-03-19 · `sameAs` 는 확인 전 금지 · Service provider·Article publisher 는 `@id` 참조 · BreadcrumbList 는 모든 항목에 URL(가이드는 Home › 가이드) · RFQ 로그 템플릿·퍼널 이벤트 명세에 개인정보·견적 항목 금지. robots 는 변경 안 함(`docs/seo/ai-crawler-policy.md`), 퍼널 이벤트는 요금제 확인 전 미구현 |
 | `src/lib/guide-pages.test.ts`(가이드) · `ServiceLandingPage.render.test.tsx` | 가이드는 `/guides/` · 첫 문장에 답 · Service JSON-LD 없음(FAQPage 만) · 영문 FAQ 질문은 홈·서비스·가이드 통틀어 한 페이지에만 · 서비스 페이지에서 최소 1곳 링크 · 견적 프리셋 없음 · 화장품 경험·국가별 규정·UN 번호 금지, DG 분류는 SDS·운송사 기준 |
-| `src/lib/service-pages.test.ts`(EXW·Incoterms) | EXW FAQ 원문 고정 · "KS WAYS 가 통관한다/신고한다/보장" 금지(조율만) · 가격·`at cost` 금지 · Incoterms EXW vs FCA 는 비교만, 권유 금지 |
+| `src/lib/service-pages.test.ts`(EXW·Incoterms) | EXW FAQ 원문 고정 · "KSWAYS 가 통관한다/신고한다/보장" 금지(조율만) · 가격·`at cost` 금지 · Incoterms EXW vs FCA 는 비교만, 권유 금지 |
 
 **색·포커스·타깃을 건드리면 이 가드들이 먼저 걸린다.** 눈으로 맞추지 말고 값을 계산할 것.
 
 ## 파트너 네트워크 표기
 
-- KS WAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원이다.
+- KSWAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원이다.
 - WCA 를 먼저 쓰고, 두 네트워크는 시각적으로 동등하게 보인다.
 - 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 마크는 늘 단색판이다: 다크 테마는 흰색판(`public/assets/*-white.svg`, 2026-12-19), 라이트 테마는 같은 파일의 흰색만 ink(#001112)로 바꾼 진한 판(`*-dark.svg`, 2026-12-23 사용자 결정 — 공식 컬러판은 쓰지 않는다). 두 판을 함께 그리고 CSS(`.ks-light-only`/`.ks-dark-only`)가 하나만 보인다. 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, 2026-12-21).
 - 주장 범위는 `PRODUCT.md`, 문구는 `COPY.md` 를 따른다.

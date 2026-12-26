@@ -15,7 +15,7 @@
   --ks-accent-soft: #e7c99a;
   --ks-accent-ink: #805d3b;
   --ks-steel: #5f6f78;
-  /* Readability tokens from the KS WAYS design system (DESIGN.md "Readability").
+  /* Readability tokens from the KSWAYS design system (DESIGN.md "Readability").
      `muted` was #7d888a: 3.38:1 on paper, under AA. Darkened in the same hue to
      4.65:1; the old value survives only on dark surfaces, where it reads (5.29:1).
      `border-control` is the boundary of inputs and choice cards — navy at 12% was

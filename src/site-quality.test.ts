@@ -17,13 +17,9 @@ function listSourceFiles(dirs: string[], pattern: RegExp): string[] {
   );
 }
 
-/** Brand spellings that must never appear in copy. `KS WAYS` is the only correct form. */
-const COLLAPSED_BRAND_SPELLINGS = ['KSWAYS', 'KSWays', 'KS Ways'] as const;
-
-/** The registered legal entity is spelled `KSWAYS CO.,LTD.` (business registration,
- *  supplied 2026-11-01). It is a legal fact, not the brand, so exactly this string is
- *  exempt; `KSWAYS` anywhere else is still a collapsed brand. */
-const LEGAL_ENTITY_NAME = 'KSWAYS CO.,LTD.';
+/** `KSWAYS`, one word in capitals, is the only correct brand spelling (owner decision 2026-12-26).
+ *  The registered legal name is `KSWAYS CO.,LTD.`, so it needs no exemption. */
+const WRONG_BRAND_SPELLINGS = [/KS[\s-]+WAYS/i, /KSWays|KsWays/];
 
 /** Positioning DESIGN.md explicitly rules out of public copy. */
 const FORBIDDEN_COPY = [
@@ -102,11 +98,11 @@ describe('site quality hardening', () => {
     expect(devCsp).toContain('https://va.vercel-scripts.com');
   });
 
-  it('keeps README aligned with the public KS WAYS brand and current route set', () => {
+  it('keeps README aligned with the public KSWAYS brand and current route set', () => {
     const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8');
 
-    expect(readme).toContain('# KS WAYS Web');
-    expect(readme).not.toMatch(/\bKSWAYS\b/);
+    expect(readme).toContain('# KSWAYS Web');
+    expect(readme).not.toMatch(/KS\s+WAYS/i);
     expect(readme).toContain('/services/air-freight-korea');
     expect(readme).toContain('/services/ocean-freight-korea');
     expect(readme).toContain('/services/exw-pickup-korea');
@@ -114,19 +110,23 @@ describe('site quality hardening', () => {
     expect(readme).toContain('DESIGN.md');
   });
 
-  it('never collapses the brand spelling in user-visible copy', () => {
-    // There used to be a `scripts/qa-capture.js` (now deleted) that checked this
-    // against a live server, and an assertion here that read its source to
-    // confirm it still *mentioned* the rule. That was a proxy for a proxy: the
-    // script needed Playwright and a running server, so it never ran in CI, and
-    // grepping its text proved nothing about the copy.
-    //
-    // Walking the exported copy data tests the actual strings, and it sidesteps
-    // identifier noise — `NEXT_PUBLIC_KSWAYS_BOOKING_URL` and `utm_source=ksways`
-    // are code, not copy, and would trip a raw file scan.
-    const offenders = copyStrings().filter(({ value }) =>
-      COLLAPSED_BRAND_SPELLINGS.some((term) => value.replaceAll(LEGAL_ENTITY_NAME, '').includes(term)),
-    );
+  it('writes the brand as one word in user-visible copy', () => {
+    // Walking the exported copy data tests the actual strings and gives a readable path on failure.
+    const offenders = copyStrings().filter(({ value }) => WRONG_BRAND_SPELLINGS.some((wrong) => wrong.test(value)));
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('writes the brand as one word everywhere else in the source', () => {
+    // Email subjects, form labels, alt text and page metadata live outside the copy data.
+    const offenders = listSourceFiles(['src'], /\.tsx?$/)
+      .filter((file) => !/\.test\.tsx?$/.test(file))
+      .flatMap((file) =>
+        readFileSync(join(process.cwd(), file), 'utf8')
+          .split('\n')
+          .filter((line) => /KS[\s-]+WAYS/i.test(line) && !line.includes('formerBrandSpelling'))
+          .map((line) => `${file}: ${line.trim()}`),
+      );
 
     expect(offenders).toEqual([]);
   });
