@@ -44,7 +44,7 @@ test('only the pages with a real Korean twin carry hreflang, with matching langu
 test('the EXW page answers, links and asks for a quote without JavaScript', async ({ request }) => {
   const html = await (await request.get('/services/exw-pickup-korea')).text();
 
-  expect(html).toContain('Overseas buyers can appoint KS WAYS as their Korea-side forwarder under EXW');
+  expect(html).toContain('Overseas buyers can appoint KSWAYS as their Korea-side forwarder under EXW');
   expect(html).toContain('Can I appoint a freight forwarder in Korea if I have already nominated my LCL consolidator?');
   expect(html).toContain('Already have an LCL booking?');
   expect(html).toContain('href="/quote?service=exw-pickup"');

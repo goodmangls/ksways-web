@@ -87,7 +87,7 @@ describe('parseQuoteSubmission', () => {
 });
 
 describe('sendQuoteEmail', () => {
-  const config = { apiKey: 'test-key', from: 'KS WAYS Website <quote@ksways.co>' };
+  const config = { apiKey: 'test-key', from: 'KSWAYS Website <quote@ksways.co>' };
   const ok = () => vi.fn<typeof fetch>(async () => Response.json({ id: '1' }));
   const sent = (fetchMock: ReturnType<typeof ok>) => {
     const [url, init] = fetchMock.mock.calls[0];
@@ -105,7 +105,7 @@ describe('sendQuoteEmail', () => {
       from: config.from,
       to: ['info@ksways.co'],
       reply_to: ['jane@acme.test'],
-      subject: 'KS WAYS website quote request — Acme Trading',
+      subject: 'KSWAYS website quote request — Acme Trading',
       text: buildQuoteEmailText(values),
     });
   });
@@ -113,7 +113,7 @@ describe('sendQuoteEmail', () => {
   it('writes the Korean request in Korean', async () => {
     const fetchMock = ok();
     await sendQuoteEmail(accepted(body({}, { locale: 'kr' })), config, fetchMock);
-    expect(sent(fetchMock).json.subject).toBe('KS WAYS 웹사이트 견적 요청 — Acme Trading');
+    expect(sent(fetchMock).json.subject).toBe('KSWAYS 웹사이트 견적 요청 — Acme Trading');
   });
 
   it('reuses one key for a retry of the same request, and a new one once it is edited', async () => {
@@ -142,7 +142,7 @@ describe('getQuoteSendConfig', () => {
   it('is off without a key, and lets the sender be changed', () => {
     expect(getQuoteSendConfig({})).toBeNull();
     expect(getQuoteSendConfig({ RESEND_API_KEY: ' ' })).toBeNull();
-    expect(getQuoteSendConfig({ RESEND_API_KEY: 'k' })?.from).toBe('KS WAYS Website <quote@ksways.co>');
+    expect(getQuoteSendConfig({ RESEND_API_KEY: 'k' })?.from).toBe('KSWAYS Website <quote@ksways.co>');
     expect(getQuoteSendConfig({ RESEND_API_KEY: 'k', QUOTE_FROM_EMAIL: 'KS <a@send.ksways.co>' })?.from).toBe('KS <a@send.ksways.co>');
   });
 });

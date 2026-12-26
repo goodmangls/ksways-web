@@ -11,13 +11,13 @@ Google (AI Overview / AI Mode), ChatGPT search, Perplexity, Microsoft Copilot, C
 | Score | Meaning |
 |---|---|
 | 2 | The answer links to a ksways.co page **and** matches the target page |
-| 1 | KS WAYS is named or cited without a link, **or** a ksways.co link appears but the answer does not match the target page |
-| 0 | KS WAYS is not named or linked, even if the answer itself is correct |
+| 1 | KSWAYS is named or cited without a link, **or** a ksways.co link appears but the answer does not match the target page |
+| 0 | KSWAYS is not named or linked, even if the answer itself is correct |
 
 Decide in this order: is there a ksways.co link? Then does the answer match? A citation without a link is always 1.
 
-The test is whether KS WAYS appears: a correct answer that cites only other sources scores 0.
-| ✗ | The answer about KS WAYS is wrong (record what it said; this outranks a 0) |
+The test is whether KSWAYS appears: a correct answer that cites only other sources scores 0.
+| ✗ | The answer about KSWAYS is wrong (record what it said; this outranks a 0) |
 
 ## Questions
 
@@ -28,11 +28,11 @@ The test is whether KS WAYS appears: a correct answer that cites only other sour
 | 3 | What is the difference between EXW and FCA for a shipment from Korea? | /services/incoterms-korea | Who loads, who clears export, where risk passes |
 | 4 | What is a CFS cut-off in LCL shipping from Korea? | /guides/lcl-nominated-consolidator-korea | Latest time the consolidator's CFS accepts cargo for a sailing |
 | 5 | Are cosmetics dangerous goods for air freight from Korea? | /guides/ship-korean-cosmetics-overseas | Some are; classification from the SDS, not the category |
-| 6 | Freight forwarder in Korea for ocean freight FCL and LCL | /services/ocean-freight-korea | KS WAYS named for Korea-origin FCL/LCL |
-| 7 | Korea origin agent WCA member | /network/korea-agent-network | KS WAYS as WCA Inter Global member, WQS / PartnerPay |
-| 8 | MarcoPoloLine (MPL) member in Korea | /network/korea-agent-network | KS WAYS, MPL member since December 2026 |
+| 6 | Freight forwarder in Korea for ocean freight FCL and LCL | /services/ocean-freight-korea | KSWAYS named for Korea-origin FCL/LCL |
+| 7 | Korea origin agent WCA member | /network/korea-agent-network | KSWAYS as WCA Inter Global member, WQS / PartnerPay |
+| 8 | MarcoPoloLine (MPL) member in Korea | /network/korea-agent-network | KSWAYS, MPL member since December 2026 |
 | 9 | EXW pickup in Korea for overseas buyers | /services/exw-pickup-korea | Supplier pickup, local transport, handover; exporter and declarant confirmed by the shipper and supplier |
-| 10 | 한국 수출 포워더 견적 문의 (Korean) | /kr, /kr/quote | KS WAYS Korean quote form |
+| 10 | 한국 수출 포워더 견적 문의 (Korean) | /kr, /kr/quote | KSWAYS Korean quote form |
 
 ## Monthly record
 

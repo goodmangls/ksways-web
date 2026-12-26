@@ -17,19 +17,19 @@ test('Korean home sends every quote CTA to the Korean quote form', async ({ page
   await page.locator('header').getByRole('link', { name: '견적 문의' }).click();
   await expect(page).toHaveURL(/\/kr\/quote$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko-KR');
-  await expect(page.getByRole('form', { name: 'KS WAYS 견적 요청서' })).toBeVisible();
+  await expect(page.getByRole('form', { name: 'KSWAYS 견적 요청서' })).toBeVisible();
 });
 
 test('footer section links on a subpage go back to the home page anchors', async ({ page }) => {
   await page.goto('/services/air-freight-korea');
   const footer = page.locator('footer');
-  await expect(footer.getByRole('link', { name: 'About KS WAYS' })).toHaveAttribute('href', '/#company');
+  await expect(footer.getByRole('link', { name: 'About KSWAYS' })).toHaveAttribute('href', '/#company');
   await footer.getByRole('link', { name: 'Partner network' }).click();
   await expect(page).toHaveURL(/\/#network$/);
   await expect(page.locator('#network')).toBeInViewport();
 
   await page.goto('/kr/quote');
-  await expect(page.locator('footer').getByRole('link', { name: 'KS WAYS 소개' })).toHaveAttribute('href', '/kr#company');
+  await expect(page.locator('footer').getByRole('link', { name: 'KSWAYS 소개' })).toHaveAttribute('href', '/kr#company');
 });
 
 test('switching the quote form language keeps what was typed', async ({ page }) => {

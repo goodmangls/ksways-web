@@ -9,7 +9,7 @@ type Props = {
 };
 
 /**
- * The KS WAYS brand mark, wrapped in its home link.
+ * The KSWAYS brand mark, wrapped in its home link.
  *
  * This used to be four near-identical copies (HomePage, SiteFooter,
  * ServiceLandingPage, quote page) that had already drifted apart in two ways
@@ -35,9 +35,9 @@ export function BrandLogo({ href = '/', priority = false }: Props) {
   const imageClass = 'h-8 w-auto object-contain transition-transform group-hover:scale-[1.03] sm:h-9';
 
   return (
-    <Link href={href} aria-label="KS WAYS home" className="group inline-flex min-h-11 shrink-0 items-center">
-      <Image src="/assets/ksways-logo-color.png" alt="KS WAYS" width={100} height={36} priority={priority} className={`ks-light-only ${imageClass}`} />
-      <Image src="/assets/ksways-logo-reverse.png" alt="KS WAYS" width={100} height={36} loading="eager" className={`ks-dark-only ${imageClass}`} />
+    <Link href={href} aria-label="KSWAYS home" className="group inline-flex min-h-11 shrink-0 items-center">
+      <Image src="/assets/ksways-logo-color.png" alt="KSWAYS" width={100} height={36} priority={priority} className={`ks-light-only ${imageClass}`} />
+      <Image src="/assets/ksways-logo-reverse.png" alt="KSWAYS" width={100} height={36} loading="eager" className={`ks-dark-only ${imageClass}`} />
     </Link>
   );
 }

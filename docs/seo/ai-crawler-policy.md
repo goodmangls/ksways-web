@@ -32,7 +32,7 @@ Anthropic also honours the IETF aipref "no AI training" signal since 2026-10-30;
 
 ## Recommendation
 
-Keep the current rule. KS WAYS wants to be cited by answer engines (brief §0), and the search agents above (`OAI-SearchBot`, `Claude-SearchBot`, Google Search) need access for that.
+Keep the current rule. KSWAYS wants to be cited by answer engines (brief §0), and the search agents above (`OAI-SearchBot`, `Claude-SearchBot`, Google Search) need access for that.
 
 If the owner wants to keep content out of **model training only** while staying in AI search, the minimal change would be:
 

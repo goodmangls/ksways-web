@@ -1,7 +1,7 @@
 ---
 version: alpha
-name: KS WAYS Global Logistics
-description: Premium ocean-led global logistics identity for KS WAYS (legal entity KSWAYS CO.,LTD.); dark control-tower confidence, warm bronze route intelligence, and crisp B2B execution.
+name: KSWAYS Global Logistics
+description: Premium ocean-led global logistics identity for KSWAYS (legal entity KSWAYS CO.,LTD.); dark control-tower confidence, warm bronze route intelligence, and crisp B2B execution.
 colors:
   primary: "#001112"
   secondary: "#031D20"
@@ -239,18 +239,18 @@ The site is the desk an overseas forwarder hands Korea-origin cargo to: calm, ac
 
 **The Say It Once Rule.** A credential (WCA membership, Ocean · Air, 30+ years) appears once where it does its job: the hero proof strip and the footer credential cards. Other bands carry a concrete fact the strip does not.
 
-KS WAYS is presented as a premium global logistics company: ocean-led, air-capable, WCA-networked, and operationally accountable. The visual system should feel like a route control tower for international freight rather than a generic local forwarder.
+KSWAYS is presented as a premium global logistics company: ocean-led, air-capable, WCA-networked, and operationally accountable. The visual system should feel like a route control tower for international freight rather than a generic local forwarder.
 
 The core impression is **dark control-tower confidence + warm bronze route intelligence + high-whitespace B2B clarity**. Use the identity to communicate global coverage, sea-freight strength, practical execution, and responsive partner cooperation. Avoid visual clichés that make the brand look small, domestic-only, or commodity freight.
 
 Public naming must stay exact:
 
-- Use **KS WAYS** for the brand.
-- Use **KSWAYS CO.,LTD.** for the legal company name, exactly as registered (사업자등록번호 196-81-01177, supplied 2026-11-01). It appears only where a legal entity is named: the footer entity line, the About section sentence that names the company, and Organization JSON-LD `name`/`legalName`. Everywhere else the brand is **KS WAYS**.
+- Use **KSWAYS** for the brand.
+- Use **KSWAYS CO.,LTD.** for the legal company name, exactly as registered (사업자등록번호 196-81-01177, supplied 2026-11-01). It appears only where a legal entity is named: the footer entity line, the About section sentence that names the company, and Organization JSON-LD `name`/`legalName`. Everywhere else the brand is **KSWAYS**.
 - Preserve `ksways.co` and `info@ksways.co` as machine/domain identifiers.
-- Do not collapse the brand into `KSWAYS` in visible copy, alt text, metadata, or navigation.
+- Do not split the brand into two words in visible copy, alt text, metadata, or navigation.
 
-Tokens, readability floors, and component guidance here are kept in step with the **KS WAYS design system** in Claude Design (last synced 2026-10-06). That system does not ship code; this file and the tests named below are what the site actually enforces.
+Tokens, readability floors, and component guidance here are kept in step with the **KSWAYS design system** in Claude Design (last synced 2026-10-06). That system does not ship code; this file and the tests named below are what the site actually enforces.
 
 ## Colors
 
@@ -318,7 +318,7 @@ Components that follow the theme use the **role** utilities below, never the pal
 
 How it works: the visitor's choice is stored in `localStorage` (`ks-theme`). A blocking inline script in `<head>` (`src/lib/theme.ts`) sets `data-theme="dark"` before the first paint, so a saved dark theme never flashes light and every route stays statically prerendered. It never reads `prefers-color-scheme`. `color-scheme` follows the theme, so native form controls match.
 
-Logos and marks that change with the theme are rendered twice and one is hidden by CSS (`.ks-light-only` / `.ks-dark-only`), at the same size, so a switch never moves the layout. Both KS WAYS logos load up front; the network marks of the other theme are small lazy SVGs and load on the first switch. Never recolour a logo with `filter: invert()` or `hue-rotate()`.
+Logos and marks that change with the theme are rendered twice and one is hidden by CSS (`.ks-light-only` / `.ks-dark-only`), at the same size, so a switch never moves the layout. Both KSWAYS logos load up front; the network marks of the other theme are small lazy SVGs and load on the first switch. Never recolour a logo with `filter: invert()` or `hue-rotate()`.
 
 Guarded by `src/theme-tokens.test.ts` (every role pair at AA in both themes, light default, no OS query), `src/components/ThemeToggle.render.test.tsx` and `e2e/theme.spec.ts`.
 
@@ -367,7 +367,7 @@ Every text color is checked against each surface it is allowed on, and every pai
 
 ### Where each rule is enforced
 
-These rules were adopted on 2026-10-06 from the KS WAYS design system (Claude Design). Every rule in the table below is applied to body copy and headings on every page, and has a test, so a change that breaks it fails CI instead of drifting quietly. What is not yet covered is listed under **Still open**.
+These rules were adopted on 2026-10-06 from the KSWAYS design system (Claude Design). Every rule in the table below is applied to body copy and headings on every page, and has a test, so a change that breaks it fails CI instead of drifting quietly. What is not yet covered is listed under **Still open**.
 
 | Rule | Enforced by |
 |---|---|
@@ -498,13 +498,13 @@ Shapes are rounded and confident, with pills reserved for actions and badges.
 - **Footer credential cards**: 24px or 28px radius, with subtle borders and no excessive depth.
 - **Route/stripe motifs**: Thin diagonal and horizontal route lines are allowed when they reinforce logistics/network movement.
 
-Do not introduce sharp industrial corners unless the entire system is intentionally redesigned. Current KS WAYS should stay rounded, modern, and high-trust.
+Do not introduce sharp industrial corners unless the entire system is intentionally redesigned. Current KSWAYS should stay rounded, modern, and high-trust.
 
 ## Components
 
 ### Header
 
-- Use the official colour KS WAYS logo (`ksways-logo-color.png`) in the light theme and the reverse logo (`ksways-logo-reverse.png`) in the dark theme. `BrandLogo` renders both; CSS shows one.
+- Use the official colour KSWAYS logo (`ksways-logo-color.png`) in the light theme and the reverse logo (`ksways-logo-reverse.png`) in the dark theme. `BrandLogo` renders both; CSS shows one.
 - **Site icon** (`src/app/favicon.ico`, `icon.png`, `apple-icon.png`): the "KS" letters cut from the official colour logo, white on its navy `#183C7C`, since the full wordmark cannot be read at 16px. The navy tile keeps it visible on light and dark browser tabs. The home screen icon is square because iOS rounds it. Keep the files directly in `src/app`, above the `(en)` and `(kr)` layouts; `e2e/favicon.spec.ts` checks every page. Replace them if an official symbol exists.
 - The sun/moon theme toggle is a 44×44 icon button beside the language toggle (`ThemeToggle`, `aria-pressed`, labelled "Dark mode" / "다크 모드"). Below `425px` the row cannot fit a fifth 44px control, so it becomes the last row of the mobile menu there; the language toggle and quote CTA keep their places.
 - Navigation should be concise: Company, Services, Network, Solutions, Contact/Quote.
@@ -537,11 +537,11 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
   | Mark | File | Where | Height |
   |---|---|---|---|
-  | **WCAworld** (umbrella brand, most recognized) | `public/assets/wcaworld-logo-{dark,white}.svg` | Footer, next to the KS WAYS logo — every page | `52px` |
-  | **WCA Inter Global** (the network KS WAYS belongs to) | `public/assets/wca-inter-global-badge-{dark,white}.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first desktop screen; it is not repeated there | `56px` |
+  | **WCAworld** (umbrella brand, most recognized) | `public/assets/wcaworld-logo-{dark,white}.svg` | Footer, next to the KSWAYS logo — every page | `52px` |
+  | **WCA Inter Global** (the network KSWAYS belongs to) | `public/assets/wca-inter-global-badge-{dark,white}.svg` | Home › hero proof strip only, labelled "Global network" (alt "WCA Inter Global member"). Moved from the Network section on 2026-11-05 so membership shows on the first desktop screen; it is not repeated there | `56px` |
   | **MPL** (MarcoPoloLine Group, member since 2026-12-18) | `public/assets/mpl-logo-{dark,white}.svg` | Footer after WCAworld (`52px`), and Home › hero proof strip after WCA Inter Global (`56px`) | `52px` / `56px` |
 
-  Network marks are always single-colour (user decisions, 2026-12-19 and 2026-12-23: the colour marks on light plates drew more attention than the KS WAYS logo). Dark theme: solid white `*-white.svg`, the official artwork with the light plate removed and every fill and stroke set to `#ffffff`. Light theme: solid ink `*-dark.svg`, the same files with `#ffffff` replaced by `#001112` and nothing else changed. Shapes are never cropped, redrawn or re-lettered. The original colour files (`wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `mpl-logo.svg`) stay as masters only. Below `52px` the WCAworld "world" lettering stops being legible.
+  Network marks are always single-colour (user decisions, 2026-12-19 and 2026-12-23: the colour marks on light plates drew more attention than the KSWAYS logo). Dark theme: solid white `*-white.svg`, the official artwork with the light plate removed and every fill and stroke set to `#ffffff`. Light theme: solid ink `*-dark.svg`, the same files with `#ffffff` replaced by `#001112` and nothing else changed. Shapes are never cropped, redrawn or re-lettered. The original colour files (`wcaworld-logo.svg`, `wca-inter-global-badge.svg`, `mpl-logo.svg`) stay as masters only. Below `52px` the WCAworld "world" lettering stops being legible.
 
   Every network mark links to its network's official site in a new tab (`target="_blank" rel="noopener noreferrer"`): WCA marks → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com` (user request, 2026-12-21). The link's accessible name is the mark's alt text; hover dims the mark to 80% opacity.
 
@@ -556,7 +556,7 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 
   Not on service pages — shippers are not WCAworld members. Sources are the official high-res PNGs from each product's own site (the wcaworld.com benefit pages only carry 150px/200px copies), trimmed to `384px` = 2× the largest display size; `next/image` serves display-size WebP. Seals carry their own edge, so they need no plate on either surface.
 - **Partner cooperation principles** (`/network/korea-agent-network`, paper band after the member tools): numbered items under a 2px navy top rule, `md` 2 columns / `lg` 3 columns. Keep the item count a multiple of the column count (currently 6) so the last row never leaves an orphan — merge related principles rather than adding a seventh. Copy and its Code of Ethics sources: COPY.md §7.4.
-- Copy must position KS WAYS as globally connected, ocean-strong, and accountable—not merely Korea-based.
+- Copy must position KSWAYS as globally connected, ocean-strong, and accountable—not merely Korea-based.
 
 ### Form Field
 
@@ -572,13 +572,13 @@ The readability reference for controls (quote form): a visible boundary, a legib
 ### Contact CTA
 
 - Use a dark, rounded CTA block near the end of the page. It is a fixed dark island: navy in both themes.
-- Contact copy should encourage structured cargo details, partner introductions, or Zoom/Cal.com consultation through `info@ksways.co`.
+- Contact copy should encourage structured cargo details, partner introductions, or Google Meet/Cal.com consultation through `info@ksways.co`.
 - The floating Cal.com "Book a consultation" button must never cover a primary action or proof content. It is hidden on `/quote` and `/kr/quote` (`<main data-cal-hidden>`, which already carry a booking link) and while any `[data-cal-hide-zone]` is on screen (home hero with its proof strip, and the contact section). `scroll-padding-bottom: 96px` keeps keyboard focus clear of it (WCAG 2.4.11). Guarded by `e2e/cal-floating.spec.ts`.
 - Buttons must stack full-width on mobile and remain at least `52px` high.
 
 ### Footer
 
-- Footer is a trust-closing surface, not a decorative afterthought. It sits on `bg-band`: warm off-white in the light theme, navy in the dark theme, with the theme's KS WAYS logo and network marks.
+- Footer is a trust-closing surface, not a decorative afterthought. It sits on `bg-band`: warm off-white in the light theme, navy in the dark theme, with the theme's KSWAYS logo and network marks.
 - Include the official logo, global logistics tagline, WCA/ocean/air credential cards, company/service/contact navigation, legal company name, email, and copyright.
 - Footer links must be at least `44px` high on mobile.
 - Footer text must preserve the legal entity line `KSWAYS CO.,LTD.`, its business registration number (`196-81-01177`), and `info@ksways.co`.
@@ -588,17 +588,17 @@ The readability reference for controls (quote form): a visible boundary, a legib
 ### Do
 
 - Do lead with global ocean and air logistics, WCA network, and ocean freight strength.
-- Do use the official KS WAYS logo assets instead of text placeholders.
+- Do use the official KSWAYS logo assets instead of text placeholders.
 - Do keep CTAs clear: quote, partner enquiry, schedule consultation.
 - Do verify mobile typography, CTA stacking, footer links, and proof cards at `390px` width.
 - Do preserve high contrast between dark surfaces and white/gold text, and verify any accent pairing against the contrast table in **Colors** before shipping.
-- Do use `KS WAYS` with a space in public-facing brand copy.
+- Do write the brand as `KSWAYS`, one word, in public-facing copy.
 - Do keep the public tone polished, concise, and partner-ready.
 
 ### Don't
 
-- Do not describe KS WAYS primarily as a Korea-based local company.
-- Do not spell the visible brand as `KSWAYS`, `KSWays`, or `KS Ways` — `KS WAYS` is the only correct form. The one exemption is the registered legal name `KSWAYS CO.,LTD.` as an exact string. Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_BOOKING_URL` do not false-positive.
+- Do not describe KSWAYS primarily as a Korea-based local company.
+- Do not put a space in the brand or change its case (`KS WAYS`, `KS Ways`, `KSWays`) — `KSWAYS` is the only correct form (owner decision 2026-12-26). Enforced by `src/site-quality.test.ts`, which walks the exported copy data rather than grepping files, so identifiers like `NEXT_PUBLIC_KSWAYS_BOOKING_URL` do not false-positive.
 - Do not add arbitrary colors outside the navy/bronze/gold/steel/paper palette.
 - Do not place white text on the bronze accent (`#B88A5A`); it measures 3.08:1 and fails WCAG AA.
 - Do not change a palette value in one component only — the palette is asserted site-wide by `src/brand-palette.test.ts`.

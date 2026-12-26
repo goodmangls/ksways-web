@@ -1,1 +1,1 @@
-📍 fix: add the Busan branch postal code and Korean address wording, shorten the quote privacy note
+🏷️ feat: write the brand as KSWAYS, one word, across the site

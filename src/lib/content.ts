@@ -13,7 +13,7 @@ type Service = {
 export type ServiceKey = 'fcl' | 'lcl' | 'air' | 'special' | 'incoterms' | 'bridgelogis';
 export type ServiceCard = Service & { key: ServiceKey; tier: 'core' | 'more'; href: string };
 
-/** WCAworld member benefits KS WAYS works through. Copy rules: COPY.md "WCAworld member tools". */
+/** WCAworld member benefits KSWAYS works through. Copy rules: COPY.md "WCAworld member tools". */
 export type WcaMemberTool = {
   key: 'wqs' | 'partnerpay';
   name: string;
@@ -87,7 +87,8 @@ export type HomeCopy = {
     tagline: string;
     companyName: string;
     businessRegistration: string;
-    address: string;
+    /** Seoul office, one entry per printed line (Korean wording owner confirmed 2026-12-26). */
+    address: string[];
     /** Busan branch (owner confirmed 2026-12-25; postal code and Korean wording 2026-12-26). */
     branch: { label: string; lines: string[] };
     email: string;
@@ -144,7 +145,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     operating: {
       headline: 'Ocean-led freight solutions with fast air cargo support.',
-      body: 'KS WAYS supports ocean freight, air freight, special cargo review, and cross-border flows with a clean operating rhythm: understand the shipment, select the route, coordinate the handoff, and keep partners informed.',
+      body: 'KSWAYS supports ocean freight, air freight, special cargo review, and cross-border flows with a clean operating rhythm: understand the shipment, select the route, coordinate the handoff, and keep partners informed.',
       moreHeading: 'More from Korea',
       photoCredits: 'Photos',
       services: [
@@ -158,19 +159,19 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     network: {
       headline: 'Partner networks behind every Korea-origin shipment.',
-      body: 'KS WAYS is a member of WCA and the MarcoPoloLine Group (MPL). From its Korea base on global routes, it works with partner forwarders in both networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
+      body: 'KSWAYS is a member of WCA and the MarcoPoloLine Group (MPL). From its Korea base on global routes, it works with partner forwarders in both networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
       points: ['WCA Inter Global member', 'MPL member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
       tools: {
         heading: 'Work with us through WCAworld',
         items: [
-          { key: 'wqs', name: 'WCAworld Quotation System', body: 'Send RFQs to KS WAYS through WCAworld’s member-only quotation platform.' },
-          { key: 'partnerpay', name: 'WCAworld PartnerPay', body: 'Settle shipments with KS WAYS through WCAworld’s member-to-member payment system.' },
+          { key: 'wqs', name: 'WCAworld Quotation System', body: 'Send RFQs to KSWAYS through WCAworld’s member-only quotation platform.' },
+          { key: 'partnerpay', name: 'WCAworld PartnerPay', body: 'Settle shipments with KSWAYS through WCAworld’s member-to-member payment system.' },
         ],
       },
     },
     solutions: {
       headline: 'A clearer path for every enquiry.',
-      body: 'From the first request to final delivery, KS WAYS keeps the process focused on the facts that matter: cargo readiness, route feasibility, cost, risk, timing, and handoff responsibility.',
+      body: 'From the first request to final delivery, KSWAYS keeps the process focused on the facts that matter: cargo readiness, route feasibility, cost, risk, timing, and handoff responsibility.',
       steps: [
         { title: '01 · Review', body: 'Cargo details, Incoterms, pickup conditions, dimensions, weight, commodity sensitivity, and deadline.' },
         { title: '02 · Route', body: 'Mode selection, carrier options, partner coordination, customs needs, and practical alternatives.' },
@@ -179,7 +180,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: 'Ready to move smarter?',
-      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Zoom / Cal.com consultation through info@ksways.co for a clear first review.',
+      body: 'Start with the right path: global freight forwarders can send structured cargo details, introduce partner lanes, or request a Google Meet / Cal.com consultation through info@ksways.co for a clear first review.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -191,7 +192,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA and MPL partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: 'Business Registration No. 196-81-01177',
-      address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
+      address: ['RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu', 'Seoul 07566, Republic of Korea'],
       branch: { label: 'Busan Branch', lines: ['#1606, A-dong, 97, Centum jungang-ro, Haeundae-gu', 'Busan 48058, Republic of Korea'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
@@ -206,7 +207,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         {
           title: 'Company',
           links: [
-            { label: 'About KS WAYS', href: '/#company' },
+            { label: 'About KSWAYS', href: '/#company' },
             { label: 'Partner network', href: '/#network' },
             { label: 'How we work', href: '/#solutions' },
           ],
@@ -273,7 +274,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     operating: {
       headline: '해상을 중심으로 긴급 항공까지 연결하는 운송 솔루션.',
-      body: 'KS WAYS는 해상 운송, 항공 운송, 특수화물 검토, 크로스보더 화물 흐름을 지원하며, 화물 이해·라우트 선정·인계 조율·파트너 커뮤니케이션을 일관된 리듬으로 관리합니다.',
+      body: 'KSWAYS는 해상 운송, 항공 운송, 특수화물 검토, 크로스보더 화물 흐름을 지원하며, 화물 이해·라우트 선정·인계 조율·파트너 커뮤니케이션을 일관된 리듬으로 관리합니다.',
       moreHeading: '그 밖의 서비스',
       photoCredits: '사진',
       services: [
@@ -287,19 +288,19 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     network: {
       headline: '한국발 화물을 잇는 글로벌 파트너 네트워크.',
-      body: 'KS WAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
+      body: 'KSWAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
       points: ['WCA Inter Global 회원사', 'MPL 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
       tools: {
         heading: 'WCAworld 회원 도구로 협업하기',
         items: [
-          { key: 'wqs', name: 'WCAworld Quotation System', body: 'WCAworld 회원 전용 견적 플랫폼으로 KS WAYS에 RFQ를 보내실 수 있습니다.' },
-          { key: 'partnerpay', name: 'WCAworld PartnerPay', body: 'WCAworld 회원 간 결제 시스템으로 KS WAYS와 운송 정산을 처리합니다.' },
+          { key: 'wqs', name: 'WCAworld Quotation System', body: 'WCAworld 회원 전용 견적 플랫폼으로 KSWAYS에 RFQ를 보내실 수 있습니다.' },
+          { key: 'partnerpay', name: 'WCAworld PartnerPay', body: 'WCAworld 회원 간 결제 시스템으로 KSWAYS와 운송 정산을 처리합니다.' },
         ],
       },
     },
     solutions: {
       headline: '모든 문의에 더 명확한 다음 경로를 제시합니다.',
-      body: '첫 문의부터 최종 배송까지, KS WAYS는 화물 준비 상태, 라우트 가능성, 비용, 리스크, 일정, 인계 책임이라는 핵심 사실에 집중합니다.',
+      body: '첫 문의부터 최종 배송까지, KSWAYS는 화물 준비 상태, 라우트 가능성, 비용, 리스크, 일정, 인계 책임이라는 핵심 사실에 집중합니다.',
       steps: [
         { title: '01 · 검토', body: '화물 정보, Incoterms, 픽업 조건, 치수, 중량, 품목 민감도, 마감 일정을 확인합니다.' },
         { title: '02 · 라우팅', body: '운송 모드, 운송사 옵션, 파트너 조율, 통관 필요사항, 현실적인 대안을 검토합니다.' },
@@ -308,7 +309,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     contact: {
       headline: '더 스마트하게 이동할 준비가 되셨나요?',
-      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Zoom / Cal.com 미팅 요청을 명확하게 접수합니다.',
+      body: '견적, 파트너십, 상담 일정을 목적별로 남겨 주세요. info@ksways.co 그룹 이메일을 통해 화물 정보, 파트너사 프로필, Google Meet / Cal.com 미팅 요청을 명확하게 접수합니다.',
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
@@ -317,10 +318,10 @@ export const homeContent: Record<Locale, HomeCopy> = {
       schedule: '상담 일정 잡기',
     },
     footer: {
-      tagline: 'KS WAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
+      tagline: 'KSWAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: '사업자등록번호 196-81-01177',
-      address: 'RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu, Seoul 07566, Republic of Korea',
+      address: ['(07566) 서울특별시 강서구 화곡로68길 82, 강서IT밸리 909호'],
       branch: { label: '부산지점', lines: ['(48058) 부산광역시 해운대구 센텀중앙로 97 (재송동, 센텀스카이비즈) A동1606호'] },
       email: 'info@ksways.co',
       phone: 'Tel. +82 2 6961 5778',
@@ -335,7 +336,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         {
           title: '회사',
           links: [
-            { label: 'KS WAYS 소개', href: '/kr#company' },
+            { label: 'KSWAYS 소개', href: '/kr#company' },
             { label: '파트너 네트워크', href: '/kr#network' },
             { label: '업무 방식', href: '/kr#solutions' },
           ],

@@ -46,7 +46,7 @@ export const transportModeOptions = [
   { value: 'Air', label: 'Air', helper: 'Urgent / DG / temperature-sensitive' },
   { value: 'Express', label: 'Express', helper: 'Courier-style urgent cargo' },
   { value: 'Multimodal', label: 'Multimodal', helper: 'Ocean + air/truck/rail routing' },
-  { value: 'Not sure', label: 'Not sure', helper: 'Let KS WAYS recommend' },
+  { value: 'Not sure', label: 'Not sure', helper: 'Let KSWAYS recommend' },
 ] as const;
 
 export const fclContainerOptions = [
@@ -359,7 +359,7 @@ export function buildQuoteEmailText(values: QuoteFormValues = {}, locale: QuoteL
       .map(([key, label]) => `- ${locale === 'kr' ? krEmail.fieldLabels[key] : label}: ${formatEmailValue(values, key, locale)}`);
     return [locale === 'kr' ? krEmail.sectionTitles[sectionIndex] : title, ...lines, ''];
   });
-  const [greeting, intro] = locale === 'kr' ? [krEmail.greeting, krEmail.intro] : ['Dear KS WAYS team,', 'Please review the website quote request below.'];
+  const [greeting, intro] = locale === 'kr' ? [krEmail.greeting, krEmail.intro] : ['Dear KSWAYS team,', 'Please review the website quote request below.'];
 
   return [greeting, '', intro, '', ...body].join('\n');
 }
@@ -380,7 +380,7 @@ export function buildQuoteEmailDraft(values: QuoteFormValues, locale: QuoteLocal
   const company = value(values, 'companyName') || 'Website enquiry';
 
   return {
-    subject: `KS WAYS website quote request — ${company}`,
+    subject: `KSWAYS website quote request — ${company}`,
     body: buildQuoteEmailText(values),
   };
 }

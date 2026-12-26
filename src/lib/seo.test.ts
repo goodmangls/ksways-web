@@ -25,7 +25,7 @@ import {
 
 const languages = homeSeo.en.alternates?.languages as Record<string, string>;
 
-describe('KS WAYS technical SEO plumbing', () => {
+describe('KSWAYS technical SEO plumbing', () => {
   it('uses standard Korean hreflang instead of non-standard kr', () => {
     expect(languages.en).toBe('/');
     expect(languages['ko-KR']).toBe('/kr');
@@ -102,9 +102,8 @@ describe('KS WAYS technical SEO plumbing', () => {
     expect(contactFax).toBe('+82 2 6961 5765');
     expect(organizationJsonLd('en')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
     expect(organizationJsonLd('kr')).toMatchObject({ telephone: '+82 2 6961 5778', faxNumber: '+82 2 6961 5765' });
-    // Legal entity as registered (supplied by KS WAYS 2026-11-01). Owner decision 2026-12-24: the
-    // Organization is named `KSWAYS CO.,LTD.`, short form `KSWAYS`; the visible brand `KS WAYS` stays
-    // as an alternate name.
+    // Legal entity as registered (supplied by KSWAYS 2026-11-01). Owner decision 2026-12-26: the
+    // brand is `KSWAYS`; the earlier spelling stays as an alternate name for search engines only.
     for (const locale of ['en', 'kr'] as const) {
       expect(organizationJsonLd(locale)).toMatchObject({
         name: 'KSWAYS CO.,LTD.',
@@ -139,9 +138,10 @@ describe('KS WAYS technical SEO plumbing', () => {
       }
       // The address in the schema must be the one the footer shows.
       const { streetAddress, addressLocality, postalCode } = registeredOffice;
-      expect(homeContent.en.footer.address).toBe(`${streetAddress}, ${addressLocality} ${postalCode}, Republic of Korea`);
+      expect(homeContent.en.footer.address).toEqual([streetAddress, `${addressLocality} ${postalCode}, Republic of Korea`]);
       expect(homeContent.en.footer.branch.lines).toEqual([busanBranchAddress.streetAddress, `${busanBranchAddress.addressLocality} ${busanBranchAddress.postalCode}, Republic of Korea`]);
-      // The Korean footer writes the same postal code in front of the Korean address.
+      // The Korean footer writes the same postal codes in front of the Korean addresses.
+      expect(homeContent.kr.footer.address[0]).toContain(`(${postalCode})`);
       expect(homeContent.kr.footer.branch.lines[0]).toContain(`(${busanBranchAddress.postalCode})`);
     });
 

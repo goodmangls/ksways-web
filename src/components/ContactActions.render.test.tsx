@@ -21,7 +21,7 @@ describe('ContactActions render', () => {
 
     const partner = screen.getByRole('link', { name: /Partner with us/ });
     expect(partner.getAttribute('href')).toContain('mailto:info@ksways.co?subject=');
-    expect(partner.getAttribute('href')).toContain(encodeURIComponent('KS WAYS partnership enquiry'));
+    expect(partner.getAttribute('href')).toContain(encodeURIComponent('KSWAYS partnership enquiry'));
 
     const schedule = screen.getByRole('link', { name: /Schedule a call/ });
     expect(schedule.getAttribute('href')).toContain('mailto:');
@@ -35,6 +35,16 @@ describe('ContactActions render', () => {
     expect(schedule).toHaveAttribute('href', 'https://cal.com/ksways/intro');
     expect(schedule).toHaveAttribute('target', '_blank');
     expect(schedule).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it.each(['en', 'kr'] as const)('offers Google Meet or Cal.com, never Zoom (%s)', (locale) => {
+    // Owner decision 2026-12-26: KSWAYS holds consultations on Google Meet or Cal.com.
+    const { container } = render(<ContactActions {...baseProps} locale={locale} />);
+    const hrefs = screen.getAllByRole('link').map((link) => decodeURIComponent(link.getAttribute('href') ?? ''));
+    const everything = [container.textContent ?? '', ...hrefs].join('\n');
+
+    expect(everything).not.toMatch(/zoom/i);
+    expect(everything).toContain('Google Meet / Cal.com');
   });
 
   it('draws the card arrow as an icon, not a 12px text glyph', () => {

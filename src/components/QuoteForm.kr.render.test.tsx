@@ -15,7 +15,7 @@ describe('QuoteForm in Korean, and the draft carried across a language switch', 
     const user = userEvent.setup();
     render(<QuoteForm locale="kr" />);
 
-    expect(screen.getByRole('form', { name: 'KS WAYS 견적 요청서' })).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'KSWAYS 견적 요청서' })).toBeInTheDocument();
     const air = screen.getByRole('button', { name: /^항공/ });
     await user.click(air);
     expect(air).toHaveAttribute('aria-pressed', 'true');

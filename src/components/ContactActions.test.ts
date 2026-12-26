@@ -15,13 +15,13 @@ function decodeMailto(href: string) {
   };
 }
 
-describe('structured KS WAYS mailto templates', () => {
+describe('structured KSWAYS mailto templates', () => {
   it('builds an English quote request that collects operational shipment details', () => {
     const mailto = decodeMailto(buildMailto('info@ksways.co', 'en', 'quote'));
 
     expect(mailto.protocol).toBe('mailto:');
     expect(mailto.email).toBe('info@ksways.co');
-    expect(mailto.subject).toBe('KS WAYS freight quote request');
+    expect(mailto.subject).toBe('KSWAYS freight quote request');
     expect(mailto.body).toContain('Origin / destination');
     expect(mailto.body).toContain('Incoterms');
     expect(mailto.body).toContain('HS code');
@@ -36,7 +36,7 @@ describe('structured KS WAYS mailto templates', () => {
       }),
     );
 
-    expect(mailto.subject).toBe('KS WAYS freight quote request — Special cargo review for Korea-connected shipments');
+    expect(mailto.subject).toBe('KSWAYS freight quote request — Special cargo review for Korea-connected shipments');
     expect(mailto.body).toContain('[Service context]');
     expect(mailto.body).toContain('Special cargo review for Korea-connected shipments');
     expect(mailto.body).toContain('Temperature / DG / oversized / high-value requirements');
@@ -45,7 +45,7 @@ describe('structured KS WAYS mailto templates', () => {
   it('builds a Korean quote request with the same core shipment fields', () => {
     const mailto = decodeMailto(buildMailto('info@ksways.co', 'kr', 'quote'));
 
-    expect(mailto.subject).toBe('KS WAYS 견적 문의');
+    expect(mailto.subject).toBe('KSWAYS 견적 문의');
     expect(mailto.body).toContain('출발지 / 도착지');
     expect(mailto.body).toContain('Incoterms');
     expect(mailto.body).toContain('HS Code');

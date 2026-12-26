@@ -190,7 +190,7 @@ describe('quote form mailto builder', () => {
 
     expect(mailto.protocol).toBe('mailto:');
     expect(mailto.email).toBe('info@ksways.co');
-    expect(mailto.subject).toBe('KS WAYS website quote request — Acme Trading');
+    expect(mailto.subject).toBe('KSWAYS website quote request — Acme Trading');
     expect(mailto.body).toContain('[Company / Contact]');
     expect(mailto.body).toContain('[Mode / Route]');
     expect(mailto.body).toContain('[Ocean / Equipment]');
@@ -223,19 +223,19 @@ describe('quote form mailto builder', () => {
 
     expect(gmail.origin).toBe('https://mail.google.com');
     expect(gmail.searchParams.get('to')).toBe('info@ksways.co');
-    expect(gmail.searchParams.get('su')).toBe('KS WAYS website quote request — Acme Trading');
+    expect(gmail.searchParams.get('su')).toBe('KSWAYS website quote request — Acme Trading');
     expect(gmail.searchParams.get('body')).toContain('- Commodity: Cosmetics');
 
     expect(outlook.origin).toBe('https://outlook.office.com');
     expect(outlook.searchParams.get('to')).toBe('info@ksways.co');
-    expect(outlook.searchParams.get('subject')).toBe('KS WAYS website quote request — Acme Trading');
+    expect(outlook.searchParams.get('subject')).toBe('KSWAYS website quote request — Acme Trading');
     expect(outlook.searchParams.get('body')).toContain('- Commodity: Cosmetics');
   });
 
   it('omits empty optional lines while keeping the section skeleton', () => {
     const mailto = decodeMailto(buildQuoteMailto({ companyName: 'Minimal Co.' }));
 
-    expect(mailto.subject).toBe('KS WAYS website quote request — Minimal Co.');
+    expect(mailto.subject).toBe('KSWAYS website quote request — Minimal Co.');
     expect(mailto.body).toContain('- Company name: Minimal Co.');
     expect(mailto.body).not.toContain('- Contact person / title:');
     expect(mailto.body).not.toContain('- Origin:');
