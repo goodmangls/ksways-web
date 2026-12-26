@@ -119,17 +119,17 @@ export const homeContent: Record<Locale, HomeCopy> = {
       skipToContent: 'Skip to content',
     },
     hero: {
-      eyebrow: 'Global ocean and air logistics. WCA and MPL network member.',
+      eyebrow: 'Global ocean and air logistics. WCA, MPL and EAN member.',
       headline: 'The smart way to global logistics',
       subline: 'Your Korea Gateway for Ocean & Air Freight.',
-      lead: 'A trusted global forwarding company in Korea for global freight forwarders, working with WCA and MarcoPoloLine Group (MPL) partners on global routes.',
-      tags: ['FCL · LCL', 'Air Freight', 'Special Cargo', 'WCA · MPL member'],
+      lead: 'A trusted global forwarding company in Korea for global freight forwarders, working with WCA, MarcoPoloLine Group (MPL) and EAN Networks partners on global routes.',
+      tags: ['FCL · LCL', 'Air Freight', 'Special Cargo', 'WCA · MPL · EAN member'],
       primaryCta: 'Get a Quote',
       secondaryCta: 'Explore Partner Network',
       proof: [
         {
           label: 'Global networks',
-          value: 'WCA Inter Global and MPL member',
+          value: 'WCA Inter Global, MPL and EAN member',
           marks: [
             { variant: 'inter-global', label: 'WCA Inter Global member' },
             { variant: 'mpl', label: 'MarcoPoloLine Group (MPL) member' },
@@ -141,7 +141,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     company: {
       headline: 'A global logistics company built for ocean and air freight execution.',
-      body: 'KSWAYS CO.,LTD. combines 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding with WCA and MPL partner access across global trade lanes.',
+      body: 'KSWAYS CO.,LTD. combines 30+ years of industry experience across airline cargo, express logistics, shipping line operations, and global forwarding with WCA, MPL and EAN partner access across global trade lanes.',
     },
     operating: {
       headline: 'Ocean-led freight solutions with fast air cargo support.',
@@ -159,8 +159,8 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     network: {
       headline: 'Partner networks behind every Korea-origin shipment.',
-      body: 'KSWAYS is a member of WCA and the MarcoPoloLine Group (MPL). From its Korea base on global routes, it works with partner forwarders in both networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
-      points: ['WCA Inter Global member', 'MPL member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
+      body: 'KSWAYS is a member of WCA, the MarcoPoloLine Group (MPL) and EAN Networks. From its Korea base on global routes, it works with partner forwarders across these networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
+      points: ['WCA Inter Global member', 'MPL member', 'EAN Global member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
       tools: {
         heading: 'Work with us through WCAworld',
         items: [
@@ -189,7 +189,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       schedule: 'Schedule consultation',
     },
     footer: {
-      tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA and MPL partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
+      tagline: 'A trusted global ocean and air logistics / global forwarding company for global freight forwarders: Korea’s strategic gateway to global routes, ocean-led execution, WCA, MPL and EAN partner cooperation, and 30+ years of airline, shipping line, and global forwarding experience.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: 'Business Registration No. 196-81-01177',
       address: ['RM 909, Gangseo IT Valley, 82, Hwagok-ro 68-gil, Gangseo-gu', 'Seoul 07566, Republic of Korea'],
@@ -198,7 +198,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
       credentials: [
-        { label: 'WCA · MPL Member', value: 'Global partner networks' },
+        { label: 'WCA · MPL · EAN Member', value: 'Global partner networks' },
         { label: 'Ocean strength', value: 'FCL · LCL execution' },
         { label: 'Industry Experience', value: 'Airline cargo · Express logistics · Shipping lines' },
       ],
@@ -231,7 +231,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           ],
         },
       ],
-      legal: 'Global ocean freight, air freight, and WCA and MPL partner cooperation.',
+      legal: 'Global ocean freight, air freight, and WCA, MPL and EAN partner cooperation.',
     },
   },
   kr: {
@@ -248,17 +248,17 @@ export const homeContent: Record<Locale, HomeCopy> = {
       skipToContent: '본문으로 건너뛰기',
     },
     hero: {
-      eyebrow: '글로벌 해상·항공 물류. WCA·MPL 네트워크 회원사.',
+      eyebrow: '글로벌 해상·항공 물류. WCA·MPL·EAN 네트워크 회원사.',
       headline: '글로벌 물류를 위한 스마트한 길',
       subline: '한국을 거점으로 세계를 연결하는 해상·항공 물류 파트너.',
-      lead: 'WCA·MarcoPoloLine Group(MPL) 회원사로서 글로벌 포워더와 함께 해상·항공·특수 화물을 조율합니다.',
-      tags: ['FCL · LCL', '항공 운송', '특수 화물', 'WCA · MPL 회원사'],
+      lead: 'WCA·MarcoPoloLine Group(MPL)·EAN Networks 회원사로서 글로벌 포워더와 함께 해상·항공·특수 화물을 조율합니다.',
+      tags: ['FCL · LCL', '항공 운송', '특수 화물', 'WCA · MPL · EAN 회원사'],
       primaryCta: '견적 문의',
       secondaryCta: '파트너 네트워크 보기',
       proof: [
         {
           label: '글로벌 네트워크',
-          value: 'WCA Inter Global·MPL 회원사',
+          value: 'WCA Inter Global·MPL·EAN 회원사',
           marks: [
             { variant: 'inter-global', label: 'WCA Inter Global 회원사' },
             { variant: 'mpl', label: 'MarcoPoloLine Group(MPL) 회원사' },
@@ -270,7 +270,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     company: {
       headline: '해상과 항공 운송 실행력을 갖춘 글로벌 물류회사.',
-      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력과 WCA·MPL 기반의 글로벌 파트너 접근성을 결합합니다.',
+      body: 'KSWAYS CO.,LTD.는 항공화물, 특송 물류, 해운사 운영, 글로벌 포워딩 전반에서 축적한 30년 이상의 업계 경력과 WCA·MPL·EAN 기반의 글로벌 파트너 접근성을 결합합니다.',
     },
     operating: {
       headline: '해상을 중심으로 긴급 항공까지 연결하는 운송 솔루션.',
@@ -288,8 +288,8 @@ export const homeContent: Record<Locale, HomeCopy> = {
     },
     network: {
       headline: '한국발 화물을 잇는 글로벌 파트너 네트워크.',
-      body: 'KSWAYS는 WCA와 MarcoPoloLine Group(MPL) 회원사입니다. 한국을 거점으로 두 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
-      points: ['WCA Inter Global 회원사', 'MPL 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
+      body: 'KSWAYS는 WCA, MarcoPoloLine Group(MPL), EAN Networks 회원사입니다. 한국을 거점으로 세 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
+      points: ['WCA Inter Global 회원사', 'MPL 회원사', 'EAN Global 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
       tools: {
         heading: 'WCAworld 회원 도구로 협업하기',
         items: [
@@ -318,7 +318,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       schedule: '상담 일정 잡기',
     },
     footer: {
-      tagline: 'KSWAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
+      tagline: 'KSWAYS는 한국을 거점으로 글로벌 노선을 잇는 실행력, 해운 중심 강점, WCA·MPL·EAN 기반 파트너 협력, 30년 이상 항공사·해운사·글로벌 포워딩 경험을 갖춘 글로벌 해상·항공 물류회사입니다.',
       companyName: 'KSWAYS CO.,LTD.',
       businessRegistration: '사업자등록번호 196-81-01177',
       address: ['(07566) 서울특별시 강서구 화곡로68길 82, 강서IT밸리 909호'],
@@ -327,7 +327,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
       phone: 'Tel. +82 2 6961 5778',
       fax: 'Fax +82 2 6961 5765',
       credentials: [
-        { label: 'WCA·MPL 회원사', value: '글로벌 파트너 네트워크' },
+        { label: 'WCA·MPL·EAN 회원사', value: '글로벌 파트너 네트워크' },
         { label: '해운 강점', value: 'FCL · LCL 실행' },
         { label: '업계 경력', value: '항공화물 · 특송 물류 · 해운사 운영' },
       ],
@@ -360,7 +360,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           ],
         },
       ],
-      legal: '글로벌 해상 운송, 항공 운송, WCA·MPL 파트너 협력을 지원합니다.',
+      legal: '글로벌 해상 운송, 항공 운송, WCA·MPL·EAN 파트너 협력을 지원합니다.',
     },
   },
 };

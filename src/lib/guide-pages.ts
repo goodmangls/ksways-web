@@ -92,7 +92,7 @@ export const guidePages: GuidePage[] = [
       },
       {
         label: 'For freight forwarders and network members',
-        body: 'Forwarders abroad, WCAworld members, and MarcoPoloLine Group members can appoint KSWAYS as their Korea origin agent.',
+        body: 'Forwarders abroad, WCAworld members, MarcoPoloLine Group members, and EAN Networks members can appoint KSWAYS as their Korea origin agent.',
         href: '/network/korea-agent-network',
       },
     ],

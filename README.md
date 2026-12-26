@@ -12,7 +12,7 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
 - `/services/air-freight-korea`, `/services/ocean-freight-korea`, `/services/special-cargo-korea`, `/services/exw-pickup-korea`, `/services/incoterms-korea` — Service pages (`src/lib/service-pages.ts`)
 - `/guides/appoint-korea-origin-forwarder`, `/guides/lcl-nominated-consolidator-korea`, `/guides/ship-korean-cosmetics-overseas` — Guides (`src/lib/guide-pages.ts`, copy rules COPY.md §7.5)
 - `docs/seo/` — AI crawler policy review, AEO scorecard, RFQ log template, monthly KPI template (internal, not served)
-- `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) member section
+- `/network/korea-agent-network` — Partner network page, including the MarcoPoloLine Group (MPL) and EAN Networks member sections
 - `/robots.txt`, `/sitemap.xml`
 - The language toggle maps `/` ↔ `/kr` and `/quote` ↔ `/kr/quote`. On the quote form, what was typed carries over through `sessionStorage` (this tab only; saving it sends nothing). English service pages have no Korean version yet, so their toggle goes to `/kr`.
 - Footer section links always point at the locale home (`/#company`, `/kr#company`), so they work from subpages too.
@@ -21,7 +21,7 @@ KSWAYS brand site built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, 
 
 - Family look from Goodman GLS: deep navy, large editorial headline, logistics control-tower card, proof panels.
 - KSWAYS accent identity: Route Bronze (`#B88A5A`) for actions, Warm Gold (`#E7C99A`) for highlights on dark surfaces. The earlier Electric Teal/Cyan identity is retired; `src/brand-palette.test.ts` fails if it returns. Components use palette tokens (`bg-navy`, `text-accent-ink`), never hex.
-- Partner networks: KSWAYS is a WCA Inter Global member and, since 2026-12-18, a full member of the MarcoPoloLine Group (MPL). WCA is named first and both get equal visual weight. Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); on navy all marks use solid-white versions (`public/assets/*-white.svg`), like the reverse KSWAYS logo, and each mark links to its network's official site in a new tab.
+- Partner networks: KSWAYS is a WCA Inter Global member, since 2026-12-18 a full member of the MarcoPoloLine Group (MPL), and since 2026 an EAN Global member of EAN Networks. Order is WCA, MPL, EAN, with equal visual weight; EAN has no mark on the site yet (vector logo requested). Marks render through `src/components/NetworkBadge.tsx` (`world`, `inter-global`, `mpl`); on navy all marks use solid-white versions (`public/assets/*-white.svg`), like the reverse KSWAYS logo, and each mark links to its network's official site in a new tab.
 - Public terminology avoids “Network Marketing”; it uses Partner Network / Agent Network / referral-based logistics cooperation.
 - Source-of-truth documents:
   - `DESIGN.md` — visual tokens, component rules, network marks, mobile touch targets.

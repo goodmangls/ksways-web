@@ -85,6 +85,7 @@ describe('KSWAYS technical SEO plumbing', () => {
       for (const text of [homeSeo[locale].description, homeSeo[locale].openGraph?.description, homeSeo[locale].twitter?.description]) {
         expect(text).toContain('WCA');
         expect(text).toContain('MPL');
+        expect(text).toContain('EAN');
       }
     }
     // 국문은 영어 혼용 없이 '업계 경력'으로 쓴다(2026-12-22). 30년은 회사 연혁이 아니라 업계 경력이다.
@@ -277,5 +278,15 @@ describe('KSWAYS technical SEO plumbing', () => {
       expect(homeSeo.kr.alternates?.canonical).toBe('/kr');
       expect(homeSeo.kr.alternates?.languages).toEqual(homeSeo.en.alternates?.languages);
     });
+  });
+});
+
+describe('network memberships in the Organization JSON-LD', () => {
+  it('lists WCA, MPL and EAN Networks in that order for both locales', () => {
+    for (const locale of ['en', 'kr'] as const) {
+      const memberOf = (organizationJsonLd(locale) as { memberOf: { name: string; url: string }[] }).memberOf;
+      expect(memberOf.map((org) => org.name)).toEqual(['WCA Inter Global', 'MarcoPoloLine Group (MPL)', 'EAN Networks']);
+      expect(memberOf[2].url).toBe('https://www.ean-network.com');
+    }
   });
 });
