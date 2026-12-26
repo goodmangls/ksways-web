@@ -505,6 +505,7 @@ Do not introduce sharp industrial corners unless the entire system is intentiona
 ### Header
 
 - Use the official colour KS WAYS logo (`ksways-logo-color.png`) in the light theme and the reverse logo (`ksways-logo-reverse.png`) in the dark theme. `BrandLogo` renders both; CSS shows one.
+- **Site icon** (`src/app/favicon.ico`, `icon.png`, `apple-icon.png`): the "KS" letters cut from the official colour logo, white on its navy `#183C7C`, since the full wordmark cannot be read at 16px. The navy tile keeps it visible on light and dark browser tabs. The home screen icon is square because iOS rounds it. Keep the files directly in `src/app`, above the `(en)` and `(kr)` layouts; `e2e/favicon.spec.ts` checks every page. Replace them if an official symbol exists.
 - The sun/moon theme toggle is a 44×44 icon button beside the language toggle (`ThemeToggle`, `aria-pressed`, labelled "Dark mode" / "다크 모드"). Below `425px` the row cannot fit a fifth 44px control, so it becomes the last row of the mobile menu there; the language toggle and quote CTA keep their places.
 - Navigation should be concise: Company, Services, Network, Solutions, Contact/Quote.
 - Maintain `44px` minimum height for every header control: logo link, the four desktop navigation links, language toggle, contact link, quote CTA and menu button. Measured on the rendered page at 375 and 1440px by `e2e/target-size.spec.ts` (the desktop links were 23px until 2026-11-01).
