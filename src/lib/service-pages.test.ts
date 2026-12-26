@@ -110,15 +110,15 @@ describe('EAN Networks membership (2026-12-26)', () => {
   const page = getServicePage('korea-agent-network');
   const section = page?.sections.find((item) => item.title === 'For EAN Networks members');
 
-  it('states the EAN Global membership on the network page, year only', () => {
+  it('states the three EAN tiers on the network page, year only', () => {
     expect(section?.body).toContain('Since 2026');
-    expect(section?.body).toContain('EAN Global member');
+    expect(section?.body).toContain('EAN Global, EAN Critical and EAN Exclusive');
     expect(section?.body).not.toMatch(/February|2026-02/);
   });
 
-  it('does not borrow EAN claims KSWAYS cannot make on the EAN Global tier', () => {
-    // 재무 보호는 EAN Exclusive 등급 혜택이고, 회원 수·국가 수는 EAN 자체 마케팅 수치다
-    expect(section?.body).not.toMatch(/exclusive|financial protection|guarantee|\d+\+ (countries|members)/i);
+  it('names the tiers without promising EAN benefits or repeating EAN marketing counts', () => {
+    // 등급 이름은 쓰되(2026-12-26 사용자 확인) 재무 보호·독점 같은 혜택은 약속하지 않는다. 회원 수·국가 수는 EAN 자체 마케팅 수치다
+    expect(section?.body).not.toMatch(/exclusivity|exclusive (agent|partner|member)|financial protection|guarantee|\d+\+ (countries|members)/i);
   });
 });
 

@@ -1,1 +1,1 @@
-✨ feat: add the Korean air export page for shippers with a deadline
+✨ feat: show the EAN Networks mark next to WCA and MPL
