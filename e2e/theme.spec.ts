@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 //  - 첫 방문은 OS 가 다크여도 라이트
 //  - 고른 테마는 새로고침·페이지 이동·언어 전환 후에도 유지
 //  - 저장된 다크는 첫 페인트 전에 적용(깜빡임 없음)
-//  - 로고는 테마마다 맞는 판 하나만 보인다(라이트: 컬러 KSWAYS·진한 단색 WCA/MPL, 다크: 흰색판)
+//  - 로고는 테마마다 맞는 판 하나만 보인다(라이트: 컬러 KSWAYS·진한 단색 WCA/MPL/EAN, 다크: 흰색판)
 // 헤더는 히어로 <section> 안에 있어 banner 랜드마크가 아니다 — 'header' 로 찾는다.
 
 const PAPER = 'rgb(244, 247, 246)';
@@ -37,6 +37,7 @@ test.describe('first visit', () => {
     expect(sources.some((src) => src.includes('ksways-logo-color.png'))).toBe(true);
     expect(sources.some((src) => src.includes('wcaworld-logo-dark.svg'))).toBe(true);
     expect(sources.some((src) => src.includes('mpl-logo-dark.svg'))).toBe(true);
+    expect(sources.some((src) => src.includes('ean-logo-dark.svg'))).toBe(true);
     expect(sources.filter((src) => /-white\.svg|ksways-logo-reverse/.test(src))).toEqual([]);
   });
 });

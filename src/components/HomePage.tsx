@@ -117,12 +117,13 @@ export function HomePage({ locale, copy }: Props) {
             <h2 id="company-heading" className="text-[22px] font-extrabold leading-[1.2] tracking-[-.02em] text-ink text-balance sm:text-[26px]">{copy.company.headline}</h2>
             <BodyText size="md" measure="default">{copy.company.body}</BodyText>
           </div>
-          <dl className="mx-auto grid max-w-[1280px] px-6 sm:grid-cols-3 sm:px-10 lg:px-14" aria-label="Key proof points">
+          <dl className="mx-auto grid max-w-[1280px] px-6 sm:grid-cols-2 sm:px-10 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-14" aria-label="Key proof points">
+            {/* 마크 세 개가 한 줄에 서도록 태블릿은 마크 칸을 한 줄 전체로, 데스크톱은 첫 칸을 넓게 쓴다 */}
             {copy.hero.proof.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse gap-2.5 border-b border-hairline py-7 last:border-b-0 sm:border-b-0 sm:border-r sm:py-9 sm:pr-8 sm:last:border-r-0 sm:[&:not(:first-child)]:pl-8">
+              <div key={item.label} className={`flex flex-col-reverse gap-2.5 border-b border-hairline py-7 sm:py-9 ${item.marks ? 'sm:col-span-2 lg:col-span-1 lg:border-b-0 lg:border-r lg:pr-8' : 'last:border-b-0 sm:border-b-0 sm:border-r sm:pr-8 sm:last:border-r-0 sm:last:pl-8 lg:pl-8'}`}>
                 <dt className="text-sm text-ink/76">{item.label}</dt>
                 {item.marks ? (
-                  <dd className="flex flex-wrap items-center gap-3">
+                  <dd className="flex flex-wrap items-center gap-x-4 gap-y-3">
                     {item.marks.map((mark) => (
                       <NetworkBadge key={mark.variant} variant={mark.variant} label={mark.label} height={56} />
                     ))}

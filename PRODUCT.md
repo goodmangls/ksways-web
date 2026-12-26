@@ -22,7 +22,7 @@ Success means a forwarder leaves understanding three things: what KSWAYS execute
 Locked in COPY.md, 2026-09-09:
 
 1. **Offer:** ocean and air freight **from Korea to worldwide destinations**. Ocean-led, with air as the core companion mode. Pickup under any Incoterms® 2020 rule (EXW, FCA, FOB, CIF, DAP, DDP and the rest), special cargo and cross-border support round it out.
-2. **Model:** global forwarding through **WCA, MPL and EAN partner networking**. KSWAYS joined the MarcoPoloLine Group (MPL) as a full member on 2026-12-18 and is an EAN Global member of EAN Networks (since 2026). Order is always WCA, MPL, EAN; the networks get equal visual weight. KSWAYS is the Korea origin agent, not a marketplace or a rate shop.
+2. **Model:** global forwarding through **WCA, MPL and EAN partner networking**. KSWAYS joined the MarcoPoloLine Group (MPL) as a full member on 2026-12-18 and is a member of EAN Networks in the EAN Global, EAN Critical and EAN Exclusive tiers (since 2026). Order is always WCA, MPL, EAN; the networks get equal visual weight. KSWAYS is the Korea origin agent, not a marketplace or a rate shop.
 3. **Never claim China, Japan or Northeast Asia regional coverage.** This is enforced by `content.test.ts`, `seo.test.ts` and `service-pages.test.ts`.
 
 What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier coordination, documentation, handoff) by a team with 30+ years across airline cargo, express, shipping-line operations and forwarding, reachable through WCAworld's member tools.
@@ -60,7 +60,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - KSWAYS logos: `ksways-logo-color.png` and `ksways-logo-reverse.png`.
   - WCA marks: `wcaworld-logo.svg`, `wca-inter-global-badge.svg` (colour masters), their `*-white.svg` versions used on navy, `wca-wqs-seal.png` and `wca-partnerpay-seal.png`.
   - MPL mark: `mpl-logo.svg`, converted from MPL's `logoMPL2024.pdf`. On navy the site uses `mpl-logo-white.svg`, a solid-white version made from it (`NetworkBadge`, 2026-12-19). MPL's logo usage rules are still pending.
-  - EAN mark: not in the repo yet. EAN only publishes raster images (2026-12-26); a vector logo has been requested from EAN. Until it arrives, EAN appears in text only.
+  - EAN mark: `public/assets/ean-logo-{dark,white}.svg`, traced from the "NETWORKS EAN" logo the user supplied on 2026-12-26 (`ean-logo.webp`, the colour master). Replace the files if EAN sends an official vector.
 - DESIGN.md is the visual authority. PRODUCT.md records no visual decisions.
 
 ## Evidence on Hand
@@ -69,7 +69,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - WCA Inter Global membership.
   - MarcoPoloLine Group (MPL) full membership, since 2026-12-18.
   - MPL Payment Protection Plan (PPP) participation (mandatory for full members), stated as a fact on `/network/korea-agent-network`.
-  - EAN Networks membership, tier EAN Global, since 2026 (year only). Transferred from Goodman GLS to KSWAYS in December 2026; the current period, carried over from Goodman GLS, runs to 2027-02-01. Never state February 2026 as KSWAYS's join date.
+  - EAN Networks membership, tiers EAN Global, EAN Critical and EAN Exclusive (confirmed by the user, 2026-12-26), since 2026 (year only). Transferred from Goodman GLS to KSWAYS in December 2026; the current period, carried over from Goodman GLS, runs to 2027-02-01. Never state February 2026 as KSWAYS's join date.
   - WCAworld WQS and PartnerPay participation.
   - "30+ years" of combined industry experience across airline cargo, express, shipping lines and forwarding.
   - The hero photo is an Unsplash image whose attribution is still being fixed.
@@ -83,7 +83,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - Volumes, TEU counts and on-time percentages.
   - Pricing.
   - Certifications beyond the WCA and MPL marks above.
-  - EAN benefits of other tiers: financial protection, exclusivity and VIP access belong to EAN Exclusive, not EAN Global. Do not copy EAN's member or country counts.
+  - EAN benefits: name the tiers, but do not promise financial protection, exclusivity or VIP access until the user approves that wording. Do not copy EAN's member or country counts.
   - An exclusive MPL agency for Korea. MPL allows up to 5 members per country and has another Korean member.
   - MPL Payment Protection Plan (PPP) as a guarantee, payment protection promise or with claim amounts. State participation only.
 

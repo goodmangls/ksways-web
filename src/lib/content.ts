@@ -1,7 +1,7 @@
 import { privacyPolicyLink, type Locale } from './i18n';
 
 /** Network marks the hero proof strip can show. Rendered by `NetworkBadge`. */
-export type NetworkMarkVariant = 'inter-global' | 'mpl';
+export type NetworkMarkVariant = 'inter-global' | 'mpl' | 'ean';
 
 type Service = {
   title: string;
@@ -96,7 +96,7 @@ export type HomeCopy = {
     fax: string;
     credentials: Array<{ label: string; value: string }>;
     /** Accessible names of the footer network marks, in the page language. */
-    marks: { wcaWorld: string; mpl: string };
+    marks: { wcaWorld: string; mpl: string; ean: string };
     columns: Array<{ title: string; links: Array<{ label: string; href: string }> }>;
     legal: string;
     /** Privacy policy in the page language. Drawn apart from the other links (guideline Article 20). */
@@ -135,6 +135,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           marks: [
             { variant: 'inter-global', label: 'WCA Inter Global member' },
             { variant: 'mpl', label: 'MarcoPoloLine Group (MPL) member' },
+            { variant: 'ean', label: 'EAN Networks member' },
           ],
         },
         { label: 'Core services', value: 'Ocean · Air' },
@@ -162,7 +163,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     network: {
       headline: 'Partner networks behind every Korea-origin shipment.',
       body: 'KSWAYS is a member of WCA, the MarcoPoloLine Group (MPL) and EAN Networks. From its Korea base on global routes, it works with partner forwarders across these networks on ocean and air cargo, with practical routing, responsive updates, and partner-safe handoff control.',
-      points: ['WCA Inter Global member', 'MPL member', 'EAN Global member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
+      points: ['WCA Inter Global member', 'MPL member', 'EAN Global · Critical · Exclusive member', 'Korea gateway · Global routes', 'Ocean · Air cargo coordination'],
       tools: {
         heading: 'Work with us through WCAworld',
         items: [
@@ -204,7 +205,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         { label: 'Ocean strength', value: 'FCL · LCL execution' },
         { label: 'Industry Experience', value: 'Airline cargo · Express logistics · Shipping lines' },
       ],
-      marks: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member' },
+      marks: { wcaWorld: 'WCAworld member', mpl: 'MarcoPoloLine Group (MPL) member', ean: 'EAN Networks member' },
       columns: [
         {
           title: 'Company',
@@ -265,6 +266,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
           marks: [
             { variant: 'inter-global', label: 'WCA Inter Global 회원사' },
             { variant: 'mpl', label: 'MarcoPoloLine Group(MPL) 회원사' },
+            { variant: 'ean', label: 'EAN Networks 회원사' },
           ],
         },
         { label: '핵심 서비스', value: '해상 · 항공' },
@@ -292,7 +294,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
     network: {
       headline: '한국발 화물을 잇는 글로벌 파트너 네트워크.',
       body: 'KSWAYS는 WCA, MarcoPoloLine Group(MPL), EAN Networks 회원사입니다. 한국을 거점으로 세 네트워크의 파트너 포워더와 함께 글로벌 노선으로 해상·항공 화물을 운송하며, 실질적인 라우팅, 빠른 커뮤니케이션, 책임 있는 화물 인계를 제공합니다.',
-      points: ['WCA Inter Global 회원사', 'MPL 회원사', 'EAN Global 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
+      points: ['WCA Inter Global 회원사', 'MPL 회원사', 'EAN Global·Critical·Exclusive 회원사', '한국 거점 · 글로벌 노선', '해상·항공 화물 조율'],
       tools: {
         heading: 'WCAworld 회원 도구로 협업하기',
         items: [
@@ -334,7 +336,7 @@ export const homeContent: Record<Locale, HomeCopy> = {
         { label: '해운 강점', value: 'FCL · LCL 실행' },
         { label: '업계 경력', value: '항공화물 · 특송 물류 · 해운사 운영' },
       ],
-      marks: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사' },
+      marks: { wcaWorld: 'WCAworld 회원사', mpl: 'MarcoPoloLine Group(MPL) 회원사', ean: 'EAN Networks 회원사' },
       columns: [
         {
           title: '회사',

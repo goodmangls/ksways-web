@@ -17,17 +17,24 @@ import Image from 'next/image';
 // MPL (MarcoPoloLine Group, 2026-12-18 가입): MPL 이 보낸 Illustrator PDF(logoMPL2024.pdf)를 변환했다.
 // MPL 로고 사용 규정이나 공식 반전(흰색) 판을 받으면 그것으로 바꾼다.
 //
-// 이름은 항상 WCA 가 먼저지만, 두 네트워크 마크는 같은 높이의 칸에 그린다(동등 노출).
-// WCA 흰색판은 원래 판 자리만큼 투명 여백이 남아 있으므로, MPL 글자는 칸 높이의 ART_SCALE 로 맞춘다.
+// EAN (EAN Networks, 2026 년부터 회원): EAN 은 이미지 파일만 준다. 사용자가 준 대표 로고(ean-logo.webp, 1190px,
+// 그라데이션 위 흰색)에서 흰 그림만 외곽선으로 따서 SVG 로 만들었다(원본과 겹쳐 1px 넘는 차이 없음).
+// EAN 이 공식 벡터를 보내 주면 파일만 바꾼다. 등급별 로고(Global·Critical·Exclusive)는 쓰지 않는다.
+//
+// 순서는 늘 WCA → MPL → EAN 이고, 네트워크 마크는 같은 높이의 칸에 그린다(동등 노출).
+// WCA 흰색판은 원래 판 자리만큼 투명 여백이 남아 있으므로, 여백 없이 딴 MPL·EAN 은 칸 높이에 artScale 을 곱해
+// 눈에 보이는 크기를 WCA 와 맞춘다.
 //
 // 마크는 각 네트워크 공식 사이트로 새 탭에서 연결한다(2026-12-21 사용자 요청).
 const WCA_URL = 'https://www.wcaworld.com';
 const MPL_URL = 'https://www.marcopololine.com';
+const EAN_URL = 'https://www.ean-network.com';
 
 const MARKS = {
-  world: { name: 'wcaworld-logo', ratio: 359 / 206, wordmark: false, href: WCA_URL },
-  'inter-global': { name: 'wca-inter-global-badge', ratio: 199 / 125, wordmark: false, href: WCA_URL },
-  mpl: { name: 'mpl-logo', ratio: 344.6 / 91.7, wordmark: true, href: MPL_URL },
+  world: { name: 'wcaworld-logo', ratio: 359 / 206, artScale: 1, href: WCA_URL },
+  'inter-global': { name: 'wca-inter-global-badge', ratio: 199 / 125, artScale: 1, href: WCA_URL },
+  mpl: { name: 'mpl-logo', ratio: 344.6 / 91.7, artScale: 0.7, href: MPL_URL },
+  ean: { name: 'ean-logo', ratio: 859.5 / 599.25, artScale: 0.86, href: EAN_URL },
 } as const;
 
 export type NetworkBadgeVariant = keyof typeof MARKS;
@@ -42,8 +49,6 @@ type Props = {
   height?: number;
 };
 
-const ART_SCALE = 0.7;
-
 /** Light-theme (ink) and dark-theme (white) files of one mark, the same size. */
 function ThemedArt({ name, label, width, height, className }: { name: string; label: string; width: number; height: number; className: string }) {
   return (
@@ -57,12 +62,12 @@ function ThemedArt({ name, label, width, height, className }: { name: string; la
 function Mark({ variant, label, height }: { variant: NetworkBadgeVariant; label: string; height: number }) {
   const mark = MARKS[variant];
 
-  if (!mark.wordmark) {
+  if (mark.artScale === 1) {
     const width = Math.round(height * mark.ratio);
     return <ThemedArt name={mark.name} label={label} width={width} height={height} className="block shrink-0" />;
   }
 
-  const artHeight = Math.round(height * ART_SCALE);
+  const artHeight = Math.round(height * mark.artScale);
   const artWidth = Math.round(artHeight * mark.ratio);
 
   return (

@@ -381,17 +381,17 @@ KSWAYS has been a full member of the MarcoPoloLine Group (MPL) since 2026-12-18.
 | Footer credential | `WCA · MPL Member` — `Global partner networks` | `WCA·MPL 회원사` — `글로벌 파트너 네트워크` |
 | Hero lead (first body use, full name) | `… WCA and MarcoPoloLine Group (MPL) partner cooperation …` | `… WCA·MarcoPoloLine Group(MPL) 글로벌 네트워크 기반의 파트너 조율 …` |
 | Home SEO description (`homeSeo`) | `… and a WCA and MarcoPoloLine Group (MPL) member, …`; share preview `… as a WCA and MPL member.` | `KSWAYS는 WCA·MarcoPoloLine Group(MPL) 회원사이자 …`; share preview `… WCA·MPL 회원 해상·항공 물류회사 …` |
-| Footer mark alt text | `WCAworld member` · `MarcoPoloLine Group (MPL) member` | `WCAworld 회원사` · `MarcoPoloLine Group(MPL) 회원사` |
+| Footer mark alt text | `WCAworld member` · `MarcoPoloLine Group (MPL) member` · `EAN Networks member` | `WCAworld 회원사` · `MarcoPoloLine Group(MPL) 회원사` · `EAN Networks 회원사` |
 
 #### EAN membership (EAN Networks)
 
-KSWAYS is an **EAN Global** member of EAN Networks, since 2026. EAN Networks is an independent freight forwarding network founded in 2017 and based in Casablanca, Morocco, with four tiers (EAN Exclusive, EAN Critical, EAN Global, EAN Africa). Source: the EAN subscriber dashboard and ean-network.com/about, read 2026-12-26.
+KSWAYS is a member of EAN Networks in three tiers, **EAN Global, EAN Critical and EAN Exclusive** (confirmed by the user, 2026-12-26), since 2026. EAN Networks is an independent freight forwarding network founded in 2017 and based in Casablanca, Morocco, with four tiers (EAN Exclusive, EAN Critical, EAN Global, EAN Africa). Source: the EAN subscriber dashboard and ean-network.com/about, read 2026-12-26.
 
 - **Order**: WCA, MPL, EAN (`WCA, MPL and EAN`, `WCA·MPL·EAN`).
-- **Names**: write `EAN Networks` on first use in body text, then `EAN`. The tier is `EAN Global`.
+- **Names**: write `EAN Networks` on first use in body text, then `EAN`. Where tiers are named, list all three in the order Global, Critical, Exclusive; elsewhere `EAN Networks member` / `EAN Networks 회원사` is enough.
 - **Dates**: year only, `since 2026` (user decision 2026-12-26). The membership was transferred from Goodman GLS to KSWAYS in December 2026; the dashboard's 2026-02-01 start is Goodman GLS's term, not KSWAYS's join date. The current period ends 2027-02-01; revisit the copy if it is not renewed.
 - **Don't**:
-  - Claim EAN Exclusive benefits (financial protection, exclusivity, VIP events) for the EAN Global tier.
+  - Promise EAN tier benefits (financial protection, exclusivity, VIP events) without the user's approval. Naming the tier is fine.
   - Copy EAN's marketing counts (`90+ countries`, `200+ members`, `500+ offices`) as KSWAYS claims.
   - Embed EAN's badge widget script (`/api/widget/…/embed.js`): third-party script on every page.
 
@@ -399,7 +399,7 @@ KSWAYS is an **EAN Global** member of EAN Networks, since 2026. EAN Networks is 
 |---|---|---|
 | Hero eyebrow | `Global ocean and air logistics. WCA, MPL and EAN member.` | `글로벌 해상·항공 물류. WCA·MPL·EAN 네트워크 회원사.` |
 | Footer credential | `WCA · MPL · EAN Member` | `WCA·MPL·EAN 회원사` |
-| Network page section | `For EAN Networks members` — `Since 2026, KSWAYS has been an EAN Global member of EAN Networks, …` | — |
+| Network page section | `For EAN Networks members` — `Since 2026, KSWAYS has been a member of EAN Networks in the EAN Global, EAN Critical and EAN Exclusive tiers. …` | — |
 
 #### WCAworld member tools (WQS · PartnerPay)
 

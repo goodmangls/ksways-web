@@ -115,9 +115,9 @@ CI 를 통과시키려면 이것들을 알고 있어야 한다. 모두 "실제�
 
 ## 파트너 네트워크 표기
 
-- KSWAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원, 2026 년부터 EAN Networks 의 EAN Global 회원사다.
-- 순서는 WCA → MPL → EAN 이고, 네트워크는 시각적으로 동등하게 보인다. EAN 마크는 아직 없다(EAN 에 벡터 로고 요청, 2026-12-26) — 받기 전까지 EAN 은 글로만 쓴다.
-- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl`). 마크는 늘 단색판이다: 다크 테마는 흰색판(`public/assets/*-white.svg`, 2026-12-19), 라이트 테마는 같은 파일의 흰색만 ink(#001112)로 바꾼 진한 판(`*-dark.svg`, 2026-12-23 사용자 결정 — 공식 컬러판은 쓰지 않는다). 두 판을 함께 그리고 CSS(`.ks-light-only`/`.ks-dark-only`)가 하나만 보인다. 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, 2026-12-21).
+- KSWAYS 는 WCA Inter Global 회원사이며, 2026-12-18 부터 MarcoPoloLine Group(MPL) 정회원, 2026 년부터 EAN Networks 회원사(EAN Global·Critical·Exclusive 등급)다.
+- 순서는 WCA → MPL → EAN 이고, 네트워크는 시각적으로 동등하게 보인다. EAN 마크는 사용자가 준 대표 로고(`public/assets/ean-logo.webp`)를 외곽선으로 딴 것이다(2026-12-26). 등급 이름은 쓰되 등급 혜택(재무 보호·독점·VIP)은 약속하지 않는다.
+- 마크는 `src/components/NetworkBadge.tsx` 하나로 그린다(`world` · `inter-global` · `mpl` · `ean`). 마크는 늘 단색판이다: 다크 테마는 흰색판(`public/assets/*-white.svg`, 2026-12-19), 라이트 테마는 같은 파일의 흰색만 ink(#001112)로 바꾼 진한 판(`*-dark.svg`, 2026-12-23 사용자 결정 — 공식 컬러판은 쓰지 않는다). 두 판을 함께 그리고 CSS(`.ks-light-only`/`.ks-dark-only`)가 하나만 보인다. 흰색판은 원본에서 밝은 판을 빼고 fill·stroke 를 흰색으로 바꾼 것이며 모양은 고치지 않는다. 공식 반전판이나 MPL 로고 사용 규정이 오면 다시 본다. 마크는 공식 사이트로 새 탭에서 연결한다(WCA → `https://www.wcaworld.com`, MPL → `https://www.marcopololine.com`, EAN → `https://www.ean-network.com`, 2026-12-21 · EAN 2026-12-26).
 - 주장 범위는 `PRODUCT.md`, 문구는 `COPY.md` 를 따른다.
 
 ## 크로스 엔진 검증

@@ -683,7 +683,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: 'For EAN Networks members',
-        body: 'Since 2026, KSWAYS has been an EAN Global member of EAN Networks, an independent freight forwarding network founded in 2017 and based in Casablanca, Morocco. EAN members can appoint KSWAYS as their Korea origin agent for ocean, air, and special cargo, and can reach us through the EAN members directory or at info@ksways.co.',
+        body: 'Since 2026, KSWAYS has been a member of EAN Networks in the EAN Global, EAN Critical and EAN Exclusive tiers. EAN is an independent freight forwarding network founded in 2017 and based in Casablanca, Morocco. EAN members can appoint KSWAYS as their Korea origin agent for ocean, air, and special cargo, and can reach us through the EAN members directory or at info@ksways.co.',
       },
     ],
     memberTools: {
