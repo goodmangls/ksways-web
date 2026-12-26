@@ -35,19 +35,23 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - `/quote`, a structured form with two ways out. The visitor's own email app (`mailto:`) is always there. When `RESEND_API_KEY` is set, a "Send request" button also emails the request to `info@ksways.co` from the page. Nothing is stored on the site either way, and the sidebar summarises what has been entered.
   - Google Meet or Cal.com consultations. The schedule CTAs link to the Cal.com booking page set in `NEXT_PUBLIC_KSWAYS_BOOKING_URL` (opens in a new tab). A Cal.com floating booking button (bottom-right, popup) also appears on every page when that URL is a cal.com link; its script loads after the page load event. Without the URL they open a prefilled meeting-request email and no Cal.com script loads.
   - No live chat. Intercom was removed in 2026-11 (about 2–3 conversations a month over six months).
-- Routes: `/`, `/kr`, `/quote`, `/kr/quote`, `/privacy`, `/kr/privacy`, `/services/{air-freight,ocean-freight,special-cargo,exw-pickup,incoterms}-korea`, `/network/korea-agent-network`. Planned in COPY.md: a cross-border service page, an insights guide, a contact page.
-- Language: English is the primary and `x-default`. Korean lives at `/kr`. Korean service pages don't exist yet, but expanding `/kr` for Korean shippers is in scope.
+- Routes: `/`, `/kr`, `/quote`, `/kr/quote`, `/privacy`, `/kr/privacy`, `/services/{air-freight,ocean-freight,special-cargo,exw-pickup,incoterms}-korea`, `/network/korea-agent-network`, `/guides/{appoint-korea-origin-forwarder,lcl-nominated-consolidator-korea,ship-korean-cosmetics-overseas}`. Planned: Korean service pages (see below) and, from COPY.md, a cross-border service page, an insights pillar page and a contact page.
+- Language: English is the primary and `x-default`. Korean lives at `/kr`. Only the homepage, the quote form and the privacy policy are in Korean today. Korean service pages for Korean shippers will be built (owner decision 2026-12-26, no date set).
 
 ## Capabilities and Constraints
 
-- **Stack:** Next.js 16, React 19, Tailwind 4 and vitest, deployed on Vercel (scope `goodman-ksways`). Production is `ksways.co`. Local `next build` fails on macOS (known debt), so CI is the build gate.
+- **Stack:** Next.js 16, React 19, Tailwind 4 and vitest, deployed on Vercel (scope `goodman-ksways`). Production is `ksways.co`. Local `next build` works on macOS since Next 16.4.6 (AGENTS.md); CI is still the gate for merging.
 - **Guard tests** cover palette, contrast, focus rings, browser target, typography, mobile touch targets, CSP and banned positioning. They are listed in AGENTS.md. Changes have to pass them; don't eyeball around them.
+- **Customers and personal data** (privacy policy, effective 2027-01-01):
+  - Business customers only, and only cargo whose consignee is a company. Never ask for a personal customs clearance code.
+  - Overseas partners and carriers receive company details only (name, address, main phone, shared email), never a person's name.
+  - A new form field, third-party service or data use has to match the policy at `/privacy` and `/kr/privacy`. If it doesn't, the policy changes first, in both languages, with a new effective date.
 - **Terminology** (from COPY.md):
   - Prefer: Korea origin, worldwide destinations, WCA partner networking, Korea origin agent, shipment coordination, clear handoff.
   - Never use MLM, network marketing, passive income, guaranteed savings, cheapest rate, risk-free, or anything that reads as recruitment or a financial promise.
   - Don't promise outcomes that depend on carriers, customs or third parties.
 - **Brand spelling:** "KSWAYS", one word (legal name KSWAYS CO.,LTD., 사업자등록번호 196-81-01177).
-- **Open decision:** whether Korean service pages get built, and how the English subpages' language toggle should resolve until they do.
+- **Open decision:** how the English subpages' language toggle should resolve until the Korean service pages exist, and which service page gets a Korean version first.
 
 ## Brand Commitments
 
@@ -69,7 +73,7 @@ What a neighbouring forwarder can't copy: Korea-side execution (pickup, carrier 
   - WCAworld WQS and PartnerPay participation.
   - "30+ years" of combined industry experience across airline cargo, express, shipping lines and forwarding.
   - The hero photo is an Unsplash image whose attribution is still being fixed.
-- **Confirmed to exist but not yet in the repo** (2026-10-31). Get each from the owner before using it, and never invent the specifics:
+- **Confirmed to exist but not yet in the repo** (2026-10-31; still not available on 2026-12-26). Get each from the owner before using it, and never invent the specifics:
   - **Named trade lanes** with regular volume.
   - **Founder and team track record:** named people and their airline, shipping-line and express backgrounds.
   - **Real shipment examples:** special or project cargo, which may need anonymising.
